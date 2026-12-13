@@ -1,0 +1,1086 @@
+{
+  "bfs_indep_T_even_allow_bt": {
+    "mode": "indep_T_even",
+    "max_len": 10,
+    "forbid_backtracking": false,
+    "num_reachable_gates": 4,
+    "gates": {
+      "I": {
+        "word": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "X": {
+        "word": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          -2
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "Z": {
+        "word": [
+          1,
+          -1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "Y": {
+        "word": [
+          1,
+          -1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          -2
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      }
+    }
+  },
+  "bfs_indep_T_even": {
+    "mode": "indep_T_even",
+    "max_len": 10,
+    "forbid_backtracking": true,
+    "num_reachable_gates": 4,
+    "gates": {
+      "I": {
+        "word": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "Z": {
+        "word": [
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          -1
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "X": {
+        "word": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          -2
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "Y": {
+        "word": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          -2,
+          -1
+        ],
+        "length": 10,
+        "in_V4": true,
+        "in_A4": true
+      }
+    }
+  },
+  "bfs_equal_T_even": {
+    "mode": "equal_T_even",
+    "max_len": 8,
+    "forbid_backtracking": false,
+    "num_reachable_gates": 4,
+    "gates": {
+      "Z": {
+        "word": [
+          1,
+          2,
+          -1,
+          2,
+          -1,
+          2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "Y": {
+        "word": [
+          1,
+          2,
+          -1,
+          2,
+          -1,
+          -2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "X": {
+        "word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "I": {
+        "word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      }
+    }
+  },
+  "bfs_equal_T_even_reduced": {
+    "mode": "equal_T_even",
+    "max_len": 8,
+    "forbid_backtracking": true,
+    "num_reachable_gates": 4,
+    "gates": {
+      "Z": {
+        "word": [
+          1,
+          2,
+          -1,
+          2,
+          -1,
+          2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "Y": {
+        "word": [
+          1,
+          2,
+          -1,
+          2,
+          -1,
+          -2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "X": {
+        "word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "I": {
+        "word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      }
+    }
+  },
+  "bfs_indep_T_odd": {
+    "mode": "indep_T_odd",
+    "max_len": 12,
+    "forbid_backtracking": true,
+    "num_reachable_gates": 2,
+    "gates": {
+      "I": {
+        "word": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "Y": {
+        "word": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          -1,
+          2,
+          1,
+          -2,
+          -1,
+          2
+        ],
+        "length": 12,
+        "in_V4": true,
+        "in_A4": true
+      }
+    }
+  },
+  "bfs_equal_T_odd": {
+    "mode": "equal_T_odd",
+    "max_len": 10,
+    "forbid_backtracking": true,
+    "num_reachable_gates": 4,
+    "gates": {
+      "Z": {
+        "word": [
+          1,
+          2,
+          1,
+          -2,
+          1,
+          2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "X": {
+        "word": [
+          1,
+          2,
+          -1,
+          2,
+          1,
+          2
+        ],
+        "length": 6,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "Y": {
+        "word": [
+          1,
+          1,
+          2,
+          1,
+          -2,
+          -2,
+          1,
+          -2
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "I": {
+        "word": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "length": 8,
+        "in_V4": true,
+        "in_A4": true
+      }
+    }
+  },
+  "bfs_uniform_3axis": {
+    "mode": "uniform_3axis",
+    "max_len": 12,
+    "forbid_backtracking": false,
+    "num_reachable_gates": 12,
+    "gates": {
+      "C_4": {
+        "word": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "length": 12,
+        "in_V4": false,
+        "in_A4": true
+      },
+      "C_5": {
+        "word": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          -1
+        ],
+        "length": 12,
+        "in_V4": false,
+        "in_A4": true
+      },
+      "X": {
+        "word": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2
+        ],
+        "length": 12,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "I": {
+        "word": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2
+        ],
+        "length": 12,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "Y": {
+        "word": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          -2,
+          -1,
+          -1,
+          -2,
+          -1,
+          1
+        ],
+        "length": 12,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "SH": {
+        "word": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          -2,
+          -1,
+          -1,
+          -2,
+          -1,
+          2
+        ],
+        "length": 12,
+        "in_V4": false,
+        "in_A4": true
+      },
+      "C_3": {
+        "word": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          -2,
+          -1,
+          -1,
+          -2,
+          -1,
+          -2
+        ],
+        "length": 12,
+        "in_V4": false,
+        "in_A4": true
+      },
+      "C_6": {
+        "word": [
+          1,
+          1,
+          -2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          1,
+          1,
+          1
+        ],
+        "length": 12,
+        "in_V4": false,
+        "in_A4": true
+      },
+      "HS": {
+        "word": [
+          1,
+          1,
+          -2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          1,
+          1,
+          -1
+        ],
+        "length": 12,
+        "in_V4": false,
+        "in_A4": true
+      },
+      "C_2": {
+        "word": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          1,
+          -1
+        ],
+        "length": 12,
+        "in_V4": false,
+        "in_A4": true
+      },
+      "Z": {
+        "word": [
+          1,
+          2,
+          1,
+          1,
+          -2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          -2,
+          -1
+        ],
+        "length": 12,
+        "in_V4": true,
+        "in_A4": true
+      },
+      "C_1": {
+        "word": [
+          1,
+          -2,
+          1,
+          1,
+          -2,
+          -2,
+          -2,
+          1,
+          1,
+          -2,
+          1,
+          -1
+        ],
+        "length": 12,
+        "in_V4": false,
+        "in_A4": true
+      }
+    }
+  },
+  "verified_V4_indep_T_even": {
+    "I": {
+      "word": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "length": 8,
+      "omega1_ch1_fro": 1.7435359520299285e-15,
+      "omega1_ch2_fro": 1.3199023683392632e-15
+    },
+    "Z": {
+      "word": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        -1
+      ],
+      "length": 8,
+      "omega1_ch1_fro": 9.855316021211939e-16,
+      "omega1_ch2_fro": 6.313953203327799e-16
+    },
+    "X": {
+      "word": [
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        -2
+      ],
+      "length": 8,
+      "omega1_ch1_fro": 1.6205177295270142e-15,
+      "omega1_ch2_fro": 1.8820967733855643e-16
+    },
+    "Y": {
+      "word": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        -2,
+        -1
+      ],
+      "length": 10,
+      "omega1_ch1_fro": 1.4132005807899253e-15,
+      "omega1_ch2_fro": 5.563726641104289e-17
+    }
+  },
+  "clifford_24_reachability": [
+    {
+      "name": "I",
+      "min_bare_len": 0,
+      "in_V4": true,
+      "in_A4": true,
+      "indep_T_even_len": 8,
+      "equal_T_even_len": 6,
+      "indep_T_odd_len": 8,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "X",
+      "min_bare_len": 2,
+      "in_V4": true,
+      "in_A4": true,
+      "indep_T_even_len": 8,
+      "equal_T_even_len": 6,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "Z",
+      "min_bare_len": 2,
+      "in_V4": true,
+      "in_A4": true,
+      "indep_T_even_len": 8,
+      "equal_T_even_len": 6,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "Y",
+      "min_bare_len": 4,
+      "in_V4": true,
+      "in_A4": true,
+      "indep_T_even_len": 10,
+      "equal_T_even_len": 6,
+      "indep_T_odd_len": 12,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "C_1",
+      "min_bare_len": 2,
+      "in_V4": false,
+      "in_A4": true,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "C_2",
+      "min_bare_len": 2,
+      "in_V4": false,
+      "in_A4": true,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "C_3",
+      "min_bare_len": 2,
+      "in_V4": false,
+      "in_A4": true,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "C_4",
+      "min_bare_len": 2,
+      "in_V4": false,
+      "in_A4": true,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "C_5",
+      "min_bare_len": 2,
+      "in_V4": false,
+      "in_A4": true,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "C_6",
+      "min_bare_len": 2,
+      "in_V4": false,
+      "in_A4": true,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "HS",
+      "min_bare_len": 2,
+      "in_V4": false,
+      "in_A4": true,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "SH",
+      "min_bare_len": 2,
+      "in_V4": false,
+      "in_A4": true,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": true,
+      "uniform_3axis_len_le12": 12
+    },
+    {
+      "name": "S",
+      "min_bare_len": 1,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "Sdag",
+      "min_bare_len": 1,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "V",
+      "min_bare_len": 1,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "Vdag",
+      "min_bare_len": 1,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "C_10",
+      "min_bare_len": 3,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "C_11",
+      "min_bare_len": 3,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "C_12",
+      "min_bare_len": 3,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "C_13",
+      "min_bare_len": 3,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "C_7",
+      "min_bare_len": 3,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "C_8",
+      "min_bare_len": 3,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "C_9",
+      "min_bare_len": 3,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    },
+    {
+      "name": "H",
+      "min_bare_len": 3,
+      "in_V4": false,
+      "in_A4": false,
+      "indep_T_even_len": null,
+      "equal_T_even_len": null,
+      "indep_T_odd_len": null,
+      "uniform_3axis_allowed_mod2": false,
+      "uniform_3axis_len_le12": null
+    }
+  ],
+  "ising_X_scaling": {
+    "bare_word": [
+      2,
+      2
+    ],
+    "cecc_word": [
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      -2
+    ],
+    "asymmetry_ratio": 1.37,
+    "eps_grid": [
+      0.0001,
+      0.0001467799267622069,
+      0.00021544346900318845,
+      0.00031622776601683794,
+      0.00046415888336127773,
+      0.0006812920690579609,
+      0.001,
+      0.0014677992676220691,
+      0.002154434690031882,
+      0.0031622776601683794,
+      0.004641588833612777,
+      0.006812920690579608,
+      0.01,
+      0.01467799267622069,
+      0.021544346900318822,
+      0.03162277660168379
+    ],
+    "bare_diamond_analytic": [
+      0.0005479999934160797,
+      0.0008043539773467172,
+      0.0011806301415667243,
+      0.0017329279410373162,
+      0.002543589994940769,
+      0.003733478370140034,
+      0.005479993143157277,
+      0.008043518303113662,
+      0.011806233532060707,
+      0.01732906474301232,
+      0.02543522111961452,
+      0.03733263706692998,
+      0.054793143316074086,
+      0.08041371806683895,
+      0.11799446354667732,
+      0.17307606163444506
+    ],
+    "cecc_diamond_analytic": [
+      2.086162567138672e-07,
+      4.6932744228910274e-07,
+      1.0180885107838346e-06,
+      2.1916361225664896e-06,
+      4.722234172868923e-06,
+      1.0174165425349186e-05,
+      2.1920008245650223e-05,
+      4.722501245116087e-05,
+      0.00010174271927647446,
+      0.00021919579954861847,
+      0.00047223256609203317,
+      0.0010173456656893459,
+      0.0021915792921741208,
+      0.004720566493093467,
+      0.010165275567105688,
+      0.02187766314538658
+    ],
+    "bare_diamond_sdp": [
+      0.000547999993078078,
+      0.0008043539735438872,
+      0.001180630141203887,
+      0.0017329279407636102,
+      0.0025435899882176862,
+      0.0037334783655289293,
+      0.005479993134393193,
+      0.008043518302010326,
+      0.011806233520310482,
+      0.0173290646651627,
+      0.025435221108124618,
+      0.03733263706416065,
+      0.0547931433108392,
+      0.0804137179248327,
+      0.11799446276843033,
+      0.17307606145170337
+    ],
+    "cecc_diamond_sdp": [
+      2.1919999584474557e-07,
+      4.722520644751622e-07,
+      1.0174361816506764e-06,
+      2.191999579596709e-06,
+      4.72251888900371e-06,
+      1.0174353665628987e-05,
+      2.1919957956950677e-05,
+      4.7225013264413144e-05,
+      0.00010174272145380938,
+      0.00021919579558990626,
+      0.0004722325673234315,
+      0.0010173456677602761,
+      0.0021915792915453997,
+      0.004720566493308824,
+      0.010165275567220291,
+      0.02187766314517422
+    ],
+    "suppression_ratios": [
+      2626.8326450114705,
+      1713.8439069821964,
+      1159.653732520513,
+      790.7005744219946,
+      538.6412240110169,
+      366.9567196969276,
+      249.99959314544142,
+      170.3232648468246,
+      116.04008243556562,
+      79.05746724479849,
+      53.86164137324121,
+      36.69611846395754,
+      25.001670490195878,
+      17.034760167977737,
+      11.607601069714368,
+      7.911085406347077
+    ],
+    "slope_bare": 0.999982834519821,
+    "slope_cecc": 2.004642034309352,
+    "max_sdp_vs_analytic_err": 1.0583739130878386e-08,
+    "benchmarks": {
+      "1e-02": {
+        "bare_diamond": 0.054793143316074086,
+        "cecc_diamond": 0.0021915792921741208,
+        "bare_sdp": 0.0547931433108392,
+        "cecc_sdp": 0.0021915792915453997,
+        "sdp_max_abs_diff": 5.2348889112430186e-12,
+        "suppression_factor": 25.001670490195878
+      },
+      "1e-03": {
+        "bare_diamond": 0.005479993143157277,
+        "cecc_diamond": 2.1920008245650223e-05,
+        "bare_sdp": 0.005479993134393193,
+        "cecc_sdp": 2.1919957956950677e-05,
+        "sdp_max_abs_diff": 5.02886995453367e-11,
+        "suppression_factor": 249.99959314544142
+      },
+      "1e-04": {
+        "bare_diamond": 0.0005479999934160797,
+        "cecc_diamond": 2.086162567138672e-07,
+        "bare_sdp": 0.000547999993078078,
+        "cecc_sdp": 2.1919999584474557e-07,
+        "sdp_max_abs_diff": 1.0583739130878386e-08,
+        "suppression_factor": 2626.8326450114705
+      }
+    }
+  }
+}

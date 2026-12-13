@@ -1,0 +1,356 @@
+{
+  "model_params": {
+    "l_arm": 4,
+    "n_sites": 12,
+    "bdg_dim": 24,
+    "mu": 0.2,
+    "disorder_W": 0.08,
+    "n_disorder": 6,
+    "j_max": 0.8,
+    "j_hyb_12": 0.00016,
+    "j_hyb_23": 0.00021920000000000004,
+    "bare_word": [
+      2,
+      2
+    ],
+    "cecc_word": [
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      -2
+    ]
+  },
+  "tb_plateau_sweep": [
+    {
+      "T_b": 10.0,
+      "bare_avg_fid_mean": 0.4301116248921826,
+      "bare_avg_fid_std": 0.0011918371237853507,
+      "cecc_avg_fid_mean": 0.43874089466480987,
+      "cecc_avg_fid_std": 0.0014526116000676472,
+      "bare_infid_mean": 0.5698883751078174,
+      "cecc_infid_mean": 0.5612591053351901,
+      "infid_reduction_factor": 1.0153748414780261,
+      "bare_z0_mean": 0.26674351953603,
+      "cecc_z0_mean": 0.2833170893544737,
+      "bare_bulk_leakage": 0.28628119289735904,
+      "cecc_bulk_leakage": 0.2728028063215408,
+      "mean_wire_hyb_splitting": 0.00019034146936005016
+    },
+    {
+      "T_b": 20.0,
+      "bare_avg_fid_mean": 0.37839115235063686,
+      "bare_avg_fid_std": 0.005777167999427589,
+      "cecc_avg_fid_mean": 0.4800228658382663,
+      "cecc_avg_fid_std": 0.0010408245937142148,
+      "bare_infid_mean": 0.6216088476493631,
+      "cecc_infid_mean": 0.5199771341617336,
+      "infid_reduction_factor": 1.195454197522497,
+      "bare_z0_mean": 0.07859464232147295,
+      "cecc_z0_mean": 0.5377564599125729,
+      "bare_bulk_leakage": 0.04351190509262126,
+      "cecc_bulk_leakage": 0.17695861582279812,
+      "mean_wire_hyb_splitting": 0.00019034146936005016
+    },
+    {
+      "T_b": 40.0,
+      "bare_avg_fid_mean": 0.9608233744531778,
+      "bare_avg_fid_std": 0.0006705391674919787,
+      "cecc_avg_fid_mean": 0.8212859187373649,
+      "cecc_avg_fid_std": 0.0055931429822195615,
+      "bare_infid_mean": 0.03917662554682222,
+      "cecc_infid_mean": 0.1787140812626351,
+      "infid_reduction_factor": 0.21921398286041563,
+      "bare_z0_mean": 0.9571202223715692,
+      "cecc_z0_mean": 0.8063276396684117,
+      "bare_bulk_leakage": 0.05968252599394632,
+      "cecc_bulk_leakage": 0.24402144555618685,
+      "mean_wire_hyb_splitting": 0.00019034146936005016
+    },
+    {
+      "T_b": 75.0,
+      "bare_avg_fid_mean": 0.9797900178714642,
+      "bare_avg_fid_std": 0.0007967906380336325,
+      "cecc_avg_fid_mean": 0.9535838273067815,
+      "cecc_avg_fid_std": 0.004818950919261366,
+      "bare_infid_mean": 0.020209982128535753,
+      "cecc_infid_mean": 0.046416172693218516,
+      "infid_reduction_factor": 0.43540819839048184,
+      "bare_z0_mean": 0.9797717304947436,
+      "cecc_z0_mean": 0.9701864870431435,
+      "bare_bulk_leakage": 0.03971844274543732,
+      "cecc_bulk_leakage": 0.08567159294644662,
+      "mean_wire_hyb_splitting": 0.00019034146936005016
+    },
+    {
+      "T_b": 120.0,
+      "bare_avg_fid_mean": 0.9998269730277366,
+      "bare_avg_fid_std": 0.00010122136229317805,
+      "cecc_avg_fid_mean": 0.9997069059948251,
+      "cecc_avg_fid_std": 8.44374548774491e-05,
+      "bare_infid_mean": 0.00017302697226340147,
+      "cecc_infid_mean": 0.0002930940051748543,
+      "infid_reduction_factor": 0.5903463366989607,
+      "bare_z0_mean": 0.9997121674384609,
+      "cecc_z0_mean": 0.9997541666505511,
+      "bare_bulk_leakage": 0.00011718876652760946,
+      "cecc_bulk_leakage": 0.0005359355128989144,
+      "mean_wire_hyb_splitting": 0.00019034146936005016
+    },
+    {
+      "T_b": 200.0,
+      "bare_avg_fid_mean": 0.9996638597449611,
+      "bare_avg_fid_std": 0.0002464914284048309,
+      "cecc_avg_fid_mean": 0.9998470678953781,
+      "cecc_avg_fid_std": 6.903790268396434e-05,
+      "bare_infid_mean": 0.0003361402550389192,
+      "cecc_infid_mean": 0.00015293210462186124,
+      "infid_reduction_factor": 2.1979705037739268,
+      "bare_z0_mean": 0.9993452104634343,
+      "cecc_z0_mean": 0.9998727124651512,
+      "bare_bulk_leakage": 3.651086455012479e-05,
+      "cecc_bulk_leakage": 0.00015934140286479512,
+      "mean_wire_hyb_splitting": 0.00019034146936005016
+    },
+    {
+      "T_b": 320.0,
+      "bare_avg_fid_mean": 0.9991896630100424,
+      "bare_avg_fid_std": 0.00063283969372147,
+      "cecc_avg_fid_mean": 0.9997786925830917,
+      "cecc_avg_fid_std": 0.0002622617570062225,
+      "bare_infid_mean": 0.000810336989957583,
+      "cecc_infid_mean": 0.0002213074169082896,
+      "infid_reduction_factor": 3.661589843115782,
+      "bare_z0_mean": 0.9983772803649075,
+      "cecc_z0_mean": 0.9998403335901461,
+      "bare_bulk_leakage": 9.704930081788632e-09,
+      "cecc_bulk_leakage": 8.466631148026001e-08,
+      "mean_wire_hyb_splitting": 0.00019034146936005016
+    },
+    {
+      "T_b": 500.0,
+      "bare_avg_fid_mean": 0.9980292867161117,
+      "bare_avg_fid_std": 0.001539807756365879,
+      "cecc_avg_fid_mean": 0.9992827568021747,
+      "cecc_avg_fid_std": 0.0009254849046574972,
+      "bare_infid_mean": 0.0019707132838883146,
+      "cecc_infid_mean": 0.0007172431978252902,
+      "infid_reduction_factor": 2.7476221313267177,
+      "bare_z0_mean": 0.9960574763414778,
+      "cecc_z0_mean": 0.9990970570221204,
+      "bare_bulk_leakage": 6.431702483563247e-08,
+      "cecc_bulk_leakage": 3.1407025256428395e-07,
+      "mean_wire_hyb_splitting": 0.00019034146936005016
+    },
+    {
+      "T_b": 800.0,
+      "bare_avg_fid_mean": 0.994981290379079,
+      "bare_avg_fid_std": 0.0039147744243157746,
+      "cecc_avg_fid_mean": 0.9972172787140382,
+      "cecc_avg_fid_std": 0.003765862840437136,
+      "bare_infid_mean": 0.005018709620920991,
+      "cecc_infid_mean": 0.002782721285961798,
+      "infid_reduction_factor": 1.8035257955007034,
+      "bare_z0_mean": 0.9899891204032186,
+      "cecc_z0_mean": 0.9949065723023932,
+      "bare_bulk_leakage": 3.774633020962407e-08,
+      "cecc_bulk_leakage": 1.1915647157856313e-07,
+      "mean_wire_hyb_splitting": 0.00019034146936005016
+    }
+  ],
+  "hyb_strength_sweep": [
+    {
+      "j_hyb": 3.1622776601683795e-05,
+      "integrated_angle": 0.006324555320336759,
+      "bare_infid": 0.0002616136950965853,
+      "cecc_infid": 0.00016335391259447718,
+      "gain": 1.6015147169816253
+    },
+    {
+      "j_hyb": 5.623413251903491e-05,
+      "integrated_angle": 0.011246826503806982,
+      "bare_infid": 0.00026352862535228283,
+      "cecc_infid": 0.00016343561995257883,
+      "gain": 1.6124307872956103
+    },
+    {
+      "j_hyb": 0.0001,
+      "integrated_angle": 0.02,
+      "bare_infid": 0.00026864519059710545,
+      "cecc_infid": 0.00016360950352289905,
+      "gain": 1.6419901339013931
+    },
+    {
+      "j_hyb": 0.00017782794100389227,
+      "integrated_angle": 0.03556558820077845,
+      "bare_infid": 0.0002831553230461248,
+      "cecc_infid": 0.00016400976454733485,
+      "gain": 1.7264540549011236
+    },
+    {
+      "j_hyb": 0.00031622776601683794,
+      "integrated_angle": 0.06324555320336758,
+      "bare_infid": 0.00032606993975592413,
+      "cecc_infid": 0.00016501549390979253,
+      "gain": 1.9759959021434297
+    },
+    {
+      "j_hyb": 0.0005623413251903491,
+      "integrated_angle": 0.11246826503806982,
+      "bare_infid": 0.0004564865431757603,
+      "cecc_infid": 0.00016779109664355474,
+      "gain": 2.7205647516893743
+    },
+    {
+      "j_hyb": 0.001,
+      "integrated_angle": 0.2,
+      "bare_infid": 0.0008594033705890958,
+      "cecc_infid": 0.00017640878220692713,
+      "gain": 4.871658654618552
+    },
+    {
+      "j_hyb": 0.0017782794100389228,
+      "integrated_angle": 0.35565588200778453,
+      "bare_infid": 0.0021157963784762535,
+      "cecc_infid": 0.00020889381004896013,
+      "gain": 10.128573833663895
+    },
+    {
+      "j_hyb": 0.0031622776601683794,
+      "integrated_angle": 0.6324555320336759,
+      "bare_infid": 0.006048879540590857,
+      "cecc_infid": 0.0003755268119611799,
+      "gain": 16.107716807225366
+    }
+  ],
+  "ule_poisoning_sweep": {
+    "eps_hyb_fixed": 0.04,
+    "breakeven_gamma_qp": 0.0013097760716627872,
+    "records": [
+      {
+        "gamma_qp_per_braid": 1e-06,
+        "bare_infid": 0.007978077137069661,
+        "cecc_infid": 0.0002117355075877958,
+        "bare_poison_prob": 1.9999960000053314e-06,
+        "cecc_poison_prob": 7.99993600034133e-06,
+        "gain": 37.679448421099444
+      },
+      {
+        "gamma_qp_per_braid": 1.9306977288832498e-06,
+        "bare_infid": 0.007979923677725043,
+        "cecc_infid": 0.0002191794415716819,
+        "bare_poison_prob": 3.861380547429997e-06,
+        "cecc_poison_prob": 1.544534326752441e-05,
+        "gain": 36.40817596989467
+      },
+      {
+        "gamma_qp_per_braid": 3.727593720314938e-06,
+        "bare_infid": 0.007983488774948477,
+        "cecc_infid": 0.00023355119278889447,
+        "bare_poison_prob": 7.455131861086333e-06,
+        "cecc_poison_prob": 2.981986050308213e-05,
+        "gain": 34.18303576023568
+      },
+      {
+        "gamma_qp_per_braid": 7.196856730011514e-06,
+        "bare_infid": 0.007990371845544852,
+        "cecc_infid": 0.00026129782344952446,
+        "bare_poison_prob": 1.4393506283023882e-05,
+        "cecc_poison_prob": 5.757153910352894e-05,
+        "gain": 30.57955761000961
+      },
+      {
+        "gamma_qp_per_braid": 1.3894954943731361e-05,
+        "bare_infid": 0.008003660771098708,
+        "cecc_infid": 0.0003148649121581526,
+        "bare_poison_prob": 2.778913762267866e-05,
+        "cecc_poison_prob": 0.00011114728400002869,
+        "gain": 25.419347987172902
+      },
+      {
+        "gamma_qp_per_braid": 2.6826957952797274e-05,
+        "bare_infid": 0.008029316912005258,
+        "cecc_infid": 0.0004182745878072991,
+        "bare_poison_prob": 5.365103726587029e-05,
+        "cecc_poison_prob": 0.00021456961032871396,
+        "gain": 19.196281930721543
+      },
+      {
+        "gamma_qp_per_braid": 5.1794746792312125e-05,
+        "bare_infid": 0.008078848341549705,
+        "cecc_infid": 0.0006178820174161936,
+        "bare_poison_prob": 0.00010357876354246895,
+        "cecc_poison_prob": 0.00041418632922588764,
+        "gain": 13.075066297176189
+      },
+      {
+        "gamma_qp_per_braid": 0.0001,
+        "bare_infid": 0.008174468036465599,
+        "cecc_infid": 0.0010030944741649117,
+        "bare_poison_prob": 0.00019996000533279988,
+        "cecc_poison_prob": 0.000799360341196844,
+        "gain": 8.149250391665195
+      },
+      {
+        "gamma_qp_per_braid": 0.00019306977288832496,
+        "bare_infid": 0.008359041543782975,
+        "cecc_infid": 0.0017461932168237881,
+        "bare_poison_prob": 0.0003859904804036633,
+        "cecc_poison_prob": 0.0015421749777567422,
+        "gain": 4.7870083695477454
+      },
+      {
+        "gamma_qp_per_braid": 0.0003727593720314938,
+        "bare_infid": 0.008715251049339567,
+        "cecc_infid": 0.0031785469635242647,
+        "bare_poison_prob": 0.0007449632220009475,
+        "cecc_poison_prob": 0.0029731998580324877,
+        "gain": 2.7418978386515307
+      },
+      {
+        "gamma_qp_per_braid": 0.0007196856730011514,
+        "bare_infid": 0.009402439536147056,
+        "cecc_infid": 0.005935270763909206,
+        "bare_poison_prob": 0.0014373015427506456,
+        "cecc_poison_prob": 0.0057244636158256396,
+        "gain": 1.5841635386410298
+      },
+      {
+        "gamma_qp_per_braid": 0.0013894954943731374,
+        "bare_infid": 0.010727166198458704,
+        "cecc_infid": 0.011225344912737079,
+        "bare_poison_prob": 0.002771282485683226,
+        "cecc_poison_prob": 0.010993309926972622,
+        "gain": 0.9556201864485157
+      },
+      {
+        "gamma_qp_per_braid": 0.0026826957952797246,
+        "bare_infid": 0.013277278051876062,
+        "cecc_infid": 0.02131960785597553,
+        "bare_poison_prob": 0.00533670685853808,
+        "cecc_poison_prob": 0.02100748753210074,
+        "gain": 0.6227730895225947
+      },
+      {
+        "gamma_qp_per_braid": 0.005179474679231208,
+        "bare_infid": 0.018172825121699265,
+        "cecc_infid": 0.040372669524007976,
+        "bare_poison_prob": 0.010252378768440937,
+        "cecc_poison_prob": 0.039765333690704986,
+        "gain": 0.45012691347775824
+      },
+      {
+        "gamma_qp_per_braid": 0.01,
+        "bare_infid": 0.02752145942572648,
+        "cecc_infid": 0.07559395269141123,
+        "bare_poison_prob": 0.019605280423838373,
+        "cecc_poison_prob": 0.07392810551689437,
+        "gain": 0.3640695908318787
+      }
+    ]
+  },
+  "runtime_s": 6.65477170000122
+}

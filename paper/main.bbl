@@ -1,0 +1,409 @@
+\begin{thebibliography}{10}
+
+\bibitem{Kitaev2001}
+A.~Yu. Kitaev.
+\newblock ``Unpaired {Majorana} fermions in quantum wires''.
+\newblock \href{https://dx.doi.org/10.1070/1063-7869/44/10S/S29}{Physics-Uspekhi {\bf 44}, 131--136}~(2001).
+
+\bibitem{Freedman2002}
+Michael~H. Freedman, Michael Larsen, and Zhenghan Wang.
+\newblock ``A modular functor which is universal for quantum computation''.
+\newblock \href{https://dx.doi.org/10.1007/s002200200645}{Communications in Mathematical Physics {\bf 227}, 605--622}~(2002).
+
+\bibitem{Kitaev2003}
+A.~Yu. Kitaev.
+\newblock ``Fault-tolerant quantum computation by anyons''.
+\newblock \href{https://dx.doi.org/10.1016/S0003-4916(02)00018-0}{Annals of Physics {\bf 303}, 2--30}~(2003).
+
+\bibitem{Aharonov2007}
+Dorit Aharonov, Itai Arad, Elad Eban, and Zeph Landau.
+\newblock ``Polynomial quantum algorithms for additive approximations of the {Potts} model and other points of the {Tutte} plane''~(2007).
+\newblock  \href{http://arxiv.org/abs/quant-ph/0702008}{arXiv:quant-ph/0702008}.
+
+\bibitem{Nayak2008}
+Chetan Nayak, Steven~H. Simon, Ady Stern, Michael Freedman, and Sankar Das~Sarma.
+\newblock ``Non-{Abelian} anyons and topological quantum computation''.
+\newblock \href{https://dx.doi.org/10.1103/RevModPhys.80.1083}{Reviews of Modern Physics {\bf 80}, 1083--1159}~(2008).
+
+\bibitem{Field2018}
+Bernard Field and Tapio Simula.
+\newblock ``Introduction to topological quantum computation with non-{Abelian} anyons''.
+\newblock \href{https://dx.doi.org/10.1088/2058-9565/aacad2}{Quantum Science and Technology {\bf 3}, 045004}~(2018).
+
+\bibitem{Andersen2023}
+Trond~I. Andersen, Yuri~D. Lensky, Kostyantyn Kechedzhi, Ilya~K. Drozdov, Andreas Bengtsson, Sabrina Hong, Alexis Morvan, Xiao Mi, Alex Opremcak, Rajeev Acharya, et~al.
+\newblock ``Non-{Abelian} braiding of graph vertices in a superconducting processor''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-023-05954-4}{Nature {\bf 618}, 264--269}~(2023).
+
+\bibitem{Iqbal2024}
+Mohsin Iqbal, Nathanan Tantivasadakarn, Ruben Verresen, Sara~L. Campbell, Joan~M. Dreiling, Caroline Figgatt, John~P. Foltz, John~P. Gatterman, Michael Gerster, Dan Gresh, et~al.
+\newblock ``Non-{Abelian} topological order and anyons on a trapped-ion processor''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-023-06934-4}{Nature {\bf 626}, 505--511}~(2024).
+
+\bibitem{Xu2024}
+Shibo Xu, Zheng-Zhi Sun, Ke~Wang, Hekang Li, Zitian Zhu, Hang Dong, Jinfeng Deng, Xu~Zhang, Jiachen Chen, Yaozu Wu, et~al.
+\newblock ``Non-{Abelian} braiding of {Fibonacci} anyons with a superconducting processor''.
+\newblock \href{https://dx.doi.org/10.1038/s41567-024-02529-6}{Nature Physics {\bf 20}, 1469--1475}~(2024).
+
+\bibitem{Minev2025}
+Zlatko~K. Minev, Khadijeh Najafi, Swarnadeep Majumder, Juven Wang, Ady Stern, Eun-Ah Kim, Chao-Ming Jian, and Guanyu Zhu.
+\newblock ``Realizing string-net condensation: {Fibonacci} anyon braiding for universal gates and sampling chromatic polynomials''.
+\newblock \href{https://dx.doi.org/10.1038/s41467-025-61493-8}{Nature Communications {\bf 16}, 6225}~(2025).
+
+\bibitem{Lo2026}
+Chiu Fan~Bowen Lo, Anasuya Lyons, Dan Gresh, Michael Mills, Peter~E. Siegfried, Maxwell~D. Urmey, Nathanan Tantivasadakarn, Henrik Dreyer, Ashvin Vishwanath, Ruben Verresen, and Mohsin Iqbal.
+\newblock ``Universal gates from braiding and fusing anyons on quantum hardware''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-026-10709-y}{Nature {\bf 655}, 591--597}~(2026).
+\newblock  \href{http://arxiv.org/abs/2601.20956}{arXiv:2601.20956}.
+
+\bibitem{Byles2026}
+Lucy Byles, Matthew~D. Horner, Benjamin T.~H. Varcoe, and Jiannis~K. Pachos.
+\newblock ``Reconstructing non-{Abelian} braiding and fusion without anyon transport''~(2026).
+\newblock  \href{http://arxiv.org/abs/2608.04103}{arXiv:2608.04103}.
+
+\bibitem{Alicea2011}
+Jason Alicea, Yuval Oreg, Gil Refael, Felix von Oppen, and Matthew P.~A. Fisher.
+\newblock ``Non-{Abelian} statistics and topological quantum information processing in {1D} wire networks''.
+\newblock \href{https://dx.doi.org/10.1038/nphys1915}{Nature Physics {\bf 7}, 412--417}~(2011).
+
+\bibitem{vanHeck2012}
+B.~van Heck, A.~R. Akhmerov, F.~Hassler, M.~Burrello, and C.~W.~J. Beenakker.
+\newblock ``{Coulomb}-assisted braiding of {Majorana} fermions in a {Josephson} junction array''.
+\newblock \href{https://dx.doi.org/10.1088/1367-2630/14/3/035019}{New Journal of Physics {\bf 14}, 035019}~(2012).
+
+\bibitem{Dvir2023}
+Tom Dvir, Guanzhong Wang, Nick van Loo, Chun-Xiao Liu, Grzegorz~P. Mazur, Alberto Bordin, et~al.
+\newblock ``Realization of a minimal {Kitaev} chain in coupled quantum dots''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-022-05585-1}{Nature {\bf 614}, 445--450}~(2023).
+
+\bibitem{tenHaaf2024}
+Sebastiaan L.~D. ten Haaf, Qingzhen Wang, A.~Mert Bozkurt, Chun-Xiao Liu, Ivan Kulesh, et~al.
+\newblock ``A two-site {Kitaev} chain in a two-dimensional electron gas''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-024-07434-9}{Nature {\bf 630}, 329--334}~(2024).
+
+\bibitem{tenHaaf2025}
+Sebastiaan L.~D. ten Haaf, Yining Zhang, Qingzhen Wang, Alberto Bordin, et~al.
+\newblock ``Observation of edge and bulk states in a three-site {Kitaev} chain''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-025-08892-5}{Nature {\bf 641}, 890--895}~(2025).
+
+\bibitem{Bordin2025}
+Alberto Bordin, Chun-Xiao Liu, Tom Dvir, Francesco Zatelli, Sebastiaan L.~D. ten Haaf, et~al.
+\newblock ``Enhanced {Majorana} stability in a three-site {Kitaev} chain''.
+\newblock \href{https://dx.doi.org/10.1038/s41565-025-01894-4}{Nature Nanotechnology {\bf 20}, 726--731}~(2025).
+
+\bibitem{Tsintzis2024}
+Athanasios Tsintzis, Rub\'{e}n Seoane~Souto, Karsten Flensberg, Jeroen Danon, and Martin Leijnse.
+\newblock ``{Majorana} qubits and non-{Abelian} physics in quantum dot--based minimal {Kitaev} chains''.
+\newblock \href{https://dx.doi.org/10.1103/PRXQuantum.5.010323}{PRX Quantum {\bf 5}, 010323}~(2024).
+
+\bibitem{Boross2024}
+P\'{e}ter Boross and Andr\'{a}s P\'{a}lyi.
+\newblock ``Braiding-based quantum control of a {Majorana} qubit built from quantum dots''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevB.109.125410}{Physical Review B {\bf 109}, 125410}~(2024).
+
+\bibitem{Miles2026}
+Sebastian Miles, Francesco Zatelli, A.~Mert Bozkurt, Michael Wimmer, and Chun-Xiao Liu.
+\newblock ``Braiding {Majoranas} in a linear quantum dot--superconductor array: mitigating the errors from {Coulomb} repulsion and residual tunneling''.
+\newblock \href{https://dx.doi.org/10.1103/7h8p-kcwg}{Physical Review B {\bf 113}, 085302}~(2026).
+
+\bibitem{Nitsch2026}
+Maximilian Nitsch, Viktor Svensson, William Samuelson, Konstantin Nestmann, Jeroen Danon, Karsten Flensberg, Rub\'{e}n Seoane~Souto, and Martin Leijnse.
+\newblock ``Adiabatic non-{Abelian} braiding of imperfect {Majorana} bound states''.
+\newblock \href{https://dx.doi.org/10.1103/3vcb-pxp6}{Physical Review B {\bf 113}, L201408}~(2026).
+
+\bibitem{MicrosoftAzureQuantum2025}
+{Microsoft Azure Quantum}, Morteza Aghaee, et~al.
+\newblock ``Interferometric single-shot parity measurement in {InAs--Al} hybrid devices''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-024-08445-2}{Nature {\bf 638}, 651--655}~(2025).
+
+\bibitem{Legg2026}
+Henry~F. Legg.
+\newblock ``On the robustness of topological gap detection via transport''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-026-10567-8}{Nature {\bf 654}, E22--E26}~(2026).
+
+\bibitem{MicrosoftReply2026}
+{Microsoft Azure Quantum}.
+\newblock ``Reply to: {On} the robustness of topological gap detection via transport''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-026-10568-7}{Nature {\bf 654}, E27--E28}~(2026).
+
+\bibitem{Aghaee2025XZ}
+Morteza Aghaee, Zulfi Alam, Rikke Andersen, et~al.
+\newblock ``Distinct lifetimes for {$X$} and {$Z$} loop measurements in a {Majorana} tetron device''~(2025).
+\newblock  \href{http://arxiv.org/abs/2507.08795}{arXiv:2507.08795}.
+
+\bibitem{Aghaee2026Majorana2}
+Morteza Aghaee, Zulfi Alam, Mariusz Andrzejczuk, Andrey Antipov, et~al.
+\newblock ``20 second parity lifetime in an {InAs--Pb} tetron device''~(2026).
+\newblock  \href{http://arxiv.org/abs/2606.03884}{arXiv:2606.03884}.
+
+\bibitem{Karzig2016}
+Torsten Karzig, Yuval Oreg, Gil Refael, and Michael~H. Freedman.
+\newblock ``Universal geometric path to a robust {Majorana} magic gate''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevX.6.031019}{Physical Review X {\bf 6}, 031019}~(2016).
+
+\bibitem{Sekania2017}
+Michael Sekania, Stephan Plugge, Martin Greiter, Ronny Thomale, and Peter Schmitteckert.
+\newblock ``Braiding errors in interacting {Majorana} quantum wires''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevB.96.094307}{Physical Review B {\bf 96}, 094307}~(2017).
+
+\bibitem{Yu2025}
+Fei Yu, P.~Z. Zhao, and Jiangbin Gong.
+\newblock ``Nonadiabatic braiding of {Majorana} modes''.
+\newblock \href{https://dx.doi.org/10.1103/kfwb-71wf}{Physical Review B {\bf 112}, L121401}~(2025).
+
+\bibitem{Wallman2015}
+Joel Wallman, Chris Granade, Robin Harper, and Steven~T. Flammia.
+\newblock ``Estimating the coherence of noise''.
+\newblock \href{https://dx.doi.org/10.1088/1367-2630/17/11/113020}{New Journal of Physics {\bf 17}, 113020}~(2015).
+
+\bibitem{Wallman2016}
+Joel~J. Wallman and Joseph Emerson.
+\newblock ``Noise tailoring for scalable quantum computation via randomized compiling''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.94.052325}{Physical Review A {\bf 94}, 052325}~(2016).
+
+\bibitem{Kueng2016}
+Richard Kueng, David~M. Long, Andrew~C. Doherty, and Steven~T. Flammia.
+\newblock ``Comparing experiments to the fault-tolerance threshold''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.117.170502}{Physical Review Letters {\bf 117}, 170502}~(2016).
+
+\bibitem{Hashim2021}
+Akel Hashim, Ravi~K. Naik, Alexis Morvan, Jean-Loup Ville, Bradley Mitchell, et~al.
+\newblock ``Randomized compiling for scalable quantum computing on a noisy superconducting quantum processor''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevX.11.041039}{Physical Review X {\bf 11}, 041039}~(2021).
+
+\bibitem{Battistel2021}
+Francesco Battistel, Boris~M. Varbanov, and Barbara~M. Terhal.
+\newblock ``Hardware-efficient leakage-reduction scheme for quantum error correction with superconducting transmon qubits''.
+\newblock \href{https://dx.doi.org/10.1103/PRXQuantum.2.030314}{PRX Quantum {\bf 2}, 030314}~(2021).
+
+\bibitem{Miao2023}
+Kevin~C. Miao, Matt McEwen, Juan Atalaya, Dvir Kafri, Leonid~P. Pryadko, et~al.
+\newblock ``Overcoming leakage in quantum error correction''.
+\newblock \href{https://dx.doi.org/10.1038/s41567-023-02226-w}{Nature Physics {\bf 19}, 1780--1786}~(2023).
+
+\bibitem{Higgott2025}
+Oscar Higgott and Craig Gidney.
+\newblock ``Sparse {Blossom}: correcting a million errors per core second with minimum-weight matching''.
+\newblock \href{https://dx.doi.org/10.22331/q-2025-01-20-1600}{Quantum {\bf 9}, 1600}~(2025).
+
+\bibitem{Fazio2025}
+Nicholas Fazio, Robin Harper, and Stephen~D. Bartlett.
+\newblock ``Logical noise bias in magic state injection''.
+\newblock \href{https://dx.doi.org/10.22331/q-2025-06-24-1779}{Quantum {\bf 9}, 1779}~(2025).
+
+\bibitem{Marecek2026}
+Jakub Mare\v{c}ek and Rufus Lawrence.
+\newblock ``Exact non-{Clifford} gates from non-{Abelian} topological order''~(2026).
+\newblock  \href{http://arxiv.org/abs/2612.07095}{arXiv:2612.07095}.
+
+\bibitem{Kliuchnikov2014}
+Vadym Kliuchnikov, Alex Bocharov, and Krysta~M. Svore.
+\newblock ``Asymptotically optimal topological quantum compiling''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.112.140504}{Physical Review Letters {\bf 112}, 140504}~(2014).
+
+\bibitem{Bonesteel2005}
+N.~E. Bonesteel, L.~Hormozi, G.~Zikos, and S.~H. Simon.
+\newblock ``Braid topologies for quantum computation''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.95.140503}{Physical Review Letters {\bf 95}, 140503}~(2005).
+
+\bibitem{Hormozi2007}
+L.~Hormozi, G.~Zikos, N.~E. Bonesteel, and S.~H. Simon.
+\newblock ``Topological quantum compiling''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevB.75.165310}{Physical Review B {\bf 75}, 165310}~(2007).
+
+\bibitem{Carnahan2016}
+Caitlin Carnahan, Daniel Zeuch, and N.~E. Bonesteel.
+\newblock ``Systematically generated two-qubit anyon braids''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.93.052328}{Physical Review A {\bf 93}, 052328}~(2016).
+
+\bibitem{Zhang2020RL}
+Yuan-Hang Zhang, Pei-Lin Zheng, Yi~Zhang, and Dong-Ling Deng.
+\newblock ``Topological quantum compiling with reinforcement learning''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.125.170501}{Physical Review Letters {\bf 125}, 170501}~(2020).
+
+\bibitem{Burke2024}
+Phillip~C. Burke, Christos Aravanis, Johannes Aspman, Jakub Mare\v{c}ek, and Ji\v{r}\'{i} Vala.
+\newblock ``Topological quantum compilation of two-qubit gates''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.110.052616}{Physical Review A {\bf 110}, 052616}~(2024).
+
+\bibitem{Rytir2026}
+Pavel Ryt\'{i}\v{r}, Phillip~C. Burke, Christos Aravanis, Ji\v{r}\'{i} Vala, and Jakub Mare\v{c}ek.
+\newblock ``Topological quantum compilation using mixed-integer programming''.
+\newblock \href{https://dx.doi.org/10.1109/TQE.2026.3710775}{IEEE Transactions on Quantum Engineering {\bf 7}, 3104212}~(2026).
+
+\bibitem{Long2026}
+Jiangwei Long, Zihui Liu, Yizhi Li, and Lijun Meng.
+\newblock ``Universal quantum gate compilation in {$\mathrm{SU}(2)_k$} anyon models via multiple-braiding''~(2026).
+\newblock  \href{http://arxiv.org/abs/2602.15324}{arXiv:2602.15324}.
+
+\bibitem{Fedin2026}
+Matvei Fedin and Andrey Morozov.
+\newblock ``Meet-in-the-middle compilation of the $[\mathrm{CNOT}]$ class with {Fibonacci} anyons''~(2026).
+\newblock  \href{http://arxiv.org/abs/2610.37552}{arXiv:2610.37552}.
+
+\bibitem{Karzig2019}
+Torsten Karzig, Yuval Oreg, Gil Refael, and Michael~H. Freedman.
+\newblock ``Robust {Majorana} magic gates via measurements''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevB.99.144521}{Physical Review B {\bf 99}, 144521}~(2019).
+
+\bibitem{Barnes2022}
+Edwin Barnes, Fernando~A. Calderon-Vargas, Wenzheng Dong, Bikun Li, Junkai Zeng, and Fei Zhuang.
+\newblock ``Dynamically corrected gates from geometric space curves''.
+\newblock \href{https://dx.doi.org/10.1088/2058-9565/ac4421}{Quantum Science and Technology {\bf 7}, 023001}~(2022).
+
+\bibitem{Zeng2026}
+Junkai Zeng, Hao Liang, Yong~Ju Hai, and Xiu~Hao Deng.
+\newblock ``Bridging pulse and circuit levels: a geometric framework for deterministic error suppression''.
+\newblock \href{https://dx.doi.org/10.1088/2058-9565/ae9b3b}{Quantum Science and Technology {\bf 11}, 045025}~(2026).
+
+\bibitem{Burgelman2025}
+Michiel Burgelman, Nattaphong Wonglakhon, Diego~N. Bernal-Garc\'{i}a, Gerardo~A. Paz-Silva, and Lorenza Viola.
+\newblock ``Limitations to dynamical error suppression and gate-error virtualization from temporally correlated nonclassical noise''.
+\newblock \href{https://dx.doi.org/10.1103/PRXQuantum.6.010323}{PRX Quantum {\bf 6}, 010323}~(2025).
+
+\bibitem{Bouland2021}
+Adam Bouland and Tudor Giurgica-Tiron.
+\newblock ``Efficient universal quantum compilation: an inverse-free {Solovay--Kitaev} algorithm''~(2021).
+\newblock  \href{http://arxiv.org/abs/2112.02040}{arXiv:2112.02040}.
+
+\bibitem{Bouland2026}
+Adam Bouland, Victor Shyaka, and Chenyi Zhang.
+\newblock ``Breaking the cubic barrier for the inverse-free {Solovay--Kitaev} algorithm''~(2026).
+\newblock  \href{http://arxiv.org/abs/2610.03655}{arXiv:2610.03655}.
+
+\bibitem{Kuperberg2015}
+Greg Kuperberg.
+\newblock ``How hard is it to approximate the {Jones} polynomial?''.
+\newblock \href{https://dx.doi.org/10.4086/toc.2015.v011a006}{Theory of Computing {\bf 11}, 183--219}~(2015).
+
+\bibitem{Kuperberg2023}
+Greg Kuperberg.
+\newblock ``Breaking the cubic barrier in the {Solovay--Kitaev} algorithm''~(2023).
+\newblock  \href{http://arxiv.org/abs/2306.13158}{arXiv:2306.13158}.
+
+\bibitem{Beale2023}
+Stefanie~J. Beale and Joel~J. Wallman.
+\newblock ``Randomized compiling in fault-tolerant quantum computation''~(2023).
+\newblock  \href{http://arxiv.org/abs/2306.13752}{arXiv:2306.13752}.
+
+\bibitem{Jain2023}
+Aditya Jain, Pavithran Iyer, Stephen~D. Bartlett, and Joseph Emerson.
+\newblock ``Improved quantum error correction with randomized compiling''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevResearch.5.033049}{Physical Review Research {\bf 5}, 033049}~(2023).
+
+\bibitem{Maupin2026}
+Oliver Maupin, Ashlyn~D. Burch, Christopher~G. Yale, Matthew N.~H. Chow, Terra Colvin, Brandon Ruzic, et~al.
+\newblock ``{Solovay--Kitaev} algorithm and randomized compilation''.
+\newblock \href{https://dx.doi.org/10.1103/ll6m-dbl7}{Physical Review A {\bf 113}, 062418}~(2026).
+
+\bibitem{Vyas2026}
+Kushagra Vyas.
+\newblock ``Recovering coherent errors from randomized-compiling labels''~(2026).
+\newblock  \href{http://arxiv.org/abs/2607.26756}{arXiv:2607.26756}.
+
+\bibitem{Beale2023MRC}
+Stefanie~J. Beale and Joel~J. Wallman.
+\newblock ``Randomized compiling for subsystem measurements''~(2023).
+\newblock  \href{http://arxiv.org/abs/2304.06599}{arXiv:2304.06599}.
+
+\bibitem{Hashim2025MRC}
+Akel Hashim, Arnaud Carignan-Dugas, Larry Chen, Christian J\"{u}nger, Neelay Fruitwala, et~al.
+\newblock ``Quasiprobabilistic readout correction of midcircuit measurements for adaptive feedback via measurement randomized compiling''.
+\newblock \href{https://dx.doi.org/10.1103/PRXQuantum.6.010307}{PRX Quantum {\bf 6}, 010307}~(2025).
+
+\bibitem{Santos2024}
+Jader~P. Santos, Ben Bar, and Raam Uzdin.
+\newblock ``Pseudo twirling mitigation of coherent errors in non-{Clifford} gates''.
+\newblock \href{https://dx.doi.org/10.1038/s41534-024-00889-8}{npj Quantum Information {\bf 10}, 100}~(2024).
+
+\bibitem{Layden2026}
+David Layden, Bradley Mitchell, and Karthik Siva.
+\newblock ``Theory of quantum error mitigation for non-{Clifford} gates''.
+\newblock \href{https://dx.doi.org/10.22331/q-2026-02-10-2003}{Quantum {\bf 10}, 2003}~(2026).
+
+\bibitem{Wood2018}
+Christopher~J. Wood and Jay~M. Gambetta.
+\newblock ``Quantification and characterization of leakage errors''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.97.032306}{Physical Review A {\bf 97}, 032306}~(2018).
+
+\bibitem{Nathan2020}
+Frederik Nathan and Mark~S. Rudner.
+\newblock ``Universal {Lindblad} equation for open quantum systems''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevB.102.115109}{Physical Review B {\bf 102}, 115109}~(2020).
+
+\bibitem{Nathan2021Erratum}
+Frederik Nathan and Mark~S. Rudner.
+\newblock ``Erratum: {Universal} {Lindblad} equation for open quantum systems [{Phys. Rev. B} 102, 115109 (2020)]''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevB.104.119901}{Physical Review B {\bf 104}, 119901}~(2021).
+
+\bibitem{Bhattacharyya2026}
+Sauri Bhattacharyya and Bernard van Heck.
+\newblock ``Dynamics of {Majorana} tetron qubits under quasiparticle poisoning''.
+\newblock \href{https://dx.doi.org/10.1103/1d2y-fpbl}{Physical Review B {\bf 114}, 285419}~(2026).
+
+\bibitem{Magnus1954}
+Wilhelm Magnus.
+\newblock ``On the exponential solution of differential equations for a linear operator''.
+\newblock \href{https://dx.doi.org/10.1002/cpa.3160070404}{Communications on Pure and Applied Mathematics {\bf 7}, 649--673}~(1954).
+
+\bibitem{Aharonov2009}
+Dorit Aharonov, Vaughan Jones, and Zeph Landau.
+\newblock ``A polynomial quantum algorithm for approximating the {Jones} polynomial''.
+\newblock \href{https://dx.doi.org/10.1007/s00453-008-9168-0}{Algorithmica {\bf 55}, 395--421}~(2009).
+
+\bibitem{BakerWustholz1993}
+Alan Baker and Gisbert W\"{u}stholz.
+\newblock ``Logarithmic forms and group varieties''.
+\newblock \href{https://dx.doi.org/10.1515/crll.1993.442.19}{Journal f\"{u}r die reine und angewandte Mathematik {\bf 442}, 19--62}~(1993).
+
+\bibitem{BugeaudLaurent2005}
+Yann Bugeaud and Michel Laurent.
+\newblock ``On exponents of homogeneous and inhomogeneous {Diophantine} approximation''.
+\newblock \href{https://dx.doi.org/10.17323/1609-4514-2005-5-4-747-766}{Moscow Mathematical Journal {\bf 5}, 747--766}~(2005).
+
+\bibitem{Jurdjevic1972}
+Velimir Jurdjevic and H\'{e}ctor~J. Sussmann.
+\newblock ``Control systems on {Lie} groups''.
+\newblock \href{https://dx.doi.org/10.1016/0022-0396(72)90035-6}{Journal of Differential Equations {\bf 12}, 313--329}~(1972).
+
+\bibitem{Hilgert1987}
+Joachim Hilgert.
+\newblock ``Maximal semigroups and controllability in products of {Lie} groups''.
+\newblock \href{https://dx.doi.org/10.1007/BF01271657}{Archiv der Mathematik {\bf 49}, 189--195}~(1987).
+
+\bibitem{Makhlin2002}
+Yuriy Makhlin.
+\newblock ``Nonlocal properties of two-qubit gates and mixed states, and the optimization of quantum computations''.
+\newblock \href{https://dx.doi.org/10.1023/A:1022144002391}{Quantum Information Processing {\bf 1}, 243--252}~(2002).
+
+\bibitem{Cui2019}
+Shawn~X. Cui, Kevin~T. Tian, Jennifer~F. Vasquez, Zhenghan Wang, and Helen~M. Wong.
+\newblock ``The search for leakage-free entangling {Fibonacci} braiding gates''.
+\newblock \href{https://dx.doi.org/10.1088/1751-8121/ab488e}{Journal of Physics A: Mathematical and Theoretical {\bf 52}, 455301}~(2019).
+
+\bibitem{Watrous2009}
+John Watrous.
+\newblock ``Semidefinite programs for completely bounded norms''.
+\newblock \href{https://dx.doi.org/10.4086/toc.2009.v005a011}{Theory of Computing {\bf 5}, 217--238}~(2009).
+
+\bibitem{Watrous2013}
+John Watrous.
+\newblock ``Simpler semidefinite programs for completely bounded norms''.
+\newblock \href{https://dx.doi.org/10.4086/cjtcs.2013.008}{Chicago Journal of Theoretical Computer Science {\bf 19}, 1--19}~(2013).
+
+\bibitem{Brenner2026}
+Lukas Brenner, Beatriz Dias, and Robert K\"{o}nig.
+\newblock ``Composable logical gate error in approximate quantum error correction: reexamining gate implementations in {Gottesman--Kitaev--Preskill} codes''.
+\newblock \href{https://dx.doi.org/10.22331/q-2026-10-08-2230}{Quantum {\bf 10}, 2230}~(2026).
+
+\bibitem{Iulianelli2025}
+Filippo Iulianelli, Sung Kim, Joshua Sussan, and Aaron~D. Lauda.
+\newblock ``Universal quantum computation using {Ising} anyons from a non-semisimple topological quantum field theory''.
+\newblock \href{https://dx.doi.org/10.1038/s41467-025-61342-8}{Nature Communications {\bf 16}, 6408}~(2025).
+
+\bibitem{Iulianelli2026}
+Filippo Iulianelli, Sung Kim, Joshua Sussan, and Aaron~D. Lauda.
+\newblock ``Robust universal braiding with nonsemisimple {Ising} anyons''.
+\newblock \href{https://dx.doi.org/10.1103/bwpz-4kgt}{Physical Review A {\bf 113}, 042622}~(2026).
+
+\end{thebibliography}

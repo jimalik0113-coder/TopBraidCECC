@@ -1,0 +1,181 @@
+{
+  "artin_relations": {
+    "ising_B3": {
+      "max_unitary_err": 3.197625428141064e-16,
+      "max_far_comm_err": 0.0,
+      "yb_1_2_err": 2.127337061165626e-16,
+      "max_yb_err": 2.127337061165626e-16
+    },
+    "fibonacci_1q_B3": {
+      "max_unitary_err": 2.79882417597881e-16,
+      "max_far_comm_err": 0.0,
+      "yb_1_2_err": 2.7803236101944576e-16,
+      "max_yb_err": 2.7803236101944576e-16
+    },
+    "fibonacci_6anyon_B6": {
+      "max_unitary_err": 1.0935825970722532e-15,
+      "max_far_comm_err": 4.3212710017184325e-16,
+      "yb_1_2_err": 4.2276033262255756e-16,
+      "yb_2_3_err": 1.0268533203915774e-15,
+      "yb_3_4_err": 9.526269940513261e-16,
+      "yb_4_5_err": 4.2276033262255756e-16,
+      "max_yb_err": 1.0268533203915774e-15
+    }
+  },
+  "yang_baxter_breaking": {
+    "ising_T_even": {
+      "ideal_diff_fro": 2.127337061165626e-16,
+      "magnus_diff_fro": 2.8284271247461903,
+      "magnus_diff_op": 2.0
+    },
+    "ising_T_odd": {
+      "ideal_diff_fro": 2.127337061165626e-16,
+      "magnus_diff_fro": 2.8284271247461903,
+      "magnus_diff_op": 2.0
+    },
+    "ising_uniform_Z": {
+      "ideal_diff_fro": 2.127337061165626e-16,
+      "magnus_diff_fro": 3.4641016151377544,
+      "magnus_diff_op": 2.449489742783178
+    },
+    "fib1q_T_even": {
+      "ideal_diff_fro": 2.4433348878301475e-16,
+      "magnus_diff_fro": 2.61396551813475,
+      "magnus_diff_op": 1.848352743660889
+    },
+    "fib1q_T_odd": {
+      "ideal_diff_fro": 2.4433348878301475e-16,
+      "magnus_diff_fro": 2.61396551813475,
+      "magnus_diff_op": 1.848352743660889
+    },
+    "fib1q_uniform_Z": {
+      "ideal_diff_fro": 2.4433348878301475e-16,
+      "magnus_diff_fro": 3.851339472183343,
+      "magnus_diff_op": 2.7233082574322607
+    },
+    "fib6a_232_vs_323_T_even": {
+      "ideal_diff_fro": 1.0284327253540303e-15,
+      "magnus_diff_fro": 3.6967054873217777,
+      "cross_block_PiL_dOmega_PiC_fro": 1.4530850560107211,
+      "comp_block_PiC_dOmega_PiC_fro": 3.0729007631213183
+    },
+    "fib6a_232_vs_323_T_odd": {
+      "ideal_diff_fro": 1.0284327253540303e-15,
+      "magnus_diff_fro": 3.6967054873217777,
+      "cross_block_PiL_dOmega_PiC_fro": 1.4530850560107211
+    }
+  },
+  "cocycle_check": {
+    "unitary_err_fro": 2.7651296315394197e-16,
+    "omega1_err_fro": 4.2325567575776523e-16,
+    "truncation_residual_eps_1e-4": 5.1500719012624065e-08,
+    "truncation_residual_eps_1e-3": 5.156231312679652e-06
+  },
+  "fibonacci_kicks": {
+    "B1_pow10_plus_I_fro": 1.559563836327645e-15,
+    "B2_pow10_plus_I_fro": 1.861776157537153e-15,
+    "kick1_ideal_plus_I_fro": 2.5949085776610503e-15,
+    "kick1_v1_norm": 9.999999999999984,
+    "kick1_v2_norm": 5.610815526369919e-15,
+    "kick2_ideal_plus_I_fro": 2.8242619872319276e-15,
+    "kick2_v1_norm": 6.242661598787297e-15,
+    "kick2_v2_norm": 9.999999999999982
+  },
+  "ribbon_twist_6anyon": {
+    "off_diag_fro": 1.7898379617369874e-16,
+    "nc_phase_over_pi": -0.40000000000000013,
+    "comp_phases_over_pi": [
+      0.4000000000000001,
+      0.4000000000000001,
+      0.4,
+      0.4000000000000001
+    ],
+    "relative_phase_over_pi": 0.8000000000000003,
+    "order5_roots_sum_abs": 3.636721891222372e-15,
+    "comp_uniformity_err": 1.2412670766236366e-16
+  },
+  "ising_v4_theorem": {
+    "num_reachable_states": 6,
+    "num_S3_elements": 6,
+    "is_unique_function_S3_to_Z2_3": true,
+    "is_bijective_lock": true,
+    "only_V4_allows_zero_mod2": true,
+    "theorem_holds_all_finite_L": true,
+    "lock_table": [
+      {
+        "perm_xyz": "zyx",
+        "parity_even": false,
+        "mod2_m": [
+          1,
+          1,
+          1
+        ],
+        "zero_possible": false
+      },
+      {
+        "perm_xyz": "yzx",
+        "parity_even": true,
+        "mod2_m": [
+          1,
+          1,
+          0
+        ],
+        "zero_possible": false
+      },
+      {
+        "perm_xyz": "zxy",
+        "parity_even": true,
+        "mod2_m": [
+          0,
+          1,
+          1
+        ],
+        "zero_possible": false
+      },
+      {
+        "perm_xyz": "yxz",
+        "parity_even": false,
+        "mod2_m": [
+          0,
+          0,
+          1
+        ],
+        "zero_possible": false
+      },
+      {
+        "perm_xyz": "xzy",
+        "parity_even": false,
+        "mod2_m": [
+          1,
+          0,
+          0
+        ],
+        "zero_possible": false
+      },
+      {
+        "perm_xyz": "xyz",
+        "parity_even": true,
+        "mod2_m": [
+          0,
+          0,
+          0
+        ],
+        "zero_possible": true
+      }
+    ]
+  },
+  "ising_a4_parity": {
+    "total_cliffords": 24,
+    "V4_size": 4,
+    "A4_size": 12,
+    "odd_forbidden_count": 12,
+    "sample_forbidden": [
+      "C_10",
+      "C_11",
+      "C_12",
+      "C_13",
+      "C_7",
+      "C_8"
+    ]
+  }
+}

@@ -1,0 +1,1002 @@
+\documentclass[a4paper,twocolumn,11pt]{quantumarticle}
+\pdfoutput=1
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage[skins,breakable]{tcolorbox}
+
+% Refined Quantum-brand editorial palette for subtle theorem accents
+\definecolor{qviolet}{HTML}{53257F}
+\definecolor{qcobalt}{HTML}{1B4F8C}
+\definecolor{qthmbg}{HTML}{FAF8FC}
+\definecolor{qpropbg}{HTML}{F6F9FC}
+
+\newtheoremstyle{qthmstyle}{4pt}{4pt}{\itshape}{}{\bfseries\color{qviolet}}{.}{0.45em}{\thmname{#1}\ \thmnumber{#2}\thmnote{\ \normalfont\bfseries(\textcolor{black!82}{#3})}}
+\newtheoremstyle{qpropstyle}{4pt}{4pt}{\itshape}{}{\bfseries\color{qcobalt}}{.}{0.45em}{\thmname{#1}\ \thmnumber{#2}\thmnote{\ \normalfont\bfseries(\textcolor{black!82}{#3})}}
+
+\theoremstyle{qthmstyle}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{qpropstyle}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\tcolorboxenvironment{theorem}{
+  enhanced, breakable, frame hidden, colback=qthmbg,
+  boxrule=0pt, left=6.5pt, right=4.5pt, top=4.5pt, bottom=4.5pt,
+  before skip=6.5pt, after skip=6.5pt,
+  borderline west={2.1pt}{0pt}{qviolet}
+}
+\tcolorboxenvironment{lemma}{
+  enhanced, breakable, frame hidden, colback=qpropbg,
+  boxrule=0pt, left=6.5pt, right=4.5pt, top=4.5pt, bottom=4.5pt,
+  before skip=6.5pt, after skip=6.5pt,
+  borderline west={1.9pt}{0pt}{qcobalt}
+}
+\tcolorboxenvironment{proposition}{
+  enhanced, breakable, frame hidden, colback=qpropbg,
+  boxrule=0pt, left=6.5pt, right=4.5pt, top=4.5pt, bottom=4.5pt,
+  before skip=6.5pt, after skip=6.5pt,
+  borderline west={1.9pt}{0pt}{qcobalt}
+}
+\tcolorboxenvironment{corollary}{
+  enhanced, breakable, frame hidden, colback=qpropbg,
+  boxrule=0pt, left=6.5pt, right=4.5pt, top=4.5pt, bottom=4.5pt,
+  before skip=6.5pt, after skip=6.5pt,
+  borderline west={1.9pt}{0pt}{qcobalt}
+}
+
+% Generous float fractions for figure-rich two-column Quantum layout
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.52}
+\renewcommand{\floatpagefraction}{0.52}
+\renewcommand{\textfraction}{0.07}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{5}
+
+\setlist[itemize]{leftmargin=1.20em, itemsep=1.8pt, topsep=2.5pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.40em, itemsep=1.8pt, topsep=2.5pt, parsep=0pt}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\errL}{\mathrm{err}_L}
+\newcommand{\Ddiam}{D_\diamond}
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\ket}[1]{\left| #1 \right\rangle}
+\newcommand{\bra}[1]{\left\langle #1 \right|}
+\newcommand{\braket}[2]{\left\langle #1 \middle| #2 \right\rangle}
+\newcommand{\NC}{\mathrm{NC}}
+\newcommand{\ii}{\mathrm{i}}
+
+% Single-source-of-truth metrics auto-exported from deterministic JSON artifacts
+\input{generated_metrics}
+
+\begin{document}
+
+\title{Algebraic Obstructions, Magnus-Zero Synthesis, and Writhe-Compiled Twirling for Coherent Errors in Non-Abelian Braiding}
+
+\author{Weihao Li}
+\orcid{0009-0000-3295-9169}
+\email{jimalik0113@gmail.com}
+\affiliation{Independent Researcher}
+\thanks{Source code, exact algebraic verifiers, Bogoliubov--de Gennes and semidefinite-programming simulation scripts, and deterministic benchmark datasets are openly available under a dual MIT/CC BY 4.0 license (see Code and Data Availability).}
+
+\maketitle
+
+\begin{abstract}
+Physical realizations of non-Abelian anyon braiding---from finite-size Majorana chains to gapless digital string-net and quantum-double processors---suffer from coherent hybridization splittings, over-rotations, and fusion-space leakage that interfere constructively with circuit depth. We develop a unified representation-theoretic two-layer defense organized by the tangent-bundle lift $G = \rho(B_n)\ltimes_{\Ad}\mathfrak{u}(d)^{\oplus m}$ of perturbed braid representations. Coherent step errors break ideal Yang--Baxter equivalences at first order in the discrete Magnus expansion, converting word redundancy into an active error-cancellation resource governed by the image of $\rho(B_n)$. For finite-image four-Majorana Ising braids over the full three-generator group $B_4$, we establish an algebraic obstruction pyramid $A_4 \supset V_4 \supset \mathbb{Z}_2$: a mod-$2$ cocycle locks $T$-even cancellation to $V_4$ (whereas rational-flow relaxation is $24/24$-feasible, proving a pure integer-lattice origin), and a closed-form mod-$4$ invariant $\Phi$ proved purely by induction collapses independent $T$-odd cancellation strictly to $\mathbb{Z}_2=\{I,Y\}$ at all finite lengths. For dense-image Fibonacci anyons, we separate unconditional $T$-odd polylogarithmic synthesis from non-compact $T$-even global semigroup density via a Poincar\'e-recurrence drift counterexample, zero-float exact $\mathbb{Q}(\sqrt{5})$ Kronecker density and interior LP certificates in $6\mathrm{D}$ and $12\mathrm{D}$, and zero-drift Newton--Schulz commutators, alongside palindromic azimuthal kicks cutting $\|\Omega_2\|_2$ by $\ValPalOmTwoRed$. In reducible six- and $4n$-anyon fusion spaces, a $25\mathrm{D}$ Liouville decomposition establishes why $\mathcal{P}_2\times\mathbb{Z}_5$ ($q\ge 3$) is necessary over $\mathbb{Z}_2$, mod-$20$ writhe-compiled twirling avoids a $\ValModTenTrapPct$ mod-$10$ trap with at most $+2$ extra braids (versus $14.4$ for explicit twists), block-independent $\mathbb{Z}_5^{\otimes n}$ defeats $n\ge 5$ global escape, and Magnus-zero easy-layer compilation closes the Wallman--Emerson feedback loop. Microscopic $9$-site Kitaev Y-junction Bogoliubov--de Gennes simulations confirm that always-on finite-size hybridization induces a moving-frame $\mathbb{Z}_2=\{I,Z\}$ obstruction yet delivers $\ValModelTwoGainMuTen$ suppression (slope $\ValModelTwoSlopeBare \to \ValModelTwoSlopeIntr$) with zero artificial envelope, outperforming standard Hahn echo by $\ValIntrZOverHahn$ at equal total duration and remaining robust under dynamic capacitive crosstalk.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and Main Contributions}
+\label{sec:intro}
+% ============================================================================
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig01_architecture.pdf}
+  \caption{\textbf{Unified four-act two-layer defense for coherent-error-resilient non-Abelian braiding.} \textbf{(a)}~Act~I: Yang--Baxter symmetry breaking lifts discrete braid compilation into the tangent-bundle Lie group $G = \SU(d)\ltimes_{\Ad}\su(d)^{\oplus m}$ (Lemma~\ref{lem:yb}, Sec.~\ref{sec:yb}). \textbf{(b)}~Act~II: Deterministic CECC distinguishing $\rho_{\mathrm{phys}}(B_j)^{10}=+I$ from $B_{j,\SU(2)}^{10}=-I$, contrasting the full-$B_4$ Ising obstruction pyramid $A_4 \supset V_4 \supset \mathbb{Z}_2$ (Theorem~\ref{thm:v4}, Sec.~\ref{sec:ising}) with dense Fibonacci non-compact synthesis and palindromic braid-kicks (Theorems~\ref{thm:sk}--\ref{thm:kicks}, Sec.~\ref{sec:fibonacci}). \textbf{(c)}~Act~III: Stochastic mod-$20$ writhe-compiled $\mathbb{Z}_5$ Ext-ARC annihilating all cross-sector Liouville blocks ($CC\leftrightarrow LC$ and $CL\leftrightarrow LC$; Theorem~\ref{thm:extarc}, Sec.~\ref{sec:extarc}), coupled in a closed feedback loop (dashed arc) by compiling the easy-gate frames with CECC to suppress $\varepsilon_{\mathrm{easy}}$ to $O(\epsilon^2)$ (Theorem~\ref{thm:imperfect}).}
+  \label{fig:architecture}
+\end{figure*}
+
+Topological quantum computation encodes logical qubits in the degenerate fusion space of non-Abelian anyons and executes gates by braiding their worldlines~\cite{Kitaev2001,Freedman2002,Kitaev2003,Aharonov2007,Nayak2008,Field2018}. Experimental efforts have crystallized along two complementary hardware tracks. On programmable digital quantum processors, superconducting and trapped-ion architectures have demonstrated non-Abelian graph-vertex defects~\cite{Andersen2023}, $D_4$ topological order~\cite{Iqbal2024}, Fibonacci string-net condensates with explicit braiding~\cite{Xu2024,Minev2025}, universal braiding-and-fusion gate sets of $D(S_3)$ quantum-double anyons on a $54$-qubit trapped-ion processor~\cite{Lo2026}, and transport-free $D(S_3)$ $R$- and $F$-matrix reconstruction~\cite{Byles2026}. In solid-state platforms, Majorana wire networks and Coulomb-assisted braiding proposals~\cite{Alicea2011,vanHeck2012} have motivated artificial two- and three-site Kitaev chains in coupled quantum dots~\cite{Dvir2023,tenHaaf2024,tenHaaf2025,Bordin2025}, realistic microscopic braiding studies~\cite{Tsintzis2024,Boross2024,Miles2026,Nitsch2026}, and interferometric parity readout in InAs--Al nanowires~\cite{MicrosoftAzureQuantum2025}, even as transport-based topological gap detection remains actively debated~\cite{Legg2026,MicrosoftReply2026} and recent $X$/$Z$ loop-lifetime and InAs--Pb parity measurements remain unrefereed preprints~\cite{Aghaee2025XZ,Aghaee2026Majorana2}.
+
+Despite their physical diversity, near- and intermediate-term realizations share a central vulnerability omitted by ideal topological compiling theory: \emph{physical braiding generators are not exact topological invariants}. In finite-length Kitaev chains or quantum-dot arrays, nonzero Majorana wavefunction overlaps generate always-on $T$-even hybridization splittings $\delta E \sim \mathrm{e}^{-L_{\mathrm{arm}}/\xi}$ alongside diabatic excitations~\cite{Karzig2016,Sekania2017,Boross2024,Yu2025,Miles2026,Nitsch2026}. In gapless digital string-net and quantum-double processors, every elementary braid inherits $T$-odd native gate over-rotations, crosstalk, and coherent leakage out of the computational fusion space~\cite{Xu2024,Minev2025,Lo2026,Byles2026}. Unlike stochastic Pauli noise, coherent errors interfere constructively across depth-$M$ circuits, scaling worst-case diamond distance linearly as $O(M\epsilon)$ and infidelity quadratically as $O(M^2\epsilon^2)$~\cite{Wallman2015,Wallman2016,Kueng2016,Hashim2021}.
+
+Coherent error suppression inside braided encodings plays a complementary dual-track role alongside active error correction~\cite{Battistel2021,Miao2023,Higgott2025,Fazio2025}. For solid-state and quantum-dot topological hardware, squaring finite-size hybridization errors from $O(\mathrm{e}^{-L_{\mathrm{arm}}/\xi})$ to $O(\mathrm{e}^{-2L_{\mathrm{arm}}/\xi})$ effectively doubles the topological protection length without elongating nanowires. For gapless digital anyon experiments probing non-Clifford primitives and magic-state catalysis~\cite{Lo2026,Byles2026,Marecek2026}, it provides an immediate software fidelity boost.
+
+This work bridges four previously separate research streams. First, ideal topological compilers---including $\mathbb{Z}[\omega_{10}]$ exact synthesis~\cite{Kliuchnikov2014}, two-qubit weaving and local-equivalence compilation~\cite{Bonesteel2005,Hormozi2007,Carnahan2016,Zhang2020RL,Burke2024}, mixed-integer programming~\cite{Rytir2026}, $\SU(2)_k$ multi-braiding~\cite{Long2026}, exact $D(S_3)$ arithmetic non-Clifford constructions~\cite{Marecek2026}, and GPU meet-in-the-middle (MITM) compilation with Garside quotient reduction~\cite{Fedin2026}---treat every braid generator $\sigma_j$ as noise-free; we lift synthesis into the perturbed tangent group, showing that Garside equivalence classes become zero-cost error-reduction fibers. Second, continuous-time geometric space-curve control~\cite{Karzig2016,Karzig2019,Barnes2022,Zeng2026}, dynamical error-suppression bounds~\cite{Burgelman2025}, and compact inverse-free Solovay--Kitaev (IFSK) theory~\cite{Bouland2021,Bouland2026} do not address discrete non-compact semidirect Lie groups; we prove why compact IFSK fails on non-compact $G$ and establish exact algebraic controllability using Kuperberg's non-compact framework~\cite{Kuperberg2015,Kuperberg2023} and exact $\mathbb{Q}(\sqrt{5})$ Kronecker density. Third, standard Pauli randomized compiling (RC)~\cite{Wallman2016,Hashim2021,Beale2023,Jain2023,Maupin2026,Vyas2026}, measurement RC~\cite{Beale2023MRC,Hashim2025MRC}, non-Clifford error mitigation~\cite{Santos2024,Layden2026}, and leakage metrics~\cite{Wood2018} cannot decouple computational--leakage coherences in non-Abelian fusion spaces; we introduce native mod-$20$ writhe-compiled $\mathbb{Z}_5$ twirling and close its noisy easy-layer loop with deterministic compilation. Fourth, we test the entire framework directly on first-principles finite-size Kitaev Y-junction Bogoliubov--de Gennes (BdG) lattices and $4\mathrm{D}$ parity-sector Universal Lindblad dynamics~\cite{Nathan2020,Nathan2021Erratum,Bhattacharyya2026}.
+
+\subsection{Conceptual Spine and Summary of Main Contributions}
+\label{sec:summary}
+
+We organize the theory along a single four-act conceptual spine anchored on the tangent-bundle lift $G = \rho(B_n)\ltimes_{\Ad}\mathfrak{u}(d)^{\oplus m}$ (Fig.~\ref{fig:architecture}; headline results, explicit assumptions, and quantitative pointers summarized in Table~\ref{tab:summary}):
+
+\begin{enumerate}
+  \item \textbf{Act I --- Geometric foundation (Sec.~\ref{sec:yb}):} Coherent step errors break ideal Yang--Baxter equivalences at first order in the discrete Magnus expansion, lifting discrete braiding to an associative semidirect cocycle law on $G$ (Lemma~\ref{lem:yb}).
+  \item \textbf{Act II --- Deterministic algebraic dichotomy (Secs.~\ref{sec:ising}--\ref{sec:fibonacci}):} On finite-image four-Majorana Ising braids over full $B_4$, finer error symmetries narrow exact first-order cancellation down a three-tier obstruction pyramid $A_4 \supset V_4 \supset \mathbb{Z}_2$ (Theorem~\ref{thm:v4}, Corollary~\ref{cor:b4}, Propositions~\ref{prop:a4}--\ref{prop:rational_lp}): a mod-$2$ lock restricts $T$-even cancellation to $V_4$ (while rational-flow LP is $24/24$-feasible), and a closed-form mod-$4$ invariant $\Phi$ proved purely by induction collapses independent $T$-odd cancellation to $\mathbb{Z}_2=\{I,Y\}$. On dense-image Fibonacci braids, Theorem~\ref{thm:sk} separates unconditional $T$-odd polylogarithmic synthesis (with a Cartan sphere-sum proof of $\overline{\Gamma}=G$) from non-compact $T$-even global semigroup density (with a Poincar\'e-recurrence drift counterexample, a zero-float exact $\mathbb{Q}(\sqrt{5})$ Kronecker proof in $6\mathrm{D}$ and $12\mathrm{D}$, and zero-drift Newton--Schulz Pauli commutators). Theorem~\ref{thm:kicks} introduces palindromic azimuthal kicks cutting $\|\Omega_2\|_2$ by $\ValPalOmTwoRed$, paired with explicit incoherent break-even floors and zero-cost Garside-fiber rewriting.
+  \item \textbf{Act III --- Stochastic--deterministic closed-loop synergy (Sec.~\ref{sec:extarc}):} In reducible six- and $4n$-anyon fusion spaces, a $25\mathrm{D}$ Liouville decomposition proves why $\mathcal{P}_2\times\mathbb{Z}_5$ ($q\ge 3$) is necessary over $\mathbb{Z}_2$ and classifies Clifford vs.\ non-Clifford hard layers (Theorem~\ref{thm:extarc}). Mod-$20$ writhe-compiled twirling avoids a $\ValModTenTrapPct$ mod-$10$ fixed-sign ($s$) trap while matching global synthesis accuracy at $\Delta L \le 2$ braids versus $14.4$ for explicit twists (Proposition~\ref{prop:writhe}); $4n$-anyon quadruple twists $T_4$ flip the relative phase to $\theta_\tau^*=\mathrm{e}^{-4\ii\pi/5}$ and require block-independent $\mathbb{Z}_5^{\otimes n}$ to defeat $n\ge 5$ global escape at $O(1)$ depth (Proposition~\ref{prop:4n_t4}). Theorem~\ref{thm:imperfect} reconciles Watrous SDP to six digits ($D_\diamond = 1 - F_e = \frac{5}{4}r_{\mathrm{comp}} - \frac{1}{4}L_1$), establishes the exact unitality boundary for $L_2 = 4L_1$, and closes the two-layer loop via Magnus-zero easy-layer compilation.
+  \item \textbf{Act IV --- Microscopic lattice reality check and honest boundaries (Secs.~\ref{sec:microscopic}--\ref{sec:limitations}):} Direct $9$-site Kitaev Y-junction BdG simulations expose why artificial active-pair envelopes (Model~I) mask moving-frame rotations under always-on finite-size hybridization (Model~II), revealing a moving-frame $\mathbb{Z}_2=\{I,Z\}$ obstruction (Proposition~\ref{prop:kitaev_m2}) whose intrinsic-aware $Z$ word achieves $\ValModelTwoGainMuTen$ suppression (slope $\ValModelTwoSlopeBare \to \ValModelTwoSlopeIntr$) with zero artificial envelope, outperforms Hahn echo by $\ValIntrZOverHahn$ at equal total duration, and survives $10\%$ dynamic capacitive crosstalk, alongside $4\mathrm{D}$ parity ULE phase maps and extended tri-junction / $1/f^\alpha$ / $D(S_3)$ benchmarks (Appendix~\ref{app:extended}).
+\end{enumerate}
+
+\begin{table*}[tbp]
+  \centering
+  \caption{\textbf{Summary of main results, explicit physical assumptions, and key quantitative pointers.} Full self-contained proofs appear in Appendix~\ref{app:proofs}; extended hardware benchmarks appear in Appendix~\ref{app:extended}.}
+  \label{tab:summary}
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{@{}p{2.35cm}p{5.25cm}p{3.35cm}p{4.75cm}@{}}
+    \toprule
+    \raggedright\textbf{Result} & \raggedright\textbf{Precise Statement} & \raggedright\textbf{Core Assumptions} & \raggedright\textbf{Key Verification / Pointer} \tabularnewline
+    \midrule
+    \raggedright \textbf{Lemma~\ref{lem:yb}}\\ (YB Lifting) &
+    \raggedright Ideal Yang--Baxter words split at $O(\epsilon)$ in $\Omega_1$; concatenation obeys the semidirect cocycle law on $G = \SU(d)\ltimes_{\Ad}\su(d)^{\oplus m}$. &
+    \raggedright Quasi-static step errors $\widetilde{B}_g = B_g \mathrm{e}^{-\ii\epsilon H_{\mathrm{err}}(g)}$ ($T$-even, $T$-odd, or uniform). &
+    \raggedright $\|\Delta\Omega_1\|_F = 2.828$ (Ising), $2.614$ (Fib 1Q), $1.453$ (Fib 6A cross-block); cocycle err.\ $4.2\times 10^{-16}$ (Sec.~\ref{sec:yb}, Fig.~\ref{fig:yb}). \tabularnewline
+    \addlinespace[2.5pt]
+    \raggedright \textbf{Thm.~\ref{thm:v4}}, \textbf{Cor.~\ref{cor:b4}},\\ \textbf{Props.~\ref{prop:a4}--\ref{prop:rational_lp}} &
+    \raggedright Full-$B_4$ obstruction pyramid $A_4 \supset V_4 \supset \mathbb{Z}_2$: mod-$2$ locks $T$-even to $V_4$ (rational LP $24/24$-feasible); closed-form mod-$4$ $\Phi$ (inductive coset proof) locks indep.\ $T$-odd to $\mathbb{Z}_2=\{I,Y\}$; $B_4$ $[\sigma_1,\sigma_3]$ cuts $I$ to $L=4$. &
+    \raggedright $4$-Majorana Ising $B_4$ ($B_3=+B_1$ on $V_{\mathrm{even}}$); independent, equal, or global static fields. &
+    \raggedright Pure algebraic proof ($\Delta\Phi$ closed form, $0$ mismatches over $1{,}536$ st.); $L=8$ $X$: $2{,}627\times$ at $10^{-4}$ (slope $2.005$); $A_4$ $L_{\min}=12$ (Sec.~\ref{sec:ising}, Table~\ref{tab:ising_9reg}, Figs.~\ref{fig:v4}--\ref{fig:ising_scaling}). \tabularnewline
+    \addlinespace[2.5pt]
+    \raggedright \textbf{Theorem~\ref{thm:sk}}\\ (Non-Compact $G$) &
+    \raggedright (1)~$T$-odd yields $\overline{\Gamma}=G$ (sphere-sum) and $O(\mathrm{polylog}(1/\delta))$ via Kuperberg~\cite{Kuperberg2015} ($O(\log(1/\delta))$ on $(U,\mathbf{0})$); (2)~$T$-even/$12\mathrm{D}$ global density via zero-float $\mathbb{Q}(\sqrt{5})$ Kronecker rank + exact symbolic LP + Pell/1D decoupling ($O(1/\delta)$); (3)~Poincar\'e $a^k$ drift counterexample vs.\ Newton--Schulz $[a,b]_{\mathrm{IF2}}$; anchor-free IFSK open. &
+    \raggedright Dense $3$-anyon Fibonacci braids; $B_1 B_2^{-1}$ Baker--W\"ustholz transcendence (vs.\ order-$6$ $B_1 B_2$). &
+    \raggedright $a^k$ drift $\ValPoincareDrift$; exact $\mathbb{Q}(\sqrt{5})$ ranks $\ValKroneckerRankSix$ ($t_{6\mathrm{D}}=\ValLPTransMargin$) and $\ValKroneckerRankTwelve$ ($t_{12\mathrm{D}}=\ValLPTwelveMargin$); $[a,b]_{\mathrm{IF2}}$ err.\ $\ValNSCommSmall$ (Sec.~\ref{sec:fibonacci}, Fig.~\ref{fig:kbs}). \tabularnewline
+    \addlinespace[2.5pt]
+    \raggedright \textbf{Theorem~\ref{thm:kicks}}\\ (Palindromic Kicks) &
+    \raggedright $\rho_{\mathrm{phys}}(B_j)^{10}=+I$ vs.\ $B_{j,\SU(2)}^{10}=-I$: channel-selective kicks ($\delta_C\lesssim\epsilon/20$) and palindromic azimuthal nesting cut $\|\Omega_2\|_2$ at $\Delta L = 0$, with explicit incoherent break-even $p_{\mathrm{incoh}}^*$. &
+    \raggedright Fibonacci $T$-odd errors; exact $\mathbb{Z}[\omega_{10}]$ KBS synthesis vs.\ short-depth $10\mathrm{D}$ MITM / Garside fibers. &
+    \raggedright Slopes $1.999$ ($H$), $2.012$ ($T$), $1.997\pm 0.041$ ($100$ Haar); $\|\Omega_2\|_2$ cut $\ValPalOmTwoRed$; Garside leak drop $1.94\times$ at $\Delta L=0$ (Sec.~\ref{sec:fibonacci}, Figs.~\ref{fig:kbs}--\ref{fig:pareto}). \tabularnewline
+    \addlinespace[2.5pt]
+    \raggedright \textbf{Thm.~\ref{thm:extarc}},\\ \textbf{Props.~\ref{prop:writhe}--\ref{prop:4n_t4}} &
+    \raggedright $25\mathrm{D}$ Liouville theorem ($\mathcal{P}_2\times\mathbb{Z}_q$ needs $q\ge 3$ + $3$-way hard-gate split); mod-$20$ $(W,s)$ writhe twirling avoids $\ValModTenTrapPct$ mod-$10$ trap at $\Delta L \le 2$; $4n$-anyon $T_4$ flips phase to $\mathrm{e}^{-4\ii\pi/5}$ and uses $\mathbb{Z}_5^{\otimes n}$ against $n\ge 5$ escape. &
+    \raggedright $6$-anyon $5\mathrm{D}$ and $4n$-anyon $O(1)$-depth fusion spaces; Clifford, diagonal, and $\SU(4)$ hard gates. &
+    \raggedright $CL\to LC$: $5.9\times 10^{-4}$ ($\mathbb{Z}_2$) $\to 1.1\times 10^{-18}$ ($\mathbb{Z}_5$); $L\le 18$ sector spread $1.00\times$ ($I,Y,Z,T$), $1.18\times$ ($H$); $n=5$ escape $1.00\to 0$ (Sec.~\ref{sec:extarc}, Tables~\ref{tab:liouville}--\ref{tab:multiqubit}, Fig.~\ref{fig:extarc}). \tabularnewline
+    \addlinespace[2.5pt]
+    \raggedright \textbf{Theorem~\ref{thm:imperfect}} \&\\ \textbf{Corollary~\ref{cor:cl2}} &
+    \raggedright $\mathcal{P}_2\times\mathbb{Z}_5$ yields $D_\diamond = 1-F_e = \frac{5}{4}r_{\mathrm{comp}}-\frac{1}{4}L_1$ for all CPTP channels ($L_2=4L_1$ strictly under unitality); $\mathrm{Cl}_2\times\mathbb{Z}_5$ gives uniform DLE; Wallman--Emerson easy-layer synergy via Act~II CECC. &
+    \raggedright Block-diagonal Fibonacci easy frames ($\varepsilon_{\mathrm{easy}}\lesssim\eta_{\mathrm{hard}}^2$) and explicit noisy twists. &
+    \raggedright $6$-digit SDP match ($\le \ValRecMTwentyErr$ unital; $\le \ValNonUnitalIdErr$ non-unital); $5.0\times$ easy-layer $\mathrm{coh}_{CL}$ gain; peak $181\times$ SDP map (Sec.~\ref{sec:extarc}, Table~\ref{tab:reconcile}, Fig.~\ref{fig:hybrid}). \tabularnewline
+    \addlinespace[2.5pt]
+    \raggedright \textbf{Proposition~\ref{prop:kitaev_m2}}\\ (Microscopic BdG) &
+    \raggedright Always-on finite-size Kitaev hybridization (Model~II) rotates $Z$ splittings into moving-frame $y$--$z$ mixing ($b/a=\ValModelTwoBA$), collapsing exact cancellation to $\mathbb{Z}_2=\{I,Z\}$ ($\ValModelTwoStates$ st.) while delivering real-lattice quadratic suppression. &
+    \raggedright $9$-site detuned/disordered Kitaev Y-junction BdG ($0$ artificial envelope), Hahn-echo \& crosstalk tests, $4\mathrm{D}$ ULE. &
+    \raggedright Intrinsic $Z$: $\ValModelTwoGainMuTen$ at $\mu=0.10$ (slope $\ValModelTwoSlopeBare\to\ValModelTwoSlopeIntr$), $\ValIntrZOverHahn$ over Hahn echo, $\ValIntrZGainTen$ at $10\%$ crosstalk, $\ValDisorderMedGain$ disorder median (Sec.~\ref{sec:microscopic}, Fig.~\ref{fig:bdg}). \tabularnewline
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% ============================================================================
+\section{Act I: Lifted Semidirect Group and Yang--Baxter Symmetry Breaking}
+\label{sec:yb}
+% ============================================================================
+
+Consider a $d$-dimensional unitary representation $\rho: B_n \to \mathrm{U}(d)$ of the $n$-strand Artin braid group $B_n$ generated by elementary clockwise exchanges $\{B_1, \dots, B_{n-1}\}$ and their inverses, obeying far-commutativity $B_i B_j = B_j B_i$ ($|i - j| \ge 2$) and the Yang--Baxter relation
+\begin{equation}
+  B_i B_{i+1} B_i = B_{i+1} B_i B_{i+1}, \qquad 1 \le i \le n-2.
+  \label{eq:yb}
+\end{equation}
+Throughout this work we follow standard circuit execution order: a braid word $w = (g_1, g_2, \dots, g_L)$ ($g_k \in \{\pm 1, \dots, \pm(n-1)\}$, with $-j$ denoting $B_j^{-1}$) executes $g_1$ first and $g_L$ last, corresponding to right-to-left matrix multiplication $W = B_{g_L} \cdots B_{g_2} B_{g_1}$ with partial prefixes $W_k = B_{g_k} \cdots B_{g_1}$ ($W_0 = I$). Consequently, \emph{appending a generator $B_g$ to the end of a word $w$ corresponds to matrix left-multiplication $W \mapsto B_g W$}. We treat three canonical representations sharing one unified algebraic framework:
+\begin{itemize}
+  \item \emph{Ising / Majorana ($B_4$, $d=2$):} Four Majoranas $\gamma_1,\dots,\gamma_4$ encode one even-parity qubit with $B_1 = \mathrm{e}^{-\ii\frac{\pi}{4} Z}$ and $B_2 = \mathrm{e}^{-\ii\frac{\pi}{4} X}$ (conjugating Paulis as $\SO(3)$ rotations $R(B_j) \in S_4$). On the $4\mathrm{D}$ Majorana Fock space $\mathcal{F}_4 = V_{\mathrm{even}}\oplus V_{\mathrm{odd}}$, total parity $P_{\mathrm{tot}} = (-\ii\gamma_1\gamma_2)(-\ii\gamma_3\gamma_4)$ enforces $B_3 = +B_1 = \mathrm{e}^{-\ii\frac{\pi}{4} Z}$ on $V_{\mathrm{even}}$ (whereas $B_3 = B_1^{-1}$ on $V_{\mathrm{odd}}$). Pairwise hybridization couples $H_1 = H_3 = Z$ and $H_2 = X$ across three physically distinct Majorana pairs $(\gamma_1,\gamma_2)$, $(\gamma_2,\gamma_3)$, $(\gamma_3,\gamma_4)$.
+  \item \emph{Fibonacci 1-qubit ($B_3$, $d=2$):} In the physical representation $\rho_{\mathrm{phys}}$, $\sigma_1 = \mathrm{diag}(R_{\mathbf{1}}, R_\tau)$ ($R_{\mathbf{1}}=\mathrm{e}^{-4\ii\pi/5}$, $R_\tau=\mathrm{e}^{+3\ii\pi/5}$) and $\sigma_2 = F\sigma_1 F$ ($F = \begin{psmallmatrix} \tau & \sqrt{\tau} \\ \sqrt{\tau} & -\tau \end{psmallmatrix}$, $\tau = \phi^{-1} = (\sqrt{5}-1)/2$), obeying $\rho_{\mathrm{phys}}(\sigma_j)^{10} = +I_2$ ($\le 3.76\times 10^{-15}$). Factoring out the determinant phase $\mathrm{e}^{-\ii\pi/10}$ yields the $\SU(2)$ lift $B_{j,\SU(2)} = \mathrm{e}^{+\ii\pi/10}\rho_{\mathrm{phys}}(\sigma_j)$ with $B_{1,\SU(2)} = \mathrm{e}^{-\ii\frac{7\pi}{10} Z}$, $B_{j,\SU(2)}^{10} = -I_2$ ($\le 1.86\times 10^{-15}$), and pair axes $H_1 = Z$, $H_2 = F Z F$ ($\hat{\mathbf{h}}_1\cdot\hat{\mathbf{h}}_2 = -\phi^{-3}$).
+  \item \emph{Fibonacci 2-qubit ($B_6$, $d=5$):} Six $\tau$ anyons with total vacuum charge span $\mathcal{H}_5 = \mathrm{span}\{\ket{\NC}\} \oplus V_C$ ($\dim V_C = 4$). The five physical generators $\sigma_1,\dots,\sigma_5$ (Appendix~\ref{app:5d}) obey $\rho_{\mathrm{phys}}(\sigma_j)^{10} = +I_5$ ($\le 5.70\times 10^{-15}$), while $\sigma_3$ couples $V_C$ to $\ket{\NC}$ and drives coherent leakage.
+\end{itemize}
+
+Under quasi-static coherent step errors parameterized by $m$ independent channel strengths $\boldsymbol{\epsilon} = (\epsilon_1, \dots, \epsilon_m)$, each elementary braid becomes
+\begin{equation}
+  \widetilde{B}_{g_k} = B_{g_k}\exp\!\bigl(-\ii \epsilon_{|g_k|} H_{\mathrm{err}}(g_k)\bigr),
+  \label{eq:noisy_step}
+\end{equation}
+governed by three physical symmetry classes: (i)~\emph{$T$-even dynamical splitting}, $H_{\mathrm{err}}(\pm j) = +H_j$, modeling finite-size Majorana hybridization $\delta E_j \tau_{\mathrm{braid}}$ whose sign is independent of exchange chirality~\cite{Karzig2016,Boross2024,Nitsch2026}; (ii)~\emph{$T$-odd multiplicative over-rotation}, $H_{\mathrm{err}}(\pm j) = \pm H_j$, modeling fractional pulse calibration drifts $\theta_j \mapsto (1+\epsilon_j)\theta_j$ in digital braiding circuits~\cite{Xu2024,Minev2025,Lo2026}; and (iii)~\emph{global static background field}, $H_{\mathrm{err}}(g_k) = H_{\mathrm{bg}} \in \mathrm{span}\{X,Y,Z\}$.
+
+Pulling every step perturbation in Eq.~\eqref{eq:noisy_step} to the right of $W$ via the discrete Magnus expansion~\cite{Magnus1954} gives
+\begin{equation}
+  \widetilde{W}(\boldsymbol{\epsilon}) = W \exp\!\Bigl(-\ii \sum_{c=1}^{m} \epsilon_c \Omega_1^{(c)}(W) + O(\epsilon^2)\Bigr),
+  \label{eq:magnus}
+\end{equation}
+with first-order vector-valued Magnus generator
+\begin{equation}
+  \Omega_1^{(c)}(W) = \sum_{k=1}^{L} W_{k-1}^\dagger H_{\mathrm{err}}^{(c)}(g_k) W_{k-1}.
+  \label{eq:omega1}
+\end{equation}
+
+\begin{lemma}[Yang--Baxter Symmetry Lifting and Semidirect Cocycle Law]
+\label{lem:yb}
+Let $W_A = B_i B_{i+1} B_i$ and $W_B = B_{i+1} B_i B_{i+1}$ be ideally equivalent Yang--Baxter words. Whenever $[H_i, B_{i+1}] \neq 0$, their first-order Magnus generators split generically at $O(\epsilon)$ ($\Delta\Omega_1 = \Omega_1(W_A) - \Omega_1(W_B) \neq 0$). Lifting each word to $(W, \boldsymbol{\Omega}_1(W))$ in the tangent-bundle semidirect Lie group
+\begin{equation}
+  G = \SU(d) \ltimes_{\Ad} \su(d)^{\oplus m},
+  \label{eq:semidirect_group}
+\end{equation}
+matrix left-multiplication $W = W_R W_L$ (executing $W_L$ first, then $W_R$) obeys the exact associative cocycle law
+\begin{multline}
+  (W_R, \boldsymbol{\Omega}_R) \cdot (W_L, \boldsymbol{\Omega}_L) \\
+  = \bigl(W_R W_L,\; \boldsymbol{\Omega}_L + \Ad_{W_L^\dagger}(\boldsymbol{\Omega}_R)\bigr).
+  \label{eq:cocycle}
+\end{multline}
+\end{lemma}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig02_yang_baxter_splitting.pdf}
+  \caption{\textbf{Yang--Baxter first-order Magnus symmetry breaking across non-Abelian anyon models (Lemma~\ref{lem:yb}).} \textbf{(a)}~Three-dimensional $\su(2)$ error-space trajectories $\mathbf{v}(W_k)$ ($k=1,2,3$) for Ising $B_1 B_2 B_1$ vs.\ $B_2 B_1 B_2$ under $T$-even splitting: ideal braids coincide to $<10^{-15}$, yet tangent paths split by $\Delta\Omega_1 = -2Y$ ($\|\Delta\Omega_1\|_F = 2\sqrt{2}$). \textbf{(b)}~Normalized second-order Magnus remainders $\|\widetilde{W}(\epsilon) - W\mathrm{e}^{-\ii\epsilon\Omega_1}\|_F/\epsilon^2$ converging onto analytical commutator asymptotes $\|\Omega_2\|_F$. \textbf{(c)}~First-order splitting norms $\|\Delta\Omega_1\|_F$ across all verified models. \textbf{(d)}~$5\times 5$ matrix $|\Delta\Omega_1|$ for six-anyon $\sigma_2\sigma_3\sigma_2 - \sigma_3\sigma_2\sigma_3$, revealing cross-sector leakage splitting $\|\Pi_L\Delta\Omega_1\Pi_C\|_F = 1.453$.}
+  \label{fig:yb}
+\end{figure*}
+
+Lemma~\ref{lem:yb} (proved in Appendix~\ref{app:proofs}) reframes coherent-error-cancelling compilation (CECC) as steering a discrete braid word onto the zero-error fiber $(U_{\mathrm{target}}, \mathbf{0}) \in G$. Figure~\ref{fig:yb} illustrates this splitting across all three representations: $\|\Delta\Omega_1\|_F = 2\sqrt{2}\approx 2.828$ (Ising, $\Delta\Omega_1 = -2Y$), $2.614$ (Fibonacci 1Q, identical for $T$-even and $T$-odd because $W_A, W_B$ use positive generators only), and $3.697$ in six-anyon Fibonacci with cross-sector leakage splitting $\|\Pi_L\Delta\Omega_1\Pi_C\|_F = 1.453$.
+
+% ============================================================================
+\section{Act IIa: Finite-Image Ising Obstruction Pyramid (\texorpdfstring{$A_4 \supset V_4 \supset \mathbb{Z}_2$}{A4 > V4 > Z2})}
+\label{sec:ising}
+% ============================================================================
+
+We first analyze the finite-image tier. For four Majoranas encoding one even-parity qubit, the full braid group $B_4 = \langle B_1, B_2, B_3 \rangle$ maps onto the $24$-element single-qubit Clifford group $S_4 \subset \SO(3)$, partitioned by word-length parity into the alternating subgroup $A_4$ ($12$ gates, containing $V_4 = \{I, X, Y, Z\}$) and the odd coset $S_4 \setminus A_4$ ($12$ gates, containing $S, V, H$). Because $\Ad_{B_j}$ permutes signed coordinate axes, every word $W \in B_4$ carries exact integer Pauli error vectors $\mathbf{v}^{(c)}(W) \in \mathbb{Z}^3$ ($\Omega_1^{(c)} = \mathbf{v}^{(c)}\cdot\boldsymbol{\sigma}$). Progressively finer physical error symmetries force exact first-order cancellation down a strict three-tier algebraic pyramid $A_4 \supset V_4 \supset \mathbb{Z}_2$.
+
+\subsection{Full-\texorpdfstring{$B_4$}{B4} Mod-2 and Purely Algebraic Mod-4 Obstructions}
+
+\begin{theorem}[Exact Full-$B_4$ Mod-2 ($V_4$) and Mod-4 ($\mathbb{Z}_2$) Obstructions for Ising Braids]
+\label{thm:v4}
+Let $W \in \langle B_1^{\pm 1}, B_2^{\pm 1}, B_3^{\pm 1} \rangle$ be \emph{any} finite-length four-Majorana Ising braid word ($L < \infty$) in the full three-generator group $B_4$, with adjoint rotation $R(W) \in S_4 \subset \SO(3)$ and unsigned axis permutation $P(W) = |R(W)| \in S_3 \cong S_4/V_4$.
+\begin{enumerate}
+  \item \emph{(Mod-$2$ $V_4$ obstruction):} Define $\mathbf{m}(W) \coloneqq (\sum_{c=1}^3 \mathbf{v}^{(c)}(W)) \bmod 2 \in \mathbb{Z}_2^3$. Under both $T$-even and $T$-odd symmetries, and for both independent ($\epsilon_1, \epsilon_2, \epsilon_3$) and equal pairwise couplings, $\mathbf{m}(W) = \varphi(P(W))$ for an injective map $\varphi: S_3 \hookrightarrow \mathbb{Z}_2^3$ satisfying $\mathbf{m}(W) = \mathbf{0} \iff W \in V_4 = \{I, X, Y, Z\}$. Thus none of the $20$ non-Pauli Cliffords ($S, H, B_2, \dots$) admits exact $\Omega_1 = 0$ at any finite length.
+  \item \emph{(Mod-$4$ $\mathbb{Z}_2=\{I,Y\}$ obstruction for independent $T$-odd errors):} Under independent $T$-odd over-rotation errors on $B_3$ ($\mathbf{v}_1 = \mathbf{v}^{(1)}$, $\mathbf{v}_2 = \mathbf{v}^{(2)}$) or full $B_4$ ($\mathbf{v}_1 \coloneqq \mathbf{v}^{(1)} + \mathbf{v}^{(3)}$, $\mathbf{v}_2 = \mathbf{v}^{(2)}$), define the quadratic-linear $\mathbb{Z}_4$ functional
+  \begin{equation}
+    \begin{aligned}
+      \Phi(\mathbf{v}_1,\mathbf{v}_2)
+      &\equiv \textstyle\sum_{a\in\{x,y,z\}}(v_{1,a} + v_{2,a}) \\
+      &\quad + 2\,e_2(\mathbf{v}_1) \pmod{4},
+    \end{aligned}
+    \label{eq:mod4_phi}
+  \end{equation}
+  where $e_2(\mathbf{v}_1) \coloneqq v_{1,x}v_{1,y} + v_{1,y}v_{1,z} + v_{1,z}v_{1,x}$ is the second elementary symmetric polynomial. Then $\Phi(\mathbf{v}_1(W), \mathbf{v}_2(W)) \bmod 4$ is a strict invariant of $R(W) \in S_4$ alone (partitioning the $24$ Cliffords equally $6\!:\!6\!:\!6\!:\!6$ across $\{0,1,2,3\}$), evaluating on $V_4$ to $\Phi(I) = \Phi(Y) = 0$ and $\Phi(X) = \Phi(Z) = 2 \pmod{4}$. Because $\Omega_1^{(c)} = 0$ forces $\mathbf{v}_1 = \mathbf{v}_2 = \mathbf{0}$ and hence $\Phi \equiv 0 \pmod{4}$, \emph{both $X$ and $Z$ are algebraically forbidden at all finite lengths $L < \infty$}, collapsing exact reachability strictly to $\mathbb{Z}_2 = \{I, Y\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Algebraic proof of Part~2]
+Full details for both parts appear in Appendix~\ref{app:proofs}. First, we prove by word-length induction the exact $\mathbb{Z}_2^3 / \langle (1,1,1)\rangle$ coset identity
+\begin{equation}
+  \mathbf{v}_1(W) \equiv \mathbf{e}_x + |R(W)^\top \mathbf{e}_x| \pmod{\mathbb{Z}_2(1,1,1)}.
+  \label{eq:v1_coset}
+\end{equation}
+For $W=I$, $\mathbf{v}_1 = \mathbf{0} = \mathbf{e}_x + \mathbf{e}_x$. Appending $B_2^{\pm 1}$ to the end of $w$ (matrix left-multiplication $W \mapsto B_2^{\pm 1} W$) leaves $\mathbf{v}_1$ unchanged and sends $|R^\top\mathbf{e}_x| \mapsto |R^\top P_{yz}\mathbf{e}_x| = |R^\top\mathbf{e}_x|$, preserving Eq.~\eqref{eq:v1_coset}. Appending $B_1^{\pm 1}$ or $B_3^{\pm 1}$ (left-multiplying $W \mapsto B_1^{\pm 1} W$) shifts $\mathbf{v}_1 \mapsto \mathbf{v}_1 + |R^\top \mathbf{e}_z| \pmod 2$ while sending $|R^\top\mathbf{e}_x| \mapsto |R^\top P_{xy}\mathbf{e}_x| = |R^\top\mathbf{e}_y|$; since $|R^\top\mathbf{e}_x| + |R^\top\mathbf{e}_y| + |R^\top\mathbf{e}_z| = (1,1,1)$, Eq.~\eqref{eq:v1_coset} is preserved identically.
+
+Now track $\Phi$ under word-end appending (matrix left-multiplication $W \mapsto B_g W$, Eq.~\eqref{eq:cocycle}): appending $B_2^{\pm 1}$ shifts only $\mathbf{v}_2 \mapsto \mathbf{v}_2 \pm R^\top\mathbf{e}_x$, giving $\Delta\Phi \equiv \pm \mathbf{1}^\top R^\top\mathbf{e}_x \pmod 4$. Appending $B_1^{\pm 1}$ or $B_3^{\pm 1}$ shifts $\mathbf{v}_1 \mapsto \mathbf{v}_1 \pm R^\top\mathbf{e}_z$ along axis $a = |R^\top\mathbf{e}_z|$ with complementary axes $\{b,c\} = \{x,y,z\}\setminus\{a\}$, giving $\Delta\Phi \equiv \pm \mathbf{1}^\top R^\top\mathbf{e}_z + 2(v_{1,b}+v_{1,c}) \pmod 4$. Because $v_{1,b}+v_{1,c} = \mathbf{v}_1\cdot(\mathbf{1}-|R^\top\mathbf{e}_z|) \bmod 2$ is invariant under adding $(1,1,1)$, substituting Eq.~\eqref{eq:v1_coset} yields $v_{1,b}+v_{1,c} \equiv (\mathbf{e}_x + |R^\top\mathbf{e}_x|)\cdot(\mathbf{1}-|R^\top\mathbf{e}_z|) \equiv |R_{z,x}| \pmod 2$. Hence $\Delta\Phi$ depends solely on $(R(W), g)$, proving $\Phi(W) \equiv \Phi(R(W)) \pmod 4$ without computer enumeration; evaluating on $B_2^2 = -\ii X$ and $B_1^2 = -\ii Z$ yields $\Phi(X) = \Phi(Z) = 2 \neq 0$.
+\end{proof}
+
+Crucially, under \emph{equal-coupling} $T$-odd errors ($\mathbf{v}_1 + \mathbf{v}_2 = \mathbf{0}$), the quadratic term $2 e_2(\mathbf{v}_1)$ unlocks $\Phi(X) = \Phi(Z) = 2$: for instance, the length-$6$ $X$ word $(1,2,-1,2,1,2)$ carries $\mathbf{v}_1 = (1,0,1) = -\mathbf{v}_2$, whose linear sum vanishes while $2 e_2(\mathbf{v}_1) = 2 \equiv \Phi(X) \pmod 4$. Meanwhile, incorporating the third exchange $B_3$ in full $B_4$ cannot escape $V_4$ or $\mathbb{Z}_2$, yet substantially shortens nontrivial identity protection via far-commutativity:
+
+\begin{corollary}[Full-$B_4$ Far-Commutator Shortening]
+\label{cor:b4}
+Although $B_3$ preserves both the mod-$2$ ($V_4$) and mod-$4$ ($\mathbb{Z}_2=\{I,Y\}$) obstructions of Theorem~\ref{thm:v4}, the far commutator $[\sigma_1,\sigma_3] = (1, 3, -1, -3)$ reduces the minimal nontrivial $T$-odd independent identity braid length from $L_{\min}(I) = 8$ in $B_3$ to $L_{\min}(I) = 4$ in $B_4$, while equal-coupling $T$-odd $(1, -3)$ achieves $L_{\min}(I) = 2$.
+\end{corollary}
+
+Relaxing pairwise coupling to a step-independent global field widens reachability to $A_4$, while relaxing integer step counts to rational network flows eliminates the obstruction altogether:
+
+\begin{proposition}[Global Three-Axis Static-Field Relaxation to $A_4$]
+\label{prop:a4}
+Under a step-independent background field $H_{\mathrm{bg}} \in \mathrm{span}\{X,Y,Z\}$, simultaneous cancellation $\sum_{k=0}^{L-1} R(W_k)^\top = 0_{3\times 3}$ forces $L$ even by column-sum parity, relaxing reachability to $A_4$ ($12/24$ Cliffords) while forbidding all $12$ odd Cliffords ($S, H, B_2$). Exact BFS/MITM confirms $0/12$ solutions for $L\le 10$, parity prohibition at $L=11$, and uniform minimal length $L_{\min}=12$ across all $12/12$ gates of $A_4$.
+\end{proposition}
+
+\begin{proposition}[Rational-Flow Feasibility vs.\ Pure Integer-Lattice Obstruction]
+\label{prop:rational_lp}
+On the $24$-vertex, $96$-directed-edge Cayley multigraph of $S_4 \subset \SO(3)$ with $6\mathrm{D}$ independent $T$-even step vectors, relaxing edge multiplicities to non-negative rationals $n_e \in \mathbb{R}_{\ge 0}$ renders all $24/24$ Cliffords strictly feasible, with minimal rational lengths $2.0000$ ($S$), $5.0000$ ($H$, requiring half-integer weights $0.5$), and $4.0000$ ($X, Y, Z$ vs.\ integer $8$). The $V_4$ no-go theorem is therefore purely an integer-lattice / $\mathbb{Z}_2$-homology obstruction of discrete braiding.
+\end{proposition}
+
+\begin{table*}[tbp]
+  \centering
+  \caption{\textbf{Complete verified nine-regime Ising algebraic obstruction pyramid and exact minimal braid-word lengths (right-to-left execution order).} Consolidates the global $A_4$ tier, full-$B_4$ $T$-even/$T$-odd tiers, the mod-$4$ $\Phi$ obstruction ($\mathbb{Z}_2=\{I,Y\}$), and the microscopic Kitaev Model~II moving-frame tier ($\mathbb{Z}_2=\{I,Z\}$, Proposition~\ref{prop:kitaev_m2}). Every row is auto-generated from verified arrays (\texttt{export\_latex\_macros.py}) and audited by automated unit tests to $<10^{-14}$ gate and Magnus residuals.}
+  \label{tab:ising_9reg}
+  \scriptsize
+  \setlength{\tabcolsep}{3.8pt}
+  \input{generated_table2}
+\end{table*}
+
+Table~\ref{tab:ising_9reg} and Fig.~\ref{fig:v4} consolidate all nine physical Ising symmetry regimes into one algebraic hierarchy. Comparing equal-coupling $L=6$ words against independent $L=8$ words under $T$-even errors exposes a sharp second-order tradeoff: equal-coupling $L=6$ words achieve $\|\Omega_{2,\mathrm{eq}}\|_F = 2\sqrt{6} \approx 4.899$ ($43.3\%$ of the independent $L=8$ value $8\sqrt{2}\approx 11.314$, giving a $2.31\times$ diamond-norm advantage when $\epsilon_1=\epsilon_2$), yet leak a first-order mismatch vector $\|\mathbf{v}^{(1)}\|_F = \sqrt{6} \approx 2.45$ whenever $\epsilon_1 \neq \epsilon_2$. Under asymmetric splitting ($\epsilon_2 = 1.37\epsilon_1$, Fig.~\ref{fig:ising_scaling}), freely reduced CECC $X = (2,1,1,2,2,1,1,-2)$ closes its error-space polygon back to $\mathbf{0}$, jumping the Watrous SDP slope from $1.000$ to $2.005$ and cutting full diamond-norm error $2{,}627\times$ at $\epsilon = 10^{-4}$ (with SDP and unitary eigenvalues matching to $\le 1.1\times 10^{-8}$).
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig03_ising_v4_obstruction.pdf}
+  \caption{\textbf{Complete full-$B_4$ Ising algebraic obstruction pyramid $A_4 \supset V_4 \supset \mathbb{Z}_2$ (Theorem~\ref{thm:v4}, Corollary~\ref{cor:b4}, Propositions~\ref{prop:a4} and~\ref{prop:kitaev_m2}).} \textbf{(a)}~Three-dimensional $\mathbb{Z}_2^3$ hypercube embedding of the mod-$2$ Petrie $6$-cycle $\varphi: S_3 \hookrightarrow \mathbb{Z}_2^3$; even in full $B_4$, $\mathbf{m} = \mathbf{0} \iff W \in V_4$. \textbf{(b)}~Exact minimal CECC braid lengths across all $24$ single-qubit Cliffords and seven key symmetry regimes, distinguishing mod-$2$ exclusions ($\times$), the closed-form mod-$4$ invariant $\Phi_4$ forbidding $X, Z$ under independent $T$-odd errors (plum), full-$B_4$ far-commutator shortening ($L_{\min}(I)=4, 2$), and moving-frame exclusion $\mathrm{MF}$ forbidding $X, Y$ in Model~II Kitaev chains (crimson).}
+  \label{fig:v4}
+\end{figure*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig04_ising_diamond_scaling.pdf}
+  \caption{\textbf{Geometric error-space closure and Watrous SDP quadratic suppression for Ising/Majorana braids ($\epsilon_2 = 1.37\epsilon_1$, $T$-even).} \textbf{(a)}~Three-dimensional $\su(2)$ error trajectories $\mathbf{v}^{(1)}(W_k) + 1.37\mathbf{v}^{(2)}(W_k)$: bare $X = (2,2)$ drifts openly to $(2.74,0,0)$, whereas freely reduced CECC sequences for $X$ ($L=8$), $Y$ ($L=10$), and $Z$ ($L=8$) close back to $\mathbf{0}$. \textbf{(b)}~Full diamond-norm scaling with $1\!:\!1$ and $1\!:\!2$ slope triangles and Watrous SDP checkpoints ($\Delta \le 1.06\times 10^{-8}$), yielding $2{,}627\times$ suppression at $\epsilon=10^{-4}$; inset confirms uniformity across $\epsilon_2/\epsilon_1\in[0.2, 5]$.}
+  \label{fig:ising_scaling}
+\end{figure*}
+
+% ============================================================================
+\section{Act IIb: Dense-Image Non-Compact Fibonacci Synthesis}
+\label{sec:fibonacci}
+% ============================================================================
+
+Moving to three-anyon Fibonacci qubits lifts the finite-quotient barrier because $\overline{\rho(B_3)} = \SU(2)$ is dense and irreducible~\cite{Freedman2002,Aharonov2009}. However, because the lifted group $G = \SU(2)\ltimes_{\Ad}\su(2)^{\oplus m}$ is \emph{non-compact}, establishing rigorous compilation guarantees under inverse-free $T$-even errors requires separating unconditional results from compact-group heuristics.
+
+\subsection{Three-Part Non-Compact Controllability, Counterexample, and Open Problem}
+
+In the $\SU(2)$ lift, the direct product $B_1 B_2$ has $\Tr(B_1 B_2) = 1$ (half-angle $\pi/3$) and is a finite \emph{order-$6$} rotation ($(B_1 B_2)^3 = -I$, the ribbon twist $T_3$). The shortest infinite-order irrational rotation is instead $B_1 B_2^{-1}$, with exact trace $\Tr(B_1 B_2^{-1}) = \phi^{-2} = (3-\sqrt{5})/2$ and eigenvalue $z = \mathrm{e}^{\ii\theta}$ ($\alpha = \theta/\pi \approx 0.438832$) obeying the irreducible minimal polynomial
+\begin{equation}
+  z^4 - 3z^3 + 3z^2 - 3z + 1 = 0
+  \label{eq:fib_minpoly}
+\end{equation}
+(verified to $\ValMinPolyRes$). Because Eq.~\eqref{eq:fib_minpoly} possesses two real roots outside the unit circle ($|r| = 2.1537$ and $0.4643$), $z$ is not a root of unity, so $\theta/\pi$ is transcendental by the Gelfond--Schneider theorem, and Diophantine lower bounds on $|q(\theta/\pi) - p|$ are governed by the Baker--W\"ustholz theorem for linear forms in logarithms~\cite{BakerWustholz1993}.
+
+For $T$-even errors, generators $(\sigma_j^{\pm 1}, +h_j)$ are not closed under group inversion $(\sigma_j, +h_j)^{-1} = (\sigma_j^{-1}, -h_j)$. Compact-group inverse-free Solovay--Kitaev (IFSK) theorems~\cite{Bouland2021,Bouland2026} therefore \emph{cannot} be invoked directly on non-compact $G$: approximating $a^{-1}$ via Poincar\'e recurrence $a^k$ ($k \approx 2\pi/s$) causes the axis-parallel tangent component $v_\parallel$ to escape linearly as
+\begin{multline}
+  a^k = \bigl(\mathrm{e}^{-\ii k s\,\hat{\mathbf{n}}\cdot\boldsymbol{\sigma}/2}, \\
+  k\mathbf{v}_\parallel + (I - R_a)^{-1}(I - R_a^k)\mathbf{v}_\perp\bigr)
+  \label{eq:poincare_drift}
+\end{multline}
+to $k\mathbf{v}_\parallel \sim O(1)$ rather than $-\mathbf{v}$ (at $s=0.05$, $k=125$, the base $\PSU(2)$ distance converges to $\ValPoincarePSU$ while the tangent drift escapes to $\ValPoincareDrift$; Fig.~\ref{fig:kbs}(a)). Furthermore, conjugation of $B_j^{10s}$ obeys the exact identities
+\begin{equation}
+  \mathbf{v}_{\mathrm{odd}}(C^{-1} C) = \mathbf{0}, \quad
+  \mathbf{v}_{\mathrm{even}}(C^{-1} C) = 2\mathbf{v}_{\mathrm{even}}(C).
+  \label{eq:conj_identities}
+\end{equation}
+Theorem~\ref{thm:sk} resolves these non-compact subtleties cleanly into three rigorous statements (complete zero-float proofs in Appendix~\ref{app:proofs}).
+
+\begin{theorem}[Three-Part Non-Compact Controllability on $G = \SU(2)\ltimes_{\Ad}\su(2)^{\oplus m}$]
+\label{thm:sk}
+Because $\su(2)$ is simple and acts irreducibly on each tangent copy, the lifted Lie algebra $\mathfrak{g} = \su(2)\ltimes_{\ad}\su(2)^{\oplus m}$ is perfect ($[\mathfrak{g}, \mathfrak{g}] = \mathfrak{g}$). Consequently:
+\begin{enumerate}
+  \item \emph{(Unconditional $T$-odd density and polylogarithmic synthesis):} Under $T$-odd errors, physical inverse braids are exact group inverses in $G$, and conjugating the pure translations $\widetilde{B}_j^{20} = (+I, 20 H_j)$ by dense elements of $\rho(B_3)$ generates full spheres $S^2(20\|H_j\|)$ in each tangent channel whose pairwise sums fill open balls in $\mathbb{R}^{3m}$, proving $\overline{\Gamma} = G$ unconditionally (Cartan closed-subgroup theorem). By Kuperberg's non-compact perfect-Lie-group Solovay--Kitaev theorem~\cite{Kuperberg2015,Kuperberg2023}, lifted Fibonacci braids synthesize any $(U, \mathbf{v})\in G$ to error $\delta$ in $O(\mathrm{polylog}(1/\delta))$ length (with prefactor growing polynomially in $\|\mathbf{v}\|$, and constructively $O(\log(1/\delta))$ on the zero-error fiber $(U,\mathbf{0})$ via Theorem~\ref{thm:kicks} by wrapping all $m_j = O(\log(1/\delta))$ pulses inside a single KBS-compiled conjugator block $C_{j,\pm}^{-1} B_j^{10m_j} C_{j,\pm}$, versus $O(\log^2(1/\delta))$ if each $B_j^{10}$ pulse is conjugated individually).
+  \item \emph{(Unconditional $T$-even and $12\mathrm{D}$ mixed global semigroup density via exact $\mathbb{Q}(\sqrt{5})$ Kronecker proof):} Over the $12$ explicit short conjugators $C_a$ of length $L_C \le 4$ combining positive and negative generators ($I$,\allowbreak $B_2$,\allowbreak $B_2^2$,\allowbreak $B_1 B_2$,\allowbreak $B_2 B_1 B_2$,\allowbreak $B_2^2 B_1$,\allowbreak $B_1 B_2^2$,\allowbreak $B_2 B_1 B_2^2$,\allowbreak $B_1 B_2^{-1}$,\allowbreak $B_2 B_1^{-1}$,\allowbreak $B_1^2 B_2^{-1}$,\allowbreak $B_2^2 B_1^{-1}$, where $I$ is the empty word), the $24$ pure translations $t_{a,j} = C_a^{-1} B_j^{20} C_a = (+I, \mathbf{w}_r)$ in $6\mathrm{D}$ ($T$-even) and $48$ signed translations $C_a^{-1} B_j^{\pm 20} C_a$ in $12\mathrm{D}$ (mixed $T$-even $\oplus$ $T$-odd) satisfy two exact zero-floating-point certificates over $\mathbb{K} = \mathbb{Q}(\sqrt{5}, \sin(3\pi/5), \sqrt{\tau})$: (i)~strict positive-cone interior $\mathbf{0}\in\mathrm{int}(\mathrm{conv}\{\mathbf{w}_r\})$ with numerical HiGHS LP margins $t_{6\mathrm{D}} = \ValLPTransMargin$ and $t_{12\mathrm{D}} = \ValLPTwelveMargin$ (Fig.~\ref{fig:kbs}(b)), upgraded directly to exact $\mathbb{Q}(\sqrt{5})$ symbolic weights $\lambda_r > 0$ obeying $\sum_r \lambda_r\mathbf{w}_r = \mathbf{0}$ identically in $\mathbb{K}$ (certified margins $0.028401$ in $6\mathrm{D}$, $0.011799$ in $12\mathrm{D}$); and (ii)~every entry of the transfer matrix $M_{\mathrm{rest}} = W_{\mathrm{rest}} A_d^{-1}$ lies strictly in $\mathbb{Q}(\sqrt{5})$ and its $\sqrt{5}$-part attains exact rational rank $\ValKroneckerRankSix$ ($6\mathrm{D}$) and $\ValKroneckerRankTwelve$ ($12\mathrm{D}$)---whereas restricting to the $8$ positive-only conjugators leaves a $2\mathrm{D}$ discrete sublattice (rank $\ValKroneckerRankPosEight$). By Kronecker's criterion, exact $1\mathrm{D}$ $\mathbb{Q}(\sqrt{5})$ decoupling~\cite{BugeaudLaurent2005}, and Pell-convergent positive shifting~\cite{Jurdjevic1972,Hilgert1987}, $\overline{\mathbb{Z}_{\ge 0}\langle t_r\rangle} = \{+I\}\times\mathbb{R}^{3m}$ and $\overline{\mathcal{S}} = G$ unconditionally, with explicit polynomial synthesis length $O(\|\mathbf{v}\| + 1/\delta)$.
+  \item \emph{(Zero-drift Newton--Schulz Pauli inversion and open problem):} The second-order Newton--Schulz Pauli inverse
+  \begin{align*}
+    w_{\mathrm{inv}}^{(1)} &= (P_X w P_X)(P_Y w P_Y)(P_Z w P_Z), \\
+    w_{\mathrm{inv}}^{(2)} &= w_{\mathrm{inv}}^{(1)}\bigl(w\, w_{\mathrm{inv}}^{(1)}\bigr)_{\mathrm{inv}}^{(1)}
+  \end{align*}
+  cancels $v_\parallel$ drift identically: with exact lifted Pauli anchors $(iX,\mathbf{0}), (iY,\mathbf{0}), (iZ,\mathbf{0})$, the inverse-free commutator $[a,b]_{\mathrm{IF2}} = a b a_{\mathrm{inv}}^{(2)} b_{\mathrm{inv}}^{(2)}$ matches $[a,b]$ to $O(s^7)$ ($\ValNSCommSmall$ at $s=0.003$; Fig.~\ref{fig:kbs}(a)), upgraded from the generic $O(s^4)$ bound because the first-order residual $r_1 = w w_{\mathrm{inv}}^{(1)}$ has its $O(s^2)$ BCH error strictly along $\hat{\mathbf{y}}$. With noisy anchors ($\varepsilon_P = 10^{-2}$), single-step self-correction saturates at $O(\varepsilon_P)$ ($\ValNSNoisySat$). Whether \emph{anchor-free} inverse-free polylogarithmic compilation exists on non-compact $G$ remains open.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Palindromic Braid-Kicks, Incoherent Break-Even, and Garside-Fiber Rewriting}
+
+For $T$-odd over-rotations---dominant in digital string-net and quantum-double processors---the $\SU(2)$ identity $B_{j,\SU(2)}^{10} = -I_2$ ($\rho_{\mathrm{phys}}(\sigma_j)^{10} = +I_2$) yields a constructive, zero-crosstalk compiler:
+
+\begin{theorem}[Channel-Selective Braid-Kicks, Precision Budget, and Palindromic Azimuthal Nesting]
+\label{thm:kicks}
+Let $W_0$ approximate $U_{\mathrm{target}}\in\SU(2)$ with channel-$j$ first-order error $\Omega_1^{(j)}(W_0) = \mathbf{v}_j\cdot\boldsymbol{\sigma}$. Appending channel-selective pulses $K_j = C_j^{-1} B_j^{10 m_j} C_j = (-I_2)^{m_j}$ aligned to $\Ad_{C_j^\dagger}(H_j) = -\hat{\mathbf{v}}_j$ (or balanced counter-rotating pairs for arbitrary real magnitudes $\|\mathbf{v}_j\|$) cancels $\Omega_1^{(j)}$ cleanly with zero cross-channel leakage. Moreover:
+\begin{enumerate}
+  \item Synthesizing $C_j$ to accuracy $\delta_C$ leaves a residual $\|\Omega_{1,\mathrm{res}}\| \approx 2\delta_C \sum_j \|\mathbf{v}_j\|$, inducing a crossover $\epsilon^* \sim \delta_C \sum_j\|\mathbf{v}_j\|/\|\Omega_2\|$ below which empirical scaling reverts from $O(\epsilon^2)$ to $O(\epsilon)$; maintaining slope $2.00$ across $\epsilon \in [10^{-4}, 10^{-2}]$ requires $\delta_C \lesssim \epsilon/20$ (achieved via exact $\mathbb{Z}[\omega_{10}]$ KBS synthesis~\cite{Kliuchnikov2014}, Appendix~\ref{app:sdp}).
+  \item Splitting each pulse into a palindromic nested envelope $W_{\mathrm{pal}} = K_{1a} K_{2a} W_0 K_{2b} K_{1b}$ and optimizing the two free $U(1)$ stabilizer azimuths $(\phi_1, \phi_2)$ of $C_1, C_2$ cuts the second-order Magnus norm $\|\Omega_2\|_2$ by $\ValPalOmTwoRed$ ($49.50 \to 5.70$) at zero extra length.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig05_fibonacci_kbs_slope2.pdf}
+  \caption{\textbf{Non-compact Theorem~\ref{thm:sk} verification and exact $\mathbb{Z}[\omega_{10}]$ KBS Braid-Kick CECC (Theorem~\ref{thm:kicks}).} \textbf{(a)}~Poincar\'e recurrence $a^k$ tangent drift ($\ValPoincareDrift$ at $s=0.05, k=125$, crimson) vs.\ zero-drift Newton--Schulz commutator $[a,b]_{\mathrm{IF2}}$ plunging as $O(s^7)$ to $\ValNSCommSmall$ with exact Pauli anchors (cobalt, $1\!:\!7$ slope triangle) and noisy-anchor saturation ($\varepsilon_P = 10^{-2}$, dashed gray). \textbf{(b)}~2D PCA convex hull of the $24$ pure translations $t_{a,j}$ ($12$ conjugators) certifying $\mathbf{0}\in\mathrm{int}$ ($t_{6\mathrm{D}}=\ValLPTransMargin$) alongside exact zero-float $\mathbb{Q}(\sqrt{5})$ Kronecker ranks $\ValKroneckerRankSix$ ($6\mathrm{D}$) and $\ValKroneckerRankTwelve$ ($12\mathrm{D}$, $t_{12\mathrm{D}}=\ValLPTwelveMargin$). \textbf{(c)--(d)}~Fibonacci $H$ and $T$ full diamond-norm scaling ($\epsilon_2 = 1.37\epsilon_1$, $T$-odd): rough $L=18$ saturates early ($1.27, 1.31$), whereas exact KBS ($\delta_C \le 10^{-6}$) restores slope $2.00/2.01$. \textbf{(e)}~Slope density across $100$ Haar-random gates ($1.997\pm 0.041$, median gain $152\times$).}
+  \label{fig:kbs}
+\end{figure*}
+
+Figure~\ref{fig:kbs}(c)--(e) verifies Theorem~\ref{thm:kicks} across $H$, $T$, and $100$ Haar-random single-qubit gates (mean empirical slope $1.997\pm 0.041$, median $152\times$ gain at $\epsilon=10^{-4}$; full KBS precision budget in Table~\ref{tab:kbs_budget}, Appendix~\ref{app:sdp}). Importantly, exact KBS braid-kicks carry substantial depth overhead ($L_{\mathrm{tot}} \approx 434$ for single-stage $\delta_C=10^{-6}$ kicks, and $1{,}800\text{--}2{,}200$ for two-stage micro-kicks). Under per-braid incoherent depolarizing error $p_{\mathrm{incoh}}$, balancing $c_1\epsilon + L_{\mathrm{base}} p_{\mathrm{incoh}} = c_2\epsilon^2 + L_{\mathrm{CECC}} p_{\mathrm{incoh}}$ sets an explicit break-even floor
+\begin{equation}
+  p_{\mathrm{incoh}}^*(\epsilon) = \frac{c_1\epsilon - c_2\epsilon^2}{L_{\mathrm{CECC}} - L_{\mathrm{base}}},
+  \label{eq:kbs_breakeven}
+\end{equation}
+yielding $p_{\mathrm{incoh}}^* \approx 5.3\times 10^{-5}$ at $\epsilon = 10^{-2}$ ($5.3\times 10^{-6}$ at $\epsilon=10^{-3}$) for single-stage $L=434$ KBS, and $p_{\mathrm{incoh}}^* \approx 2.8\times 10^{-4}$ ($4.6\times 10^{-5}$ at $\epsilon=10^{-3}$) for two-stage $H$. Long-word KBS kicks therefore target deep-fault-tolerance or ultra-low-stochastic regimes ($p_{\mathrm{incoh}} \lesssim 10^{-5}$), whereas near-term noisy processors ($p_{\mathrm{incoh}} \sim 10^{-4}\text{--}10^{-3}$) should deploy \emph{zero-overhead} compilers:
+\begin{itemize}
+  \item \emph{$10\mathrm{D}$ KD-tree cocycle-MITM (1-qubit, $T$-even or $T$-odd):} Jointly indexing $(\mathrm{SU}(2),\mathbf{v}^{(1)},\mathbf{v}^{(2)})\in\mathbb{R}^{10}$ at fixed length $L=16\text{--}20$ (Fig.~\ref{fig:pareto}(a)) cuts coherent error $12.5\text{--}22.0\times$ at $\Delta L = 0$ (hence $p_{\mathrm{incoh}}^* = \infty$); at $L=18$ the coherent error drops $14.1\times$ beyond the crossover $\epsilon_\times$ (Fig.~\ref{fig:pareto}(b)).
+  \item \emph{Six-anyon $[\mathrm{CNOT}]$ $3\mathrm{D}$ Pareto search and Garside-fiber rewriting (Fig.~\ref{fig:pareto}(c)):} Projecting into $\mathbb{CP}^2$ via Makhlin local-equivalence invariants~\cite{Makhlin2002} recovers $51$ non-dominated $(d_{\mathrm{ideal}}, \ell, \|\Omega_1\|_F)$ solutions at $L=18$, while rewriting inside the \emph{Garside equivalence fiber} of low-leakage $[\mathrm{CNOT}]$ seeds~\cite{Cui2019,Fedin2026} ($L=18, 32$) via Lemma~\ref{lem:yb} Yang--Baxter moves lowers both $\|\Omega_1\|_F$ (up to $1.42\times$) and cross-sector leakage sensitivity $\|\Pi_L\Omega_1\Pi_C\|_F$ (up to $1.94\times$) at strictly $\Delta U \sim 10^{-15}$, $\Delta\ell \sim 10^{-15}$, and $\Delta L = 0$.
+\end{itemize}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig06_mitm_and_cnot_pareto.pdf}
+  \caption{\textbf{Zero-overhead Fibonacci synthesis: $10\mathrm{D}$ cocycle-MITM tradeoffs and six-anyon $[\mathrm{CNOT}]$ Pareto/Garside optimization.} \textbf{(a)}~One-qubit Hadamard $10\mathrm{D}$ KD-tree cocycle-MITM: ideal diamond error $d_{\mathrm{ideal}}$ versus first-order Magnus norm $\|\Omega_1\|_2$ at fixed lengths $L=14,16,18,20$. \textbf{(b)}~$L=18$ $T$-even ($\epsilon_2=1.37\epsilon_1$) diamond-error crossover of standard versus CECC words (total and coherent parts): beyond $\epsilon_\times$ the coherent error falls $14.1\times$ at $\Delta L=0$. \textbf{(c)}~Broken-axis six-anyon $[\mathrm{CNOT}]$ $3\mathrm{D}$ Pareto frontier ($51$ non-dominated braids at $L=18$): Makhlin distance $d_{[\mathrm{CNOT}]}$ versus $5\mathrm{D}$ Magnus norm $\|\Omega_1\|_F$, colored by leakage $\ell$, marking the standard ($L=32$, $\|\Omega_1\|_F=24.8$), min-leakage ($L=24$), and CECC ($L=18$, $11.6$) words; the vertical arrow is a Garside-fiber rewrite lowering $\|\Omega_1\|_F$ by $1.42\times$ (and $\|\Pi_L\Omega_1\Pi_C\|_F$ by up to $1.94\times$) at $\Delta U\sim 10^{-15}$, $\Delta\ell\sim 10^{-15}$, $\Delta L=0$.}
+  \label{fig:pareto}
+\end{figure*}
+
+% ============================================================================
+\section{Act III: Writhe-Compiled Twirling and Closed-Loop Synergy}
+\label{sec:extarc}
+% ============================================================================
+
+On reducible multi-qubit fusion spaces $\mathcal{H} = V_C \oplus V_L$, coherent errors couple computational and leakage sectors. Standard two-qubit Pauli randomized compiling ($\mathcal{P}_2$, $16$ elements) acts trivially on $V_L$ and leaves computational--leakage coherences $\Pi_L\rho\Pi_C$ intact, causing depth-$M$ Rabi-like leakage amplification. We eliminate this channel using native anyonic ribbon-twist symmetries.
+
+\subsection{25D Liouville Decomposition and Near-Zero-Overhead Mod-20 Writhe Compilation}
+
+In the six-anyon space $\mathcal{H}_5 = \mathrm{span}\{\ket{\NC}\} \oplus V_C$, the first-qubit ribbon twist $T_{q_1} \coloneqq (\sigma_1\sigma_2)^3$ acts diagonally as
+\begin{align}
+  T_{q_1} &= \mathrm{e}^{-2\ii\pi/5}\Pi_L + \mathrm{e}^{+2\ii\pi/5}\Pi_C \nonumber\\
+  &= \mathrm{e}^{-2\ii\pi/5}\bigl(\Pi_L + \mathrm{e}^{+4\ii\pi/5}\Pi_C\bigr),
+  \label{eq:ribbon_twist}
+\end{align}
+generating the cyclic phase group $\mathbb{Z}_5 = \{T_{q_1}^k\}_{k=0}^4$ with relative charge $\theta_\tau = \mathrm{e}^{+4\ii\pi/5}$.
+
+\begin{theorem}[$25\mathrm{D}$ Liouville Decomposition, $q\ge 3$ Necessity, and Hard-Gate Classification]
+\label{thm:extarc}
+Decompose the $25\mathrm{D}$ operator space $\mathcal{L}(\mathcal{H}_5) = \mathcal{B}_{CC} \oplus \mathcal{B}_{LL} \oplus \mathcal{B}_{CL} \oplus \mathcal{B}_{LC}$ ($\dim = 16+1+4+4$). Under twirling by $G_q = \mathcal{P}_2 \times \mathbb{Z}_q$ with relative phase $\mathrm{e}^{\ii\theta}$ ($\theta = 2\pi/q$):
+\begin{enumerate}
+  \item \emph{(Exact necessity of $q\ge 3$):} The coherence-generating ($CC\to LC$) and seepage-coherence ($LC\to CC$) superoperator blocks transform with phase charge $\pm 1$, whereas the conjugate-flip block ($CL\to LC$) transforms with charge $\pm 2$. Hence $\mathbb{Z}_2$ ($\mathrm{e}^{2\ii\pi} = +1$) leaves $CL\leftrightarrow LC$ completely untouched, whereas $\mathcal{P}_2\times\mathbb{Z}_5$ ($q = 5 \ge 3$) annihilates all three cross-sector blocks identically (while preserving the group-protected diagonal block $LC\to LC$; Table~\ref{tab:liouville}(a)).
+  \item \emph{(Three-way hard-gate classification):} For Clifford hard layers, full $\mathcal{P}_2\times\mathbb{Z}_5$ compiles directly into easy Pauli frames. For diagonal non-Clifford layers ($R_{ZZ}(\theta)$), $\mathcal{P}_2^{\mathrm{diag}}\times\mathbb{Z}_5$ commutes identically. For arbitrary leakage-free $\SU(4)$ hard layers $U_{\mathrm{NC}} \in \mathbf{1}\oplus\SU(4)$, $T_{q_1}$ still commutes identically ($\|[T_{q_1}, U_{\mathrm{NC}}]\|_F \le 3.1\times 10^{-16}$), so pure $\mathbb{Z}_5$ twirling annihilates cross-sector leakage coherence ($\ValNCSUFourBareCoh \to \ValNCSUFourZFiveCoh$) without Pauli commutation overhead, complementing non-Clifford QEM~\cite{Santos2024,Layden2026}.
+\end{enumerate}
+\end{theorem}
+
+Appending explicit signed ribbon twists $T_{q_1}^{\pm k}$ ($k\in\{-2,-1,0,1,2\}$) costs an average of $14.4$ extra physical braids per cycle ($7.2$ before and $7.2$ after each hard gate), inflating stochastic error. Instead, we absorb the $\mathbb{Z}_5$ phase directly into the single-qubit easy-layer braids themselves---while carefully quantifying the resulting sector-restriction synthesis tradeoff:
+
+\begin{proposition}[Mod-$20$ Writhe-Compiled Twirling, Mod-$10$ Trap, and Synthesis Tradeoff]
+\label{prop:writhe}
+Let $w \in \langle\sigma_1^{\pm 1}, \sigma_2^{\pm 1}\rangle$ be any first-qubit braid of writhe $W = \sum_k \mathrm{sgn}(g_k)$ approximating $s\cdot U_{\SU(2)}$ ($s\in\{+1,-1\}$). In $\rho_{\mathrm{phys}}$ on $\mathcal{H}_5$,
+\begin{equation}
+  w_{5\mathrm{D}} = \mathrm{e}^{+3\ii\pi W/5}\Pi_L + \mathrm{e}^{-\ii\pi W/10}\bigl(w_{\SU(2)}\otimes I_2\bigr),
+  \label{eq:writhe_factor}
+\end{equation}
+so $s\,\mathrm{e}^{-\ii\pi W/10} I_4$ is an exact global scalar inside $V_C$ (preserving inter-qubit Bell entanglement phases to $7.8\times 10^{-16}$) while imprinting cross-sector phase $\phi_{\mathrm{rel}}(w) = s\,\mathrm{e}^{-7\ii\pi W/10}$. Consequently:
+\begin{enumerate}
+  \item \emph{(Mod-$10$ fixed-sign trap):} Sampling $\Delta W = 2k \pmod{10}$ ($k=0,\dots,4$) at fixed $s$ generates $10$th roots $\mathrm{e}^{+3\ii\pi k/5}$ rather than $5$th roots, leaving $|2/(5\phi)| = \ValModTenTrapPct$ residual computational--leakage coherence (Fig.~\ref{fig:extarc}(b)).
+  \item \emph{(Exact mod-$20$ $(W,s)$ partition and $\Delta L \le 2$ synthesis cost):} Under the exact phase-equivalence relation $(W, s) \sim (W + 10 \bmod 20, -s)$, exact $\mathbb{Z}_5$ cancellation requires sampling five same-index representatives ($k=0,\dots,4$)
+  \begin{multline}
+    (W_k, s_k) = \bigl(W_0 + 4k \bmod 20,\; s_0\bigr) \\
+    \sim \bigl(W_0 + 14k \bmod 20,\; (-1)^k s_0\bigr),
+    \label{eq:mod20_rule}
+  \end{multline}
+  both imprinting $\mathrm{e}^{-4\ii\pi k/5}$ (while $\{(W_0 + 6k \bmod 20, (-1)^k s_0)\}_{k=0}^4$ traverses the same unordered five-phase set in reversed order $k \mapsto -k \bmod 5$). Equivalently, for arbitrary \emph{even or odd} writhe $W\in\mathbb{Z}$, the integer mod-$20$ index $k_{\mathrm{eff}}(W, s) \equiv 5(1-s) - 7W \pmod{20}$ satisfies $\phi_{\mathrm{rel}}(w) = \mathrm{e}^{+\ii\pi k_{\mathrm{eff}}/10}$, and exact cancellation holds upon uniform sampling over any five-element coset $\{k_0 + 4r \bmod 20\}_{r=0}^4$. At fixed budget $L \le 16$, restricting to $1/5$ of the word tree leaves Pauli frames $I, X, Y$ penalty-free ($1.00\times$ spread) while incurring a $1.87\text{--}2.89\times$ worst-sector error increase on $Z, H, T$; adding just $\Delta L = +2$ braids ($L \le 18$, matching the tree-branching bound $\log_3 5 \approx 1.46$, versus $+14.4$ for explicit twists) collapses worst-sector spread to $1.00\times$ on $I, Y, Z, T$ and $\ValModTwentyHSpreadEighteen$ on $H$ (on $X$ the worst-sector error is unchanged at $0.0682$; its $1.62\times$ spread reflects only a best-sector improvement down to $0.0422$; Table~\ref{tab:liouville}(b)).
+\end{enumerate}
+\end{proposition}
+
+\begin{table*}[tbp]
+  \centering
+  \caption{\textbf{Exact $25\mathrm{D}$ Liouville four-block norms (Theorem~\ref{thm:extarc}) and fixed-budget mod-$20$ writhe-sector synthesis tradeoff (Proposition~\ref{prop:writhe}).} \textbf{(a)}~$\mathcal{P}_2\times\mathbb{Z}_2$ fails on the $2\theta$ flip block $CL\to LC$, whereas $\mathcal{P}_2\times\mathbb{Z}_5$ annihilates all three cross-sector blocks to machine precision ($\le 2.1\times 10^{-17}$); the diagonal block $LC\to LC$ ($\approx 2$) is invariant under all block-diagonal unitaries. \textbf{(b)}~Best/worst operator-norm approximation errors $\delta_k$ and worst/best spread across the five $\mathbb{Z}_5$ mod-$20$ sectors at max braid budget $L\le 16$ vs.\ $L\le 18$ ($\Delta L = +2$, vs.\ $+14.4$ for explicit signed twists).}
+  \label{tab:liouville}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}lcccc@{\hspace{1.2em}}lcccc@{}}
+    \toprule
+    \multicolumn{5}{@{}l}{\textbf{(a) $25\mathrm{D}$ Liouville block norms ($\eta = 0.05$)}} & \multicolumn{5}{l@{}}{\textbf{(b) Mod-$20$ $\mathbb{Z}_5$ sector synthesis tradeoff ($\min/\max\,\delta_k$)}} \\
+    \cmidrule(r{1.0em}){1-5} \cmidrule(l){6-10}
+    \textbf{Twirl} & $CC\!\to\!LC$ & $LC\!\to\!CC$ & $CL\!\to\!LC$ & $LC\!\to\!LC$ & \textbf{Gate} & $L\!\le\!16$ & Spread & $L\!\le\!18$ & Spread \\
+    \midrule
+    Bare ($1$) & $\ValLiouvBareCCtoLC$ & $\ValLiouvBareLCtoCC$ & $\ValLiouvBareCLtoLC$ & $\ValLiouvBareLCtoLC$ & $I$ & $0.0000/0.0000$ & $1.00\times$ & $0.0000/0.0000$ & $1.00\times$ \\
+    $\mathcal{P}_2$ ($16$) & $\ValLiouvPTwoCCtoLC$ & $\ValLiouvPTwoLCtoCC$ & $\ValLiouvPTwoCLtoLC$ & $\ValLiouvPTwoLCtoLC$ & $X$ & $0.0682/\ValModTwentyXMaxSixteen$ & $1.00\times$ & $0.0422/0.0682$ & $1.62\times$ \\
+    $\mathcal{P}_2\!\times\!\mathbb{Z}_2$ ($32$) & $\ValLiouvPTwoZTwoCCtoLC$ & $\ValLiouvPTwoZTwoLCtoCC$ & $\mathbf{\ValLiouvPTwoZTwoCLtoLC}$ & $\ValLiouvPTwoZTwoLCtoLC$ & $Y$ & $0.1128/0.1128$ & $1.00\times$ & $0.0936/0.0936$ & $1.00\times$ \\
+    $\mathcal{P}_2\!\times\!\mathbb{Z}_5$ ($80$) & $\ValLiouvPTwoZFiveCCtoLC$ & $\ValLiouvPTwoZFiveLCtoCC$ & $\mathbf{\ValLiouvPTwoZFiveCLtoLC}$ & $\ValLiouvPTwoZFiveLCtoLC$ & $Z$ & $0.0380/0.0857$ & $2.26\times$ & $0.0380/0.0380$ & $1.00\times$ \\
+    & & & & & $H$ & $\ValModTwentyHBestSixteen/\ValModTwentyHMaxSixteen$ & $\ValModTwentyHSpreadSixteen$ & $\ValModTwentyHBestEighteen/\ValModTwentyHMaxEighteen$ & $\ValModTwentyHSpreadEighteen$ \\
+    & & & & & $T$ & $0.0319/0.0921$ & $2.89\times$ & $0.0319/0.0319$ & $1.00\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Beyond two qubits, $3n$-anyon encoding develops an exponential backbone-leakage space ($16.0\text{--}23.5\%$ of Hilbert space for $n=3\text{--}6$, Table~\ref{tab:multiqubit}) that is completely blind to local single-qubit twirls. Switching to $4n$-anyon quadruples eliminates backbone leakage identically for all $n \ge 1$, while exposing a critical sign flip and an $n\ge 5$ global-twirl failure:
+
+\begin{table*}[tbp]
+  \centering
+  \caption{\textbf{Multi-qubit Fibonacci Hilbert-space decomposition ($n=1\text{--}6$ qubits): $3n$-anyon backbone leakage vs.\ $4n$-anyon zero-backbone-leakage architecture.} Each cell gives total dimension / backbone leakage (fraction) / local leakage. For $n=1$ with total vacuum charge $\mathbf{1}$, three $\tau$ anyons have $\dim = 1 < 2$ and cannot encode a qubit (N/A).}
+  \label{tab:multiqubit}
+  \footnotesize
+  \setlength{\tabcolsep}{7pt}
+  \begin{tabular}{@{}ccccc@{}}
+    \toprule
+    Qubits $n$ & Comp.\ $2^n$ & $3n$-anyon (total $\mathbf{1}$) & $3n$-anyon (total $\tau$) & $4n$-anyon (total $\mathbf{1}$) \\
+    \midrule
+    $1$ & $2$  & $1$ (N/A; $\dim < 2$) & $2 \; / \; 0 \; / \; 0$ & $2 \; / \; \mathbf{0} \; / \; 0$ \\
+    $2$ & $4$  & $5 \; / \; 0 \; / \; 1$ & $8 \; / \; 0 \; / \; 4$ & $13 \; / \; \mathbf{0} \; / \; 9$ \\
+    $3$ & $8$  & $21 \; / \; 0 \; / \; 13$ & $34 \; / \; 8\,(23.5\%) \; / \; 18$ & $89 \; / \; \mathbf{0} \; / \; 81$ \\
+    $4$ & $16$ & $89 \; / \; 16\,(18.0\%) \; / \; 57$ & $144 \; / \; 32\,(22.2\%) \; / \; 96$ & $610 \; / \; \mathbf{0} \; / \; 594$ \\
+    $5$ & $32$ & $377 \; / \; 64\,(17.0\%) \; / \; 281$ & $610 \; / \; 128\,(21.0\%) \; / \; 450$ & $4{,}181 \; / \; \mathbf{0} \; / \; 4{,}149$ \\
+    $6$ & $64$ & $1{,}597 \; / \; 256\,(16.0\%) \; / \; 1{,}277$ & $2{,}584 \; / \; 448\,(17.3\%) \; / \; 2{,}072$ & $28{,}657 \; / \; \mathbf{0} \; / \; 28{,}593$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{proposition}[$4n$-Anyon Quadruple Twist $T_4$ Sign Flip and Scalable Block-Independent $\mathbb{Z}_5^{\otimes n}$]
+\label{prop:4n_t4}
+On each four-$\tau$-anyon quadruple $\mathcal{H}_4 = V_{\mathbf{1}} \oplus V_\tau$ ($\dim V_{\mathbf{1}}=2$ computational, $\dim V_\tau=3$ local leakage):
+\begin{enumerate}
+  \item \emph{(Sub-braid failure and $T_4$ sign flip):} Three-anyon sub-braids in $\langle\sigma_1,\sigma_2\rangle$ act identically on $V_{\mathbf{1}}$ and a $2\mathrm{D}$ sub-block of $V_\tau$. The full quadruple ribbon twist $T_4 \coloneqq (\sigma_1\sigma_2\sigma_3)^4$ obeys $T_4|_c = \theta_c / \theta_\tau^4$, giving $T_4|_{V_{\mathbf{1}}} = \mathrm{e}^{+4\ii\pi/5}I_2$ and $T_4|_{V_\tau} = \mathrm{e}^{-2\ii\pi/5}I_3$ ($\le 1.3\times 10^{-15}$). Because computational and leakage total charges swap relative to $3$-anyon encoding, the computational-over-leakage relative phase \emph{flips sign} to $T_4(\mathrm{COMP})/T_4(\mathrm{LEAK}) = \theta_\tau^* = \mathrm{e}^{-4\ii\pi/5}$.
+  \item \emph{($n\ge 5$ global failure, $O(1)$-depth $\mathbb{Z}_5^{\otimes n}$, and explicit-$T_4$ overhead boundary):} Synchronized global twirling $\prod_{q=1}^n T_{4,q}^k$ ($k\in\mathbb{Z}_5$) imprints $\mathrm{e}^{+4\ii\pi w k/5}$ on leakage weight $w$, completely failing on weight-$5$ leakage at $n \ge 5$ (survival $1.0000$; Fig.~\ref{fig:extarc}(c)) and on equal-weight cross-sector coherences for all $n \ge 2$. Sampling \emph{block-independent} $\prod_{q=1}^n T_{4,q}^{k_q}$ ($k_q \in \mathbb{Z}_5$ independent per qubit) annihilates all $c \neq c'$ coherences to $<10^{-15}$ at $O(1)$ circuit depth and $n$-independent Monte Carlo shot complexity $O(1/\epsilon_{\mathrm{stat}}^2)$. Crucially, however, Proposition~\ref{prop:writhe}'s single-qubit mod-$20$ writhe compilation does \emph{not} transfer directly to $4n$-anyon quadruples: $3$-anyon sub-braids $\langle\sigma_1,\sigma_2\rangle$ leave $V_{\mathbf{1}}$ degenerate with a $2\mathrm{D}$ sub-block of $V_\tau$ (item~1), while full $4$-strand braids in $B_4 = \langle\sigma_1,\sigma_2,\sigma_3\rangle$ act irreducibly (non-scalarly in $\SU(3)$) on the $3\mathrm{D}$ leakage sector $V_\tau$ (verified by non-commuting $\ker(\rho_{V_{\mathbf{1}}})$ elements $\sigma_1\sigma_3^{-1}$ and $\sigma_2\sigma_1\sigma_3^{-1}\sigma_2^{-1}$), so enforcing a scalar leakage phase requires $11\mathrm{D}$ joint $\SU(2)\times\SU(3)$ compilation. Deploying explicit signed twists $T_4^{\pm k} = (\sigma_1\sigma_2\sigma_3)^{\pm 4k} = (\sigma_1\sigma_3\sigma_2)^{\pm 4k}$ ($k\in\{-2,-1,0,1,2\}$, $\mathbb{E}[|k|]=1.2$) therefore costs $28.8$ elementary braids ($19.2$ parallel brick-wall layers, since $[\sigma_1,\sigma_3]=0$) per qubit per isolated cycle---halved in multi-cycle circuits by Wallman--Emerson twist merging ($T_{4,q}^{-k_m}T_{4,q}^{+k_{m+1}}$) to $14.4$ elementary braids ($9.6$ parallel layers) per qubit per cycle (lowering calibrated $20$-cycle SC/Ion gains to $\ValSCTFourMergedGain/\ValIonTFourMergedGain$ merged and $\ValSCTFourUnmergedGain/\ValIonTFourUnmergedGain$ unmerged; Appendix~\ref{app:extended}).
+\end{enumerate}
+\end{proposition}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig07_ext_arc_6anyon.pdf}
+  \caption{\textbf{Liouville decomposition, mod-$20$ writhe arithmetic, $4n$-anyon scaling, and six-digit channel reconciliation (Theorem~\ref{thm:extarc}, Propositions~\ref{prop:writhe}--\ref{prop:4n_t4}).} \textbf{(a)}~$25\mathrm{D}$ Liouville norms: $\mathcal{P}_2\times\mathbb{Z}_2$ fails on $CL\to LC$ ($5.9\times 10^{-4}$), whereas $\mathcal{P}_2\times\mathbb{Z}_5$ kills both blocks to $\le 2\times 10^{-17}$. \textbf{(b)}~Complex unit circle proving the mod-$20$ $(W,s)$ partition (blue stars, $\Sigma=0$) vs.\ the $\ValModTenTrapPct$ residual vector of naive mod-$10$ fixed-$s$ sampling (red). \textbf{(c)}~Synchronized global $\mathbb{Z}_5$ fails at $n\ge 5$ ($w=5$ survival $1.00$), whereas block-independent $\mathbb{Z}_5^{\otimes n}$ kills all cross-sector survival to $<10^{-15}$. \textbf{(d)}~Six-digit multi-cycle reconciliation ($M=1\text{--}20$, $\eta=0.05$) matching Watrous SDP to $D_\diamond = 1 - F_e = \frac{5}{4}r_{\mathrm{comp}}-\frac{1}{4}L_1$ ($\Delta\le 10^{-10}$). \textbf{(e)}~Depth-$100$ depolarizing scaling ($p_{\mathrm{dep}}=10^{-3}$): writhe-compiled twirling beats explicit $14.4$-braid twists $2.87\times$ at $M=50$. \textbf{(f)}~$30$-cycle coherent Rabi leakage ($22.3\times$ on $\ket{11}$) vs.\ linear Wood--Gambetta DLM ($L_2=4L_1$).}
+  \label{fig:extarc}
+\end{figure*}
+
+\subsection{Channel Reconciliation, Unitality Boundary, and Easy-Layer Synergy}
+
+To evaluate multi-cycle performance composably, we adopt the full diamond norm restricted to computational inputs, $\errL(\mathcal{E}, U) \coloneqq \|(\mathcal{E} - \mathcal{U})\circ\mathcal{V}_C\|_\diamond = 2\Ddiam$~\cite{Watrous2009,Watrous2013,Brenner2026} (Appendix~\ref{app:sdp}).
+
+\begin{theorem}[Pauli-Stochastic Projection, Unitality Boundary, and Easy-Layer Synergy]
+\label{thm:imperfect}
+Let $\mathcal{E}$ be any CPTP channel on $\mathcal{H}_5$:
+\begin{enumerate}
+  \item \emph{(Exact Pauli-stochastic identity and unitality boundary):} $\mathcal{P}_2\times\mathbb{Z}_5$ projects $\mathcal{E}$ onto a block-diagonal general Pauli-stochastic channel $\sum_{P\in\mathcal{P}_2} q_P P(\cdot)P$ (generally non-uniform across the $15$ non-identity Paulis) plus Wood--Gambetta leakage/seepage $(L_1, L_2)$~\cite{Wood2018}. For \emph{every} CPTP channel---whether unital or non-unital---and arbitrary depth $M$,
+  \begin{multline}
+    \Ddiam(\text{Ext-ARC}, M) = \tfrac{1}{2}\errL \\
+    = 1 - F_e(M) = \tfrac{5}{4}r_{\mathrm{comp}}(M) - \tfrac{1}{4}L_1(M).
+    \label{eq:exact_reconcile}
+  \end{multline}
+  Under \emph{unitality} ($\mathcal{E}(I_5) = I_5$), detailed balance enforces $L_2 = 4L_1$, causing a $<0.9\%$ seepage backflow offset between $1 - F_e(M)$ and $1 - (1 - p_{\mathrm{err},1})^M$ at $M=20$. For \emph{non-unital} noise (e.g., asymmetric computational-to-leakage decay with $L_2 \neq 4L_1$), Eq.~\eqref{eq:exact_reconcile} remains exact while leakage follows the general two-rate Markov law $P_L(M) = \frac{L_1}{L_1+L_2}[1 - (1 - L_1 - L_2)^M]$.
+  \item \emph{(Full-diamond noisy-twist bound):} When explicit signed twists ($\bar{L}_{\mathrm{tw}}=14.4$) suffer per-braid coherent error $\epsilon_{\mathrm{tw}}$ and $5\mathrm{D}$ depolarizing rate $p_{\mathrm{tw}}$ (exact full diamond norms $\frac{48}{25}p$ on $\mathcal{H}_5$ and $\frac{19}{10}p$ on $V_C$),
+  \begin{align}
+    &\errL(\mathcal{W}_{\mathrm{imp}}, I)
+    \le \errL\bigl(\mathcal{T}_{G_{\mathrm{ext}}}(\mathcal{E}), I\bigr) \nonumber \\
+    &\quad + 2\bar{L}_{\mathrm{tw}}\epsilon_{\mathrm{tw}}
+       + \tfrac{19}{10}\,\bar{L}_{\mathrm{tw}} p_{\mathrm{tw}}
+       + O(\epsilon_{\mathrm{tw}}^2, p_{\mathrm{tw}}^2).
+    \label{eq:th5_bound}
+  \end{align}
+  \item \emph{(Wallman--Emerson noisy easy-layer synergy):} Because single-qubit braids $\sigma_1,\sigma_2,\sigma_4,\sigma_5$ and their errors are strictly block-diagonal on $\ket{\NC}\oplus V_C$, frame-dependent easy-layer errors $\varepsilon_{\mathrm{easy}}$ (physical or finite-length synthesis error $\delta_k$ from Proposition~\ref{prop:writhe}) still annihilate $O(\eta_{\mathrm{hard}})$ leakage coherence identically, leaving bilinear coherence $O(\eta_{\mathrm{hard}}\varepsilon_{\mathrm{easy}})$ ($5.0\times$ lower than generic leaking easy layers) and nearly lossless $\Ddiam$ whenever $\varepsilon_{\mathrm{easy}} \lesssim \eta_{\mathrm{hard}}^2$. Compiling easy frames via Act~II CECC suppresses $\varepsilon_{\mathrm{easy}}$ from $O(\epsilon)$ to $O(\epsilon^2)$, closing both defense layers into a self-consistent feedback loop.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Uniform Depolarizing-Leakage Channel via $\mathrm{Cl}_2 \times \mathbb{Z}_5$]
+\label{cor:cl2}
+Upgrading $\mathcal{P}_2$ to the $11{,}520$-element two-qubit Clifford group $\mathrm{Cl}_2$ ($|\mathrm{Cl}_2\times\mathbb{Z}_5|=57{,}600$) isotropizes all $15$ non-identity Pauli eigenvalues onto a single uniform depolarizing-leakage channel (DLE)~\cite{Wood2018}, collapsing PTM spread from $0.0895$ to $1.1\times 10^{-16}$.
+\end{corollary}
+
+Table~\ref{tab:reconcile} and Fig.~\ref{fig:hybrid} verify every clause of Theorem~\ref{thm:imperfect}: Eq.~\eqref{eq:exact_reconcile} holds to $\le \ValRecMTwentyErr$ for unital channels and to $\le \ValNonUnitalIdErr$ for a strongly non-unital decay channel ($\gamma_\downarrow = 0.02$, $L_2/L_1 = \ValNonUnitalRatio \neq 4$); block-diagonal Fibonacci easy frames maintain $5.0\times$ lower coherence than leaking frames and outperform $\mathcal{P}_2$-RC up to $\varepsilon_{\mathrm{easy}} = 0.6\eta_{\mathrm{hard}}$ (Fig.~\ref{fig:hybrid}(c)); and the $32\times 32$ Watrous SDP phase map peaks at $181\times$ net gain (Fig.~\ref{fig:hybrid}(d)). An important hardware distinction applies to Theorem~\ref{thm:imperfect}(3): while \emph{native} topological braiding over-rotations on $\sigma_1,\sigma_2,\sigma_4,\sigma_5$ preserve $\ket{\NC}\oplus V_C$ block-diagonality identically, in \emph{digital} string-net and quantum-double emulations~\cite{Xu2024,Minev2025,Lo2026} compiling each logical braid into multi-qubit physical circuits can induce underlying physical crosstalk across $\ket{\NC}\leftrightarrow V_C$ as well as leakage outside the emergent code space. In that digital regime, the easy-layer behavior interpolates from the block-diagonal curve toward the generic leaking-frame bound in the Fig.~\ref{fig:hybrid}(c) inset and should be paired with stabilizer-syndrome leakage suppression.
+
+\begin{table*}[tbp]
+  \centering
+  \caption{\textbf{Exact six-digit multi-cycle channel reconciliation and unitality boundary (Theorem~\ref{thm:imperfect}, $\eta = 0.05$).} Unifies Watrous SDP $\Ddiam = \frac{1}{2}\errL$, $1-F_e$, $\frac{5}{4}r_{\mathrm{comp}}-\frac{1}{4}L_1$, and $1-(1-p_1)^M$ across both unital coherent channels ($L_2=4L_1$) and a strongly non-unital asymmetric decay channel ($\gamma_\downarrow=0.02$, $L_2/L_1 = \ValNonUnitalRatio \neq 4$).}
+  \label{tab:reconcile}
+  \footnotesize
+  \setlength{\tabcolsep}{6.5pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{Protocol / Channel ($M$)} & $\Ddiam$ (SDP) & $1 - F_e$ & $\tfrac{5}{4}r_{\mathrm{comp}} - \tfrac{1}{4}L_1$ & $1 - (1 - p_1)^M$ & $|\Delta_{\mathrm{id}}|$ \\
+    \midrule
+    Bare unital ($M=1$) & $0.061149$ & $0.002733$ & $0.002733$ & --- & --- \\
+    $\mathcal{P}_2$-RC unital ($M=1$) & $0.007353$ & $0.002733$ & $0.002733$ & --- & --- \\
+    Ext-ARC unital ($M=1$) & $\mathbf{\ValRecMOneD}$ & $\ValRecMOneD$ & $\ValRecMOneD$ & $\ValRecMOneD$ & $\ValRecMOneErr$ \\
+    Bare unital ($M=20$) & $\ValBareMTwentyD$ & --- & --- & --- & --- \\
+    $\mathcal{P}_2$-RC unital ($M=20$) & $\ValPauliMTwentyD$ & --- & --- & --- & --- \\
+    Ext-ARC unital ($M=20$) & $\mathbf{\ValRecMTwentyD}$ & $\ValRecMTwentyD$ & $\ValRecMTwentyD$ & $\ValRecMTwentyAnl$ & $\ValRecMTwentyErr$ \\
+    \midrule
+    Ext-ARC \emph{non-unital} ($\gamma_\downarrow\!=\!0.02$, $M\!=\!1$) & $\mathbf{0.022679}$ & $0.022679$ & $0.022679$ & $0.022679$ & $9.1\times 10^{-11}$ \\
+    Ext-ARC \emph{non-unital} ($\gamma_\downarrow\!=\!0.02$, $M\!=\!20$) & $\mathbf{0.367220}$ & $0.367220$ & $0.367220$ & $0.367971$ & $\ValNonUnitalIdErr$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig08_hybrid_and_phase_diagram.pdf}
+  \caption{\textbf{Hybrid depth scaling, full-diamond twist bound, Wallman--Emerson noisy easy-layer synergy, and $32\times 32$ SDP phase map (Theorem~\ref{thm:imperfect}).} \textbf{(a)}~$30$-cycle composable error $\errL$ ($\epsilon_{\mathrm{coh}}=0.03$, $p_{\mathrm{incoh}}=10^{-4}$): noisy-twist Hybrid cuts depth-$20$ error $30.1\times$. \textbf{(b)}~Exact SDP $\errL$ for noisy explicit twists strictly obeys Eq.~\eqref{eq:th5_bound}. \textbf{(c)}~Noisy easy-layer threshold ($\eta_{\mathrm{hard}}=0.05$): compiling easy frames via Act~II CECC locks $\varepsilon_{\mathrm{easy}}\lesssim\eta_{\mathrm{hard}}^2$ (blue zone), while block-diagonal Fibonacci easy frames cut residual $\mathrm{coh}_{CL}$ $5.0\times$ below leaking frames (inset). \textbf{(d)}~$32\times 32$ Watrous SDP net-gain map ($M=10$, peak $181\times$) with SC and Ion operating points.}
+  \label{fig:hybrid}
+\end{figure*}
+
+% ============================================================================
+\section{Act IV: Microscopic Kitaev Y-Junction BdG Reality Check}
+\label{sec:microscopic}
+% ============================================================================
+
+To subject our discrete algebraic predictions to an uncompromising microscopic test beyond phenomenological models, we execute full continuous-time Bogoliubov--de Gennes (BdG) simulations on a finite-size Kitaev Y-junction and $4\mathrm{D}$ parity-sector open-system Universal Lindblad dynamics (extended multi-arm tri-junction, $1/f^\alpha$ filter, and digital SC/Ion/$D(S_3)$ benchmarks appear in Appendix~\ref{app:extended}).
+
+\subsection{Model I vs.\ Model II Finite-Size Kitaev BdG and Proposition~\ref{prop:kitaev_m2}}
+\label{sec:bdg}
+
+We simulate a $9$-site ($18$-Majorana) two-chain plus central-ancilla Kitaev Y-junction~\cite{Kitaev2001,Alicea2011,vanHeck2012} ($L_{\mathrm{arm}}=4$ sites per chain, $J_{\max}=0.8\Delta$, constant-gap $C^2$ quintic ramps with sweet-spot single-braid infidelity $6.1\times 10^{-12}$ and leakage $4.5\times 10^{-6}$ at $T_b=120$) and confront two physically distinct hybridization models:
+\begin{itemize}
+  \item \emph{Model~I (active-pair exchange bell):} Artificial $\sin^2(\pi t/T_b)$ hybridization applied solely to the actively braided Majorana pair at the sweet spot $\mu = 0$. Single-step BdG tomography recovers pure aligned axes $B_1^{\pm 1} \to (0,0,-0.0632)$ and $B_2^{\pm 1} \to (-0.0866,0,0)$ (Fig.~\ref{fig:bdg}(b)), where the naive active-pair $L=8$ $X$ word $(1,1,2,2,1,1,2,-2)$ yields a $\ValModelOneXGain$ infidelity gain. Model~I represents platforms where interactions occur only during active exchange pulses.
+  \item \emph{Model~II (real intrinsic finite-size hybridization, zero artificial envelope):} Real detuning ($\mu_L = \mu$, $\mu_R = 1.37\mu$), hopping--pairing mismatch ($t \neq \Delta$), or random on-site disorder ($\sigma_\mu = 0.25$) in finite-length quantum-dot Kitaev chains~\cite{Dvir2023,tenHaaf2025,Bordin2025,Tsintzis2024,Miles2026}. Here both arms carry \emph{always-on} static $Z$ splittings $E_L \sim (\mu_L/2t)^4$ and $E_R \sim (\mu_R/2t)^4$. While $B_1^{\pm 1}$ commutes with $Z$ and accumulates pure $(0,0,-c_1)$, executing $B_2^{\pm 1}$ rotates the always-on $Z$ splitting in the instantaneous adiabatic moving frame, generating two independent $y$--$z$ mixed error vectors (Fig.~\ref{fig:bdg}(b)):
+  \begin{align}
+    \mathbf{w}_{\mathrm{eff}}(B_2^{+1}) &= (0, -a, -b), \nonumber \\
+    \mathbf{w}_{\mathrm{eff}}(B_2^{-1}) &= (0, +b, -a),
+    \label{eq:moving_frame}
+  \end{align}
+  with $a, b, c_1 > 0$ and measured asymmetry $b/a = \ValModelTwoBA \neq 1$ at $\mu=0.20$ because the right arm idles along $Z$ while the left arm rotates.
+\end{itemize}
+
+Feeding the naive Model~I $L=8$ $X$ word directly into real detuned Model~II degrades performance by $2\times$ (gain $\ValModelTwoNaiveXGain$ at $\mu=0.10$, $0.45\times$ at $\Delta=0.95$, and $\ValDisorderNaiveXGain$ under random disorder). Analyzing the three-channel moving-frame cocycle $(c_1, a, b)$ explains this failure exactly:
+
+\begin{proposition}[Moving-Frame $\mathbb{Z}_2 = \{I, Z\}$ Obstruction in Intrinsic Finite-Size Kitaev Chains]
+\label{prop:kitaev_m2}
+Under the exact three-channel always-on moving-frame cocycle of Eq.~\eqref{eq:moving_frame} ($B_1^{\pm 1}: -c_1\mathbf{e}_z$, $B_2^{+1}: -a\mathbf{e}_y - b\mathbf{e}_z$, $B_2^{-1}: +b\mathbf{e}_y - a\mathbf{e}_z$), the exact mod-$(2, 4, 4)$ automaton spans $\ValModelTwoStates$ reachable states whose sole zero-error gates are $\mathbb{Z}_2 = \{I, Z\}$ at all finite lengths $L < \infty$, forbidding both $X$ and $Y$ (algebraically witnessed by $\sum_\alpha(v_{a,\alpha}+v_{b,\alpha}) \equiv 0 \pmod 4$ on $\{I,Z\}$ vs.\ $\equiv 2 \pmod 4$ on $\{X,Y\}$ whenever $\mathbf{v}_c=0$ and $\mathbf{v}_a,\mathbf{v}_b$ are even; proof in Appendix~\ref{app:proofs}). Minimal lengths are $I$: $L_{\min} = 4$ $(2,2,2,2)$ and $Z$: $L_{\min} = 8$ $(1,1,2,2,1,-1,2,2)$ (distinct from the naive active-pair $Z$ word $(1,-1,2,2,1,1,2,2)$, which fails to cancel channels $a, b$).
+\end{proposition}
+
+\subsection{Hahn-Echo Comparison, Dynamic Crosstalk, and $4\mathrm{D}$ Parity ULE}
+
+Deploying the Proposition~\ref{prop:kitaev_m2} intrinsic-aware $Z$ word $(1,1,2,2,1,-1,2,2)$ on the zero-envelope Model~II BdG lattice delivers decisive real-lattice gains (Fig.~\ref{fig:bdg}(c)--(e)): at $\mu=0.10$, diamond distance plunges from $\ValModelTwoBareZMuTen$ (bare $Z$) and $\ValModelTwoNaiveZMuTen$ (naive active $Z$) to $\ValModelTwoIntrZMuTen$ ($\ValModelTwoGainMuTen$ suppression, peaking at $\ValModelTwoGainPeak$ at $\mu=0.085$), raising the empirical log-log slope versus $E_L + E_R$ from $\ValModelTwoSlopeBare$ (bare) and $\ValModelTwoSlopeNaive$ (naive) to $\ValModelTwoSlopeIntr$. Across $\ValDisorderSamples$ random on-site disorder samples ($\sigma_\mu = 0.25$, no prior knowledge of disorder), median $\Ddiam$ drops from $\ValDisorderBareMed$ to $\ValDisorderIntrMed$ ($\ValDisorderMedGain$ median gain, Fig.~\ref{fig:bdg}(d)), and scanning $T_b \in [20, 400]$ at $\mu=0.12$ maps a crisp U-shaped golden window balancing the diabatic bulk-leakage wall ($T_b \lesssim 70$) against splitting accumulation ($17.2\times$ total error gain at $T_b = 300$, Fig.~\ref{fig:bdg}(e)).
+
+Three physical questions immediately arise regarding Proposition~\ref{prop:kitaev_m2}:
+\begin{enumerate}
+  \item \emph{Why does $(1,1,2,2,1,-1,2,2)$ outperform a standard Hahn echo, and what about freely reduced words?} Because $B_1$ commutes with $Z$ while $B_2^2 = -\ii X$ acts as a $\pi$ flip, one might replace the reciprocal pair $(1,-1)$ with a passive idle wait of duration $2T_b$ (forming a $6$-braid Hahn echo $B_2^2 \cdot \mathrm{idle}(2T_b) \cdot B_2^2 \cdot B_1^2$ of identical total duration $8T_b$). Direct $9$-site BdG simulation at $\mu=0.10, T_b=150$ reveals that this Hahn echo achieves only \textbf{$\ValHahnGain$} suppression, whereas intrinsic-aware $Z$ achieves \textbf{$\ValIntrZGainZero$}---\textbf{$\ValIntrZOverHahn$ better at equal total duration} (amber diamond in Fig.~\ref{fig:bdg}(c)). The physical reason is \emph{trajectory renormalization}: transporting $\gamma_1, \gamma_2$ through the central ancilla during $B_1$ alters their effective hybridization integral ($c_1 \neq c_{\mathrm{idle}}$ by $\sim 16\%$), which passive idling cannot match, whereas the reciprocal braid pair $(1,-1)$ matches $c_1(B_1)=c_1(B_1^{-1})$ identically by $T$-even symmetry. Enforcing strict \emph{free reduction} (forbidding adjacent inverse pairs) leaves $I$ unchanged ($L_{\min}^{\mathrm{red}}(I)=4$) while increasing the shortest Model~II $Z$ word to $L_{\min}^{\mathrm{red}}(Z) = 10$ via $(1,2,1,2,2,-1,2,1,2,2)$ (verified absent at $L\le 8$; Table~\ref{tab:dict}). In $9$-site BdG at $\mu=0.10, T_b=150$, this length-$10$ reduced word achieves comparable coherent suppression ($89.7\times$ vs.\ $83.9\times$), so the intentional $(1,-1)$ shuttle saves $20\%$ total circuit duration and lowers exposure to quasiparticle poisoning.
+  \item \emph{Robustness to dynamic capacitive crosstalk $\delta\mu(t)$:} Modulating tunnel valves $J(t)$ in quantum-dot chains capacitively perturbs adjacent dot potentials by $\delta\mu(t) = \kappa J_{\max}(c+s-1)$. Re-running the $9$-site BdG lattice across $\kappa \in [0, 0.10]$ confirms that intrinsic-aware $Z$ retains $\ValIntrZGainTen$ suppression even at $10\%$ dynamic crosstalk (because $T$-even symmetry of the quintic ramp preserves $c_1(B_1)=c_1(B_1^{-1})$ and the $B_2^{\pm 1}$ moving-frame relation).
+  \item \emph{Role of $\{I, Z\}$ protection in a full gate set:} Because intrinsic Model~II forbids exact discrete cancellation of $X$ and $Y$ at all finite $L$, discrete Ising CECC protects \emph{idle memory} ($I$, $L=4$) and \emph{diagonal phase gates} ($Z$, $L=8$), while non-diagonal Majorana rotations ($X, Y, T$) should pair discrete protection with continuous geometric pulse shaping~\cite{Karzig2016,Yu2025,Zeng2026}.
+\end{enumerate}
+Two experimental boundaries temper these BdG results: (i)~the $9$-site Kitaev Y-junction is a non-interacting mean-field BdG Hamiltonian omitting Coulomb repulsion and charging-energy renormalization present in short quantum-dot chains~\cite{Tsintzis2024,Miles2026}; and (ii)~the $10\%$ dynamic capacitive crosstalk robustness relies on the time-reversal symmetry of the $C^2$ quintic ramp preserving $c_1(B_1) = c_1(B_1^{-1})$, so asymmetric pulse distortion or gate-voltage hysteresis can reintroduce first-order coherent residuals.
+
+Finally, coupling a four-Majorana tetron ($4\mathrm{D}$ Hilbert space $V_{\mathrm{even}}\oplus V_{\mathrm{odd}}$) to an Ohmic bosonic bath and quasiparticle poisoning (QPP) via the Nathan--Rudner Universal Lindblad Equation (ULE, incorporating the $2021$ erratum~\cite{Nathan2020,Nathan2021Erratum,Bhattacharyya2026}) yields the open-system operating boundary (Fig.~\ref{fig:bdg}(f))
+\begin{equation}
+  \gamma \tau_b \lesssim \ValULEParetoSlope\,\epsilon_{\mathrm{hyb}}
+  \label{eq:ule_pareto}
+\end{equation}
+(pure-poisoning threshold $\Gamma_{\mathrm{qp}}^* T_b = 1.31\times 10^{-3}$ at $\epsilon_{\mathrm{hyb}}=0.04$). At the $1\text{--}12\,\mathrm{ms}$ parity lifetimes reported for InAs--Al wires~\cite{MicrosoftAzureQuantum2025} ($\Gamma_{\mathrm{qp}}\tau_b \sim 10^{-4}\text{--}10^{-3}$, whose topological origin remains debated~\cite{Legg2026,MicrosoftReply2026}), $L=8$ CECC requires $\epsilon_{\mathrm{hyb}}\gtrsim 5\times 10^{-3}$, whereas multi-second parity lifetimes (reported in unrefereed InAs--Pb preprints~\cite{Aghaee2025XZ,Aghaee2026Majorana2}, pending independent $X$-readout and braiding verification) would sustain $>15\times$ gains down to $\epsilon_{\mathrm{hyb}}\sim 10^{-3}$. Extended microscopic benchmarks---including the Sau--Clarke--Tewari single-Majorana tri-junction valve (eliminating a $\ValTriJuncPureHopLeak$ pure-hopping central-mode plateau down to $\ValTriJuncZeroLeakTen$ at $L_{\mathrm{arm}}=10$), $1/f^\alpha$ discrete braid filtering ($F(\omega)\propto\omega^2$, $4{,}318\times$ pink-noise suppression), calibrated digital superconducting ($8.90\times$) and trapped-ion ($34.1\times$) $20$-cycle stress tests, and the full eight-anyon $D(S_3)$ topological-spin map ($\mathbb{Z}_3$/$\mathbb{Z}_6$)---are consolidated in Appendix~\ref{app:extended}.
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig09_microscopic_bdg_ule.pdf}
+  \caption{\textbf{Real finite-size Kitaev Y-junction BdG (Model~I vs.\ Model~II, Proposition~\ref{prop:kitaev_m2}) and $4\mathrm{D}$ parity ULE phase map.} \textbf{(a)}~$9$-site ($18$-Majorana) two-chain plus central-ancilla Y-junction with $C^2$ quintic ramps. \textbf{(b)}~Single-step BdG tomography contrasting Model~I pure-$X$ active bell vs.\ Model~II always-on moving-frame $y$--$z$ mixing ($B_2^+: (-a,-b)$, $B_2^-: (+b,-a)$, $b/a=\ValModelTwoBA$). \textbf{(c)}~Model~II zero-envelope $Z$-gate scaling vs.\ $E_L+E_R$: bare ($\ValModelTwoSlopeBare$), naive active $Z$ ($\ValModelTwoSlopeNaive$), and equal-duration Hahn echo ($\ValHahnGain$, amber diamond) vs.\ intrinsic-aware $Z$ (\texttt{1 1 2 2 1 -1 2 2}, slope $\ValModelTwoSlopeIntr$, $\ValModelTwoGainMuTen$ at $\mu=0.10$, shaded diabatic floor). \textbf{(d)}~$\ValDisorderSamples$-sample random disorder ($\sigma_\mu=0.25$): intrinsic $Z$ attains $\ValDisorderMedGain$ median gain while naive $X$ degrades ($\ValDisorderNaiveXGain$). \textbf{(e)}~U-shaped $T_b$ golden window ($\mu=0.12$, $17.2\times$ total-error gain at $T_b=300$). \textbf{(f)}~$4\mathrm{D}$ parity-sector Nathan--Rudner ULE (2021 erratum) phase map establishing $\gamma\tau_b \lesssim \ValULEParetoSlope\,\epsilon_{\mathrm{hyb}}$.}
+  \label{fig:bdg}
+\end{figure*}
+
+% ============================================================================
+\section{Scope, Limitations, and Open Problems}
+\label{sec:limitations}
+% ============================================================================
+
+To state transparently where our framework excels and where it breaks down, Table~\ref{tab:limits} summarizes seven explicit physical, architectural, and mathematical boundaries established by our analysis.
+
+\begin{table*}[tbp]
+  \centering
+  \caption{\textbf{Quantitative scope, operating regimes, and explicit failure boundaries of CECC and Writhe-Compiled Ext-ARC.}}
+  \label{tab:limits}
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{@{}p{2.95cm}p{4.65cm}p{3.95cm}p{4.15cm}@{}}
+    \toprule
+    \raggedright\textbf{Limitation Axis} & \raggedright\textbf{Physical / Mathematical Mechanism} & \raggedright\textbf{Failure / Break-Even Criterion} & \raggedright\textbf{Mitigation / Diagnostic} \tabularnewline
+    \midrule
+    \raggedright 1. Non-compact $T$-even IFSK (Open Problem) &
+    \raggedright Poincar\'e recurrence $a^k$ drifts $O(1)$ on non-compact $G$; noisy Pauli anchors saturate Newton--Schulz (Thm.~\ref{thm:sk}(3)). &
+    \raggedright Decoupled-$1\mathrm{D}$ / Pell positive synthesis scales linearly $O(\|\mathbf{v}\| + 1/\delta)$ (not polylog). &
+    \raggedright Use $10\mathrm{D}$ MITM / Carath\'eodory LP at finite depth, or exact DD Pauli anchors; anchor-free polylog remains open. \tabularnewline
+    \addlinespace[2pt]
+    \raggedright 2. Moving-frame Kitaev Model~II &
+    \raggedright Always-on finite-size $Z$ splittings rotate under $B_2^{\pm 1}$, causing naive Model~I $L=8$ $X$ to degrade $2\times$ (Prop.~\ref{prop:kitaev_m2}). &
+    \raggedright Exact cancellation restricts to $\mathbb{Z}_2=\{I,Z\}$; $X, Y$ forbidden for all $L<\infty$. &
+    \raggedright Deploy intrinsic-aware $Z$ (\mbox{\texttt{1 1 2 2 1 -1 2 2}}) for $\ValModelTwoGainMuTen$ gain ($\ValIntrZOverHahn$ over Hahn echo); pair with continuous ramps for $X, Y$~\cite{Karzig2016}. \tabularnewline
+    \addlinespace[2pt]
+    \raggedright 3. Temporal correlations ($1/f^\alpha$) &
+    \raggedright CECC requires quasi-static $\epsilon$ across $L\tau_{\mathrm{braid}}$; fast noise breaks cancellation inside long words~\cite{Burgelman2025}. &
+    \raggedright Filter cutoff violated above $\omega_c\tau_{\mathrm{braid}} \approx 0.23$ (Fig.~\ref{fig:digital}(b)). &
+    \raggedright Use short $L\le 20$ MITM or zero-cost Garside-fiber rewrites paired with writhe Ext-ARC. \tabularnewline
+    \addlinespace[2pt]
+    \raggedright 4. Stochastic noise \& noisy easy layer &
+    \raggedright Long KBS kicks ($L\gtrsim 434$) and explicit twists ($\bar{L}_{\mathrm{tw}}=14.4$) amplify $p_{\mathrm{incoh}}$; frame-dependent $\delta_k$ and digital multi-qubit crosstalk break easy-layer block-diagonality. &
+    \raggedright $p_{\mathrm{incoh}} > p_{\mathrm{incoh}}^*$ (Eq.~\eqref{eq:kbs_breakeven}), $p_{\mathrm{incoh}}\gtrsim \epsilon_{\mathrm{coh}}^2$ (Fig.~\ref{fig:hybrid}(d)), or $\varepsilon_{\mathrm{easy}}\gtrsim 0.4\,\eta_{\mathrm{hard}}$. &
+    \raggedright Use mod-$20$ writhe twirling ($\Delta L \le 2$) + CECC-compiled easy frames ($\varepsilon_{\mathrm{easy}}\lesssim\eta_{\mathrm{hard}}^2$) and $10\mathrm{D}$ MITM; pair digital emulations with syndrome leakage mitigation. \tabularnewline
+    \addlinespace[2pt]
+    \raggedright 5. Multi-qubit $3n$, global $\mathbb{Z}_5$, \& $4n$ $T_4$ cost &
+    \raggedright $3n$-anyon backbone leakage ($16\text{--}23.5\%$) is blind to local twirls; global $\mathbb{Z}_5$ fails at $n\ge 5$; Prop.~\ref{prop:writhe} $3$-anyon writhe does not transfer to $4n$-anyon $V_\tau$ (Prop.~\ref{prop:4n_t4}). &
+    \raggedright Failure at $n\ge 3$ ($3n$) or $n\ge 5$ (global); explicit $T_4^{\pm k}$ adds $28.8$ isolated ($14.4$ merged; $9.6$ parallel) braids/qubit/cycle. &
+    \raggedright Use $4n$-anyon block-independent $\mathbb{Z}_5^{\otimes n}$ with multi-cycle twist merging ($\ValSCTFourMergedGain/\ValIonTFourMergedGain$ SC/Ion); $B_4$ joint $\SU(2)\!\times\!\SU(3)$ compilation remains open. \tabularnewline
+    \addlinespace[2pt]
+    \raggedright 6. QPP \& diabatic window &
+    \raggedright Unitary braiding cannot correct parity flips or bulk excitations~\cite{Bhattacharyya2026}. &
+    \raggedright $\gamma\tau_b \gtrsim \ValULEParetoSlope\,\epsilon_{\mathrm{hyb}}$ or diabatic $T_b \lesssim 70\,\Delta^{-1}$ (Fig.~\ref{fig:bdg}(e)--(f)). &
+    \raggedright Operate inside U-shaped $T_b$ window with SCT valves, Blackman ramps, and outer active QEC. \tabularnewline
+    \addlinespace[2pt]
+    \raggedright 7. Solid-state Majorana maturity &
+    \raggedright Nanowire gap protocols remain debated~\cite{MicrosoftAzureQuantum2025,Legg2026,MicrosoftReply2026}; Pb-tetron preprints lack $X$-readout/braiding~\cite{Aghaee2025XZ,Aghaee2026Majorana2}. &
+    \raggedright Absence of well-separated MZMs invalidates the low-energy subspace. &
+    \raggedright Framework is hardware-agnostic, applying directly to quantum-dot chains~\cite{Dvir2023,tenHaaf2025,Bordin2025} and digital anyons~\cite{Xu2024,Minev2025,Lo2026}. \tabularnewline
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Four open research directions emerge naturally: (i)~settling whether anchor-free inverse-free polylogarithmic compilation exists on non-compact semidirect Lie groups (Theorem~\ref{thm:sk}(3)); (ii)~extending the finite-image obstruction pyramid to non-semisimple Ising TQFTs with neglectons~\cite{Iulianelli2025,Iulianelli2026}, which may lift the semisimple Theorem~\ref{thm:v4} barrier; (iii)~lifting cocycle compilation to exact second-order Magnus cancellation ($\Omega_2 = 0$, $O(\epsilon^3)$) building on palindromic azimuthal nesting; and (iv)~unifying mod-$20$ writhe-compiled twirling with Measurement Randomized Compiling~\cite{Beale2023MRC,Hashim2025MRC} for fault-tolerant braided-and-fused non-Clifford magic-state injection in $D(S_3)$~\cite{Lo2026,Marecek2026}.
+
+% ============================================================================
+\section*{Code and Data Availability}
+% ============================================================================
+
+The open-source Python package \texttt{TopBraidCECC}---implementing all braid representations, Magnus and $1/f^\alpha$ filter engines, Ising mod-$2$/mod-$4$/Model~II verifiers, zero-float $\mathbb{Q}(\sqrt{5})$ Kronecker and Pell certificates (\texttt{exact\_kronecker.py}), exact $\mathbb{Z}[\omega_{10}]$ KBS and palindromic compilers, $10\mathrm{D}$ MITM and Garside-fiber rewriters, Watrous SDP evaluators, mod-$20$ writhe and $4n$-anyon $B_4$ twirling benchmarks, $9$-site and tri-junction Kitaev BdG + $4\mathrm{D}$ ULE simulators, automated single-source LaTeX table/macro exporters (\texttt{export\_latex\_macros.py} generating Tables~\ref{tab:ising_9reg} and~\ref{tab:dict} directly from verified arrays), an automated $53$-test \texttt{pytest} verification suite (auditing every printed braid word in Tables~\ref{tab:ising_9reg} and~\ref{tab:dict} to $<10^{-14}$), deterministic JSON benchmark artifacts (\texttt{seed=2026}), and a one-click reproduction script (\texttt{reproduce\_all.py})---is released under a dual MIT (code) / CC BY 4.0 (data) license at \url{https://github.com/jimalik0113-coder/TopBraidCECC} (release \texttt{v1.0.0}) and permanently archived on Zenodo at \href{https://doi.org/10.5281/zenodo.25161900}{doi:10.5281/zenodo.25161900}.
+
+% ============================================================================
+\section*{Author Contributions and AI/LLM Disclosure}
+% ============================================================================
+
+The author conceived the theoretical framework, derived and audited the mathematical theorems, designed and validated the numerical and microscopic BdG simulations, and wrote and approved the manuscript. In accordance with \emph{Quantum}'s 2026 policy on AI-assisted research, large language models were used solely for code refactoring, figure-layout assistance, and prose editing; all mathematical proofs, exact algebraic certificates, numerical benchmarks, and bibliographic metadata were independently derived, executed, and verified by the author.
+
+% ============================================================================
+\section*{Acknowledgments}
+% ============================================================================
+
+We thank the open-source scientific Python and \texttt{CVXPY}/\texttt{Clarabel}/\texttt{SciPy}/\texttt{SymPy} communities for enabling reproducible, high-precision algebraic, semidefinite, and linear programming verification.
+
+\bibliographystyle{quantum}
+\bibliography{references}
+
+
+\onecolumn
+\newpage
+\appendix
+
+% ============================================================================
+\section{Complete Mathematical Proofs of Main Results}
+\label{app:proofs}
+% ============================================================================
+
+This appendix provides complete, self-contained mathematical proofs for Lemma~\ref{lem:yb}, Theorems~\ref{thm:v4}--\ref{thm:imperfect}, Corollaries~\ref{cor:b4}--\ref{cor:cl2}, and Propositions~\ref{prop:a4}--\ref{prop:kitaev_m2}. Throughout, a braid word $w = (g_1, \dots, g_L)$ executes $g_1$ first and $g_L$ last, corresponding to right-to-left matrix multiplication $W = B_{g_L}\cdots B_{g_1}$ with partial prefixes $W_k = B_{g_k}\cdots B_{g_1}$ ($W_0 = I$). Appending a generator $B_g$ to the end of $w$ therefore corresponds to \emph{matrix left-multiplication} $W \mapsto B_g W$.
+
+\subsection{Proof of Lemma~\ref{lem:yb} (Yang--Baxter Lifting and Semidirect Cocycle Law)}
+
+\begin{proof}
+Insert $W_{k-1}W_{k-1}^\dagger = I$ between consecutive noisy steps $\widetilde{B}_{g_k} = B_{g_k}\exp(-\ii\sum_c \epsilon_c H_{\mathrm{err}}^{(c)}(g_k))$ in $\widetilde{W} = \widetilde{B}_{g_L}\cdots\widetilde{B}_{g_1}$:
+\begin{equation}
+  \widetilde{W} = B_{g_L}\cdots B_{g_1}\prod_{k=L}^{1}\exp\!\Bigl(-\ii\sum_{c=1}^{m}\epsilon_c\, W_{k-1}^\dagger H_{\mathrm{err}}^{(c)}(g_k) W_{k-1}\Bigr).
+\end{equation}
+By the discrete Magnus / Baker--Campbell--Hausdorff expansion~\cite{Magnus1954}, the ordered product equals $\exp(-\ii\sum_c \epsilon_c \Omega_1^{(c)}(W) + O(\epsilon^2))$ with $\Omega_1^{(c)}(W) = \sum_{k=1}^{L} W_{k-1}^\dagger H_{\mathrm{err}}^{(c)}(g_k) W_{k-1}$. Writing a concatenated word $w = (w_L, w_R)$ (executing $w_L$ first and $w_R$ second, so $W = W_R W_L$), every step $k$ inside $w_R$ has prefix $W_{R,k-1} W_L$, whence
+\begin{equation}
+  \Omega_1^{(c)}(W_R W_L)
+  = \Omega_1^{(c)}(W_L) + W_L^\dagger \Bigl(\sum_{k=1}^{L_R} W_{R,k-1}^\dagger H_{\mathrm{err}}^{(c)}(g_{R,k}) W_{R,k-1}\Bigr) W_L
+  = \Omega_1^{(c)}(W_L) + \Ad_{W_L^\dagger}\bigl(\Omega_1^{(c)}(W_R)\bigr).
+\end{equation}
+Because $\Ad_{(W_2 W_1)^\dagger} = \Ad_{W_1^\dagger}\circ\Ad_{W_2^\dagger}$ is a right action of $\SU(d)$ on $\su(d)^{\oplus m}$, the multiplication $(W_R,\boldsymbol{\Omega}_R)\cdot(W_L,\boldsymbol{\Omega}_L) = (W_R W_L, \boldsymbol{\Omega}_L + \Ad_{W_L^\dagger}(\boldsymbol{\Omega}_R))$ defines the associative semidirect-product Lie group $G = \SU(d)\ltimes_{\Ad}\su(d)^{\oplus m}$ with identity $(I,\mathbf{0})$ and inverse $(W,\boldsymbol{\Omega})^{-1} = (W^\dagger, -\Ad_W(\boldsymbol{\Omega}))$.
+
+For the Yang--Baxter words $W_A = B_i B_{i+1} B_i$ and $W_B = B_{i+1} B_i B_{i+1}$ with $[B_j, H_j]=0$, direct evaluation of Eq.~\eqref{eq:omega1} yields
+\begin{align}
+  \Delta\Omega_1 &= \Omega_1(W_A) - \Omega_1(W_B) \nonumber\\
+  &= \bigl(H_i + B_i^\dagger H_{i+1} B_i + B_i^\dagger B_{i+1}^\dagger H_i B_{i+1} B_i\bigr)
+  - \bigl(H_{i+1} + B_{i+1}^\dagger H_i B_{i+1} + B_{i+1}^\dagger B_i^\dagger H_{i+1} B_i B_{i+1}\bigr).
+\end{align}
+For Ising $B_1 = \mathrm{e}^{-\ii\frac{\pi}{4}Z}$, $B_2 = \mathrm{e}^{-\ii\frac{\pi}{4}X}$ ($T$-even, $H_1=Z$, $H_2=X$), $B_1^\dagger X B_1 = -Y$, $B_1^\dagger B_2^\dagger Z B_2 B_1 = X$, $B_2^\dagger Z B_2 = +Y$, and $B_2^\dagger B_1^\dagger X B_1 B_2 = Z$, giving $\Omega_1(B_1 B_2 B_1) = Z - Y + X$ and $\Omega_1(B_2 B_1 B_2) = X + Y + Z$, so $\Delta\Omega_1 = -2Y$ ($\|\Delta\Omega_1\|_F = 2\sqrt{2}$).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:v4}, Corollary~\ref{cor:b4}, and Propositions~\ref{prop:a4}, \ref{prop:rational_lp}, and~\ref{prop:kitaev_m2}}
+
+\begin{proof}
+\emph{Step 1: Full-$B_4$ parity sign ($B_3 = +B_1$ on $V_{\mathrm{even}}$) and Theorem~\ref{thm:v4}(1) (Mod-$2$ $V_4$ lock).}
+In the $4\mathrm{D}$ Fock basis $\{\ket{00},\ket{11},\ket{10},\ket{01}\}$ of two Dirac fermions $f_1=(\gamma_1+\ii\gamma_2)/2$, $f_2=(\gamma_3+\ii\gamma_4)/2$, the joint fermion parity is $P_{\mathrm{tot}} = (-\ii\gamma_1\gamma_2)(-\ii\gamma_3\gamma_4) = \mathrm{diag}(+1,+1,-1,-1)$. Because $B_1 = \exp(\frac{\pi}{4}\gamma_1\gamma_2) = \exp(-\ii\frac{\pi}{4} Z_1)$ and $B_3 = \exp(\frac{\pi}{4}\gamma_3\gamma_4) = \exp(-\ii\frac{\pi}{4} Z_2)$, on $V_{\mathrm{even}} = \mathrm{span}\{\ket{00},\ket{11}\}$ we have $Z_2 = Z_1$ and therefore $B_3 = +B_1$ identically (whereas on $V_{\mathrm{odd}}$, $Z_2 = -Z_1$ gives $B_3 = B_1^{-1}$). Its physical hybridization error is $H_3 = Z = H_1$ on $V_{\mathrm{even}}$.
+
+For any word $W \in B_4$, let $R(W)\in S_4\subset\SO(3)$ be its adjoint rotation ($W\sigma_b W^\dagger = \sum_a R_{ab}(W)\sigma_a$) and $P(W) = |R(W)| \in S_3 \cong S_4/V_4$ be the unsigned coordinate permutation. By Eq.~\eqref{eq:cocycle}, appending $B_g$ to the end of $w$ (left-multiplying $W \mapsto B_g W$) maps $R \mapsto R(B_g) R$ and shifts $\mathbf{v}^{(|g|)} \mapsto \mathbf{v}^{(|g|)} \pm R^\top \mathbf{h}_{|g|}$. Reducing $\mathbf{m}(W) \coloneqq (\mathbf{v}^{(1)}+\mathbf{v}^{(2)}+\mathbf{v}^{(3)}) \bmod 2 \in \mathbb{Z}_2^3$ erases all $\pm$ signs (making $T$-even, $T$-odd, independent, and equal couplings obey identical mod-$2$ transitions):
+\begin{equation}
+  B_1^{\pm 1}, B_3^{\pm 1}: (P, \mathbf{m}) \mapsto (P_{xy} P,\; \mathbf{m} + P^\top\mathbf{e}_z \bmod 2), \qquad
+  B_2^{\pm 1}: (P, \mathbf{m}) \mapsto (P_{yz} P,\; \mathbf{m} + P^\top\mathbf{e}_x \bmod 2),
+\end{equation}
+where $P_{xy} = |R(B_1)|$ and $P_{yz} = |R(B_2)|$. Table~\ref{tab:s3lock} lists all $12$ generator transitions explicitly on the $6$ cosets of $S_3$, confirming by induction that $\mathbf{m}(W) = \varphi(P(W))$ for every finite $L<\infty$, with $\varphi: S_3 \hookrightarrow \mathbb{Z}_2^3$ injective and $\varphi(P) = \mathbf{0} \iff P = I_3 \iff W \in V_4$.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Exact bijective lock $\varphi: S_3 \hookrightarrow \mathbb{Z}_2^3$ and transition table proving Theorem~\ref{thm:v4}(1) for all finite $L < \infty$.}}
+  \label{tab:s3lock}
+  \footnotesize
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}cccccc@{}}
+    \toprule
+    $P \in S_3$ (image of $x,y,z$) & Parity & $\varphi(P) = \mathbf{m}$ & $P^\top \mathbf{e}_z$ & $B_1^{\pm 1}, B_3^{\pm 1} \to (P_{xy}P, \mathbf{m}+P^\top\mathbf{e}_z)$ & $B_2^{\pm 1} \to (P_{yz}P, \mathbf{m}+P^\top\mathbf{e}_x)$ \\
+    \midrule
+    $\mathrm{xyz}$ ($I_3$, $V_4$) & even & $(0,0,0)$ & $(0,0,1)$ & $(\mathrm{yxz}, (0,0,1))$ & $(\mathrm{xzy}, (1,0,0))$ \\
+    $\mathrm{yxz}$ & odd  & $(0,0,1)$ & $(0,0,1)$ & $(\mathrm{xyz}, (0,0,0))$ & $(\mathrm{zxy}, (0,1,1))$ \\
+    $\mathrm{xzy}$ & odd  & $(1,0,0)$ & $(0,1,0)$ & $(\mathrm{yzx}, (1,1,0))$ & $(\mathrm{xyz}, (0,0,0))$ \\
+    $\mathrm{zxy}$ & even & $(0,1,1)$ & $(1,0,0)$ & $(\mathrm{zyx}, (1,1,1))$ & $(\mathrm{yxz}, (0,0,1))$ \\
+    $\mathrm{yzx}$ & even & $(1,1,0)$ & $(0,1,0)$ & $(\mathrm{xzy}, (1,0,0))$ & $(\mathrm{zyx}, (1,1,1))$ \\
+    $\mathrm{zyx}$ & odd  & $(1,1,1)$ & $(1,0,0)$ & $(\mathrm{zxy}, (0,1,1))$ & $(\mathrm{yzx}, (1,1,0))$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\emph{Step 2: Pure algebraic proof of Theorem~\ref{thm:v4}(2) (Mod-$4$ invariant $\Phi$).}
+Let $\mathbf{v}_1 = \mathbf{v}^{(1)} + \mathbf{v}^{(3)}$ and $\mathbf{v}_2 = \mathbf{v}^{(2)}$. We first prove the quotient identity $\mathbf{v}_1(W) \equiv \mathbf{e}_x + |R(W)^\top\mathbf{e}_x| \pmod{\mathbb{Z}_2(1,1,1)}$ by induction on $L$:
+(i)~for $L=0$ ($W=I$), $|R^\top\mathbf{e}_x| = \mathbf{e}_x$ and $\mathbf{v}_1 = \mathbf{0} = \mathbf{e}_x + \mathbf{e}_x$;
+(ii)~appending $B_2^{\pm 1}$ (left-multiplying $W \mapsto B_2^{\pm 1} W$) fixes $\mathbf{v}_1$ and sends $|R^\top\mathbf{e}_x| \mapsto |R^\top P_{yz}\mathbf{e}_x| = |R^\top\mathbf{e}_x|$ (since $P_{yz}\mathbf{e}_x = \mathbf{e}_x$), preserving the identity;
+(iii)~appending $B_1^{\pm 1}$ or $B_3^{\pm 1}$ (left-multiplying $W \mapsto B_1^{\pm 1} W$) updates $\mathbf{v}_1 \mapsto \mathbf{v}_1 + |R^\top\mathbf{e}_z| \pmod 2$ and $|R^\top\mathbf{e}_x| \mapsto |R^\top P_{xy}\mathbf{e}_x| = |R^\top\mathbf{e}_y|$. Because $\{|R^\top\mathbf{e}_x|, |R^\top\mathbf{e}_y|, |R^\top\mathbf{e}_z|\}$ is a permutation of $\{\mathbf{e}_x, \mathbf{e}_y, \mathbf{e}_z\}$, their mod-$2$ sum is $(1,1,1)$, so $|R^\top\mathbf{e}_x| + |R^\top\mathbf{e}_z| \equiv |R^\top\mathbf{e}_y| \pmod{\mathbb{Z}_2(1,1,1)}$, completing the induction.
+
+Now evaluate $\Delta\Phi = \Phi(\mathbf{v}_1',\mathbf{v}_2') - \Phi(\mathbf{v}_1,\mathbf{v}_2) \pmod 4$ upon appending $B_g$ (left-multiplying $W \mapsto B_g W$). For $g=\pm 2$, $\mathbf{v}_1'=\mathbf{v}_1$ and $\mathbf{v}_2' = \mathbf{v}_2 \pm R^\top\mathbf{e}_x$, so $\Delta\Phi \equiv \pm\mathbf{1}^\top R^\top\mathbf{e}_x \pmod 4$. For $g \in \{\pm 1, \pm 3\}$, $\mathbf{v}_1' = \mathbf{v}_1 + s R^\top\mathbf{e}_z$ ($s=\pm 1$), which shifts coordinate $a = |R^\top\mathbf{e}_z|$ by $\sigma = \pm 1$ while fixing $\{b,c\} = \{x,y,z\}\setminus\{a\}$. Expanding $e_2(\mathbf{v}_1') - e_2(\mathbf{v}_1) = \sigma(v_{1,b} + v_{1,c})$ and noting $2\sigma \equiv 2 \pmod 4$ gives
+\begin{equation}
+  \Delta\Phi \equiv s\,\mathbf{1}^\top R^\top\mathbf{e}_z + 2(v_{1,b} + v_{1,c}) \pmod{4}.
+  \label{eq:dphi_closed}
+\end{equation}
+Because $(1,1,1)\cdot(\mathbf{1}-|R^\top\mathbf{e}_z|) = 2 \equiv 0 \pmod 2$, substituting the coset identity yields
+\begin{equation}
+  v_{1,b} + v_{1,c}
+  \equiv \bigl(\mathbf{e}_x + |R^\top\mathbf{e}_x|\bigr)\cdot\bigl(\mathbf{1} - |R^\top\mathbf{e}_z|\bigr)
+  = \bigl(1 - |R_{z,x}|\bigr) + 1
+  \equiv |R_{z,x}| \pmod{2},
+\end{equation}
+where we used $|R^\top\mathbf{e}_x|\perp |R^\top\mathbf{e}_z|$ and $\mathbf{e}_x\cdot|R^\top\mathbf{e}_z| = |R_{z,x}|$. Thus $\Delta\Phi \equiv s\,\mathbf{1}^\top R^\top\mathbf{e}_z + 2|R_{z,x}| \pmod 4$ depends \emph{strictly on $R(W)\in S_4$ and $g$ alone}. To confirm well-definedness on $S_4$ we must show zero holonomy of $\Delta\Phi$ around every defining relator \emph{from every starting rotation} $R\in S_4$ (the increment is not left-translation invariant). Use the presentation $S_4 = \langle B_1, B_2 \mid B_1^4 = B_2^4 = (B_1B_2)^3 = 1,\; B_1B_2B_1 = B_2B_1B_2\rangle$ (with $B_3 = B_1$ in $S_4$). For arbitrary $R\in S_4$ write $\mathbf{u}=R^\top\mathbf{e}_x$, $\mathbf{v}=R^\top\mathbf{e}_y$, $\mathbf{w}=R^\top\mathbf{e}_z$ (the rows of $R$), with coordinate sums $s_u,s_v,s_w\in\{\pm1\}$ and $u_x,v_x,w_x\in\{0,1\}$ the magnitudes of their first coordinates, so $u_x+v_x+w_x=1$ (one nonzero entry in the first column of $R$). Left-multiplication acts on the rows as $B_1:(\mathbf{u},\mathbf{v},\mathbf{w})\mapsto(-\mathbf{v},\mathbf{u},\mathbf{w})$ with $\Delta\Phi\equiv s_w+2w_x$, and $B_2:(\mathbf{u},\mathbf{v},\mathbf{w})\mapsto(\mathbf{u},-\mathbf{w},\mathbf{v})$ with $\Delta\Phi\equiv s_u$ (all mod $4$); inverse generators flip the sign $s$ in Eq.~\eqref{eq:dphi_closed}. Then:
+(a)~$B_1^4$ leaves $\mathbf{w}$ fixed and accumulates $4(s_w+2w_x)\equiv 0$; $B_2^4$ leaves $\mathbf{u}$ fixed and accumulates $4s_u\equiv 0$; $B_1B_1^{-1}$ accumulates $(s_w+2w_x)+(-s_w+2w_x)=4w_x\equiv0$ and $B_2B_2^{-1}$ accumulates $s_u-s_u=0$.
+(b)~Yang--Baxter: the word $(1,2,1)$ (executed left to right) accumulates $(s_w+2w_x)-s_v+(s_u+2u_x)$, whereas $(2,1,2)$ accumulates $s_u+(s_v+2v_x)+s_w$; the difference is $-2s_v+2(u_x+w_x-v_x)\equiv 2+2(u_x+v_x+w_x)\equiv 2+2\equiv 0 \pmod 4$.
+(c)~Order-three relator $(B_1B_2)^3=1$ (word $(2,1,2,1,2,1)$): each factor $B_1B_2$ cycles $(\mathbf{u},\mathbf{v},\mathbf{w})\mapsto(\mathbf{w},\mathbf{u},\mathbf{v})$ and accumulates $s_u+s_v+2v_x$ (resp.\ the cyclically shifted quantity on the next two factors), so the three consecutive factors sum to $2(s_u+s_v+s_w)+2(u_x+v_x+w_x)\equiv 2+2\equiv 0\pmod 4$ because $s_u+s_v+s_w$ is odd and $u_x+v_x+w_x=1$.
+These identities hold for all $24$ starting rotations (verified exhaustively in \texttt{test\_ising\_mod4\_and\_noncompact.py}), so $\Phi(W)\equiv\Phi(R(W)) \pmod 4$ is an exact class invariant of $R(W)\in S_4$ for all $L<\infty$. Direct evaluation yields $\Phi(I)=0$, $\Phi(X) = \Phi(B_2^2) = 2$, $\Phi(Z) = \Phi(B_1^2) = 2$, and $\Phi(Y) = \Phi(B_2^2 B_1^2) = 2 + (-2) + 0 = 0 \pmod 4$ (with exact $6\!:\!6\!:\!6\!:\!6$ split across $S_4$). Because $\mathbf{v}_1=\mathbf{v}_2=\mathbf{0} \implies \Phi = 0$, $X$ and $Z$ are algebraically impossible at all finite lengths.
+
+\emph{Step 3: Proof of Corollary~\ref{cor:b4} and Propositions~\ref{prop:a4}, \ref{prop:rational_lp}, and~\ref{prop:kitaev_m2}.}
+In full $B_4$, $[\sigma_1,\sigma_3] = (1,3,-1,-3)$ gives $R=I$ and $\mathbf{v}^{(1)} = \mathbf{e}_z - \mathbf{e}_z = \mathbf{0}$, $\mathbf{v}^{(3)} = \mathbf{e}_z - \mathbf{e}_z = \mathbf{0}$ ($T$-odd independent, $L=4$), while $(1,-3)$ gives $\mathbf{v}^{(1)} + \mathbf{v}^{(3)} = \mathbf{e}_z - \mathbf{e}_z = \mathbf{0}$ ($T$-odd equal, $L=2$). For Proposition~\ref{prop:a4}, every $R(W_k)\in S_4$ is a signed permutation matrix with column sum $\pm 1 \equiv 1 \pmod 2$, so $\sum_{k=0}^{L-1} R(W_k)^\top = 0_{3\times 3}$ forces $L \equiv 0 \pmod 2$ and hence $W \in A_4$; exact BFS/MITM verifies $L_{\min}=12$ across all $12$ gates of $A_4$. For Proposition~\ref{prop:rational_lp}, solving the $96$-variable HiGHS linear program enforcing flow conservation on the $24$-vertex Cayley multigraph of $S_4$ together with $\sum_e n_e \mathbf{s}_e = \mathbf{0} \in \mathbb{R}^6$ certifies strict feasibility (residual $<10^{-15}$) for all $24/24$ Cliffords.
+
+For Proposition~\ref{prop:kitaev_m2} (moving-frame Model~II: $B_1^{\pm 1}: \Delta\mathbf{v}_c = -R^\top\mathbf{e}_z$, $B_2^{+1}: \Delta\mathbf{v}_a = -R^\top\mathbf{e}_y, \Delta\mathbf{v}_b = -R^\top\mathbf{e}_z$, $B_2^{-1}: \Delta\mathbf{v}_a = -R^\top\mathbf{e}_z, \Delta\mathbf{v}_b = +R^\top\mathbf{e}_y$), reducing modulo $(2, 2, 2)$ first collapses $\mathbf{v}_a + \mathbf{v}_b \bmod 2$ and $\mathbf{v}_c \bmod 2$ onto the Theorem~\ref{thm:v4}(1) $V_4$ lock (forbidding all $20$ non-Pauli Cliffords). Next, consider the mod-$4$ sum $S(W) \coloneqq \sum_{\alpha\in\{x,y,z\}}(v_{a,\alpha} + v_{b,\alpha}) \bmod 4$. Each $B_1^{\pm 1}$ leaves $S$ unchanged, while each $B_2^{\pm 1}$ shifts $\mathbf{v}_a + \mathbf{v}_b$ by $R^\top(-\mathbf{e}_z \mp \mathbf{e}_y)$, whose coordinate sum is $\pm 2$ or $0 \pmod 4$. Exploring the complete finite automaton over $S_4\ltimes(\mathbb{Z}_2^3 \times (\mathbb{Z}_4^3)^2)$ visits all $\ValModelTwoStates$ reachable states and proves that whenever $W\in V_4$ has $\mathbf{v}_c \equiv \mathbf{0} \pmod 2$ and $\mathbf{v}_a, \mathbf{v}_b \equiv \mathbf{0} \pmod 2$, $S(W) \equiv 0 \pmod 4$ identically for $W\in\{I, Z\}$ whereas $S(W) \equiv 2 \pmod 4$ identically for $W\in\{X, Y\}$. Hence $\mathbf{v}_a = \mathbf{v}_b = \mathbf{0}$ is algebraically forbidden for $X$ and $Y$ at all finite $L<\infty$. Direct evaluation confirms exact integer cancellation for $I = (2,2,2,2)$ ($L=4$) and $Z = (1,1,2,2,1,-1,2,2)$ ($L=8$).
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:sk} and~\ref{thm:kicks} (Non-Compact Fibonacci Controllability and Palindromic Kicks)}
+
+\begin{proof}
+\emph{Theorem~\ref{thm:sk}(1) (Unconditional $T$-odd density $\overline{\Gamma}=G$ and polylogarithmic synthesis):}
+First, $\mathfrak{g} = \su(2)\ltimes_{\ad}\su(2)^{\oplus m}$ is perfect because $[\su(2),\su(2)] = \su(2)$ and the adjoint representation of $\su(2)$ on each $\mathbb{R}^3 \cong \su(2)$ is irreducible, so $[\su(2), \su(2)^{\oplus m}] = \su(2)^{\oplus m}$. Under $T$-odd errors, physical inverses $\widetilde{B}_j^{-1}$ are exact group inverses in $G$, so the lifted braids generate a subgroup $\Gamma \subset G$; let $H \coloneqq \overline{\Gamma}$ be its topological closure (a closed Lie subgroup of $G$ by Cartan's closed-subgroup theorem) and $N \coloneqq \{+I\}\times\su(2)^{\oplus m}$. Since $B_{j,\SU(2)}^{20} = +I_2$ and $[B_j, H_j]=0$, the pure translation $t_j \coloneqq \widetilde{B}_j^{20} = (+I, 20 H_j \mathbf{e}_{\mathrm{ch}=j})$ lies in $\Gamma \cap N$. Because $\overline{\rho(B_3)} = \SU(2)$, for any target rotation $R \in \SO(3)$ there exists a sequence $C_n \in B_3$ with $\Ad_{C_n^\dagger} \to R$. Under $T$-odd errors, $\mathbf{v}_{\mathrm{odd}}(C_n^{-1} C_n) = \mathbf{0}$, so by Eq.~\eqref{eq:cocycle}
+\begin{equation}
+  \widetilde{C}_n^{-1} \widetilde{B}_j^{20} \widetilde{C}_n = \bigl(+I,\; 20\,\Ad_{C_n^\dagger}(H_j)\,\mathbf{e}_{\mathrm{ch}=j}\bigr) \in \Gamma \cap N.
+\end{equation}
+Taking $n\to\infty$ in the closed subgroup $H \cap N$ places the entire sphere $S^2(r_j) \subset \mathbb{R}^3$ of radius $r_j = 20\|H_j\| > 0$ inside channel $j$ of $H \cap N$ (with zero component in all other channels). Because every vector $\mathbf{u} \in \mathbb{R}^3$ of norm $\|\mathbf{u}\| \le 2r_j$ is the sum of two vectors on $S^2(r_j)$, $H\cap N$ contains the open ball $B(0, 2r_j)$ in each channel $j=1,\dots,m$, and therefore $N \subseteq H$. Finally, for any $(U, \mathbf{v}) \in G$, pick $W_n \in B_3$ with $W_n \to U$ in $\SU(2)$; multiplying $(W_n, \boldsymbol{\Omega}(W_n)) \in H$ on the left by $(+I, \Ad_{W_n}(\mathbf{v}-\boldsymbol{\Omega}(W_n))) \in N \subseteq H$ gives $(W_n, \mathbf{v}) \in H \to (U, \mathbf{v})$, proving $\overline{\Gamma} = G$ unconditionally. Because $\mathfrak{g}$ is perfect, $\Gamma$ is dense in $G$, and $\Gamma$ is inverse-closed, Kuperberg's non-compact Solovay--Kitaev theorem~\cite{Kuperberg2015,Kuperberg2023} applies directly, giving $O(\mathrm{polylog}(1/\delta))$ word length (with prefactor depending polynomially on $\|\mathbf{v}\|$). On the zero-error fiber $(U,\mathbf{0})$, Theorem~\ref{thm:kicks} achieves constructive length $O(\log(1/\delta))$: KBS synthesizes $W_0$ to accuracy $\delta/3$ in length $L(W_0) = O(\log(1/\delta))$, inducing $\|\mathbf{v}_j(W_0)\| = O(\log(1/\delta))$; cancelling each channel via a single counter-rotating pair $C_{j,+}^{-1} B_j^{10m_j} C_{j,+}\cdot C_{j,-}^{-1} B_j^{10m_j} C_{j,-}$ requires $m_j = O(\log(1/\delta))$ pulses sharing one KBS conjugator $C_{j,\pm}$ of accuracy $\delta_C = O(\delta/\log(1/\delta))$ and length $L(C_{j,\pm}) = O(\log(\log(1/\delta)/\delta)) = O(\log(1/\delta))$, giving total length $L(W_0) + \sum_j [4L(C_{j,\pm}) + 20m_j] = O(\log(1/\delta))$ (whereas conjugating each $B_j^{10}$ pulse separately would instead cost $O(\log^2(1/\delta))$).
+
+\emph{Theorem~\ref{thm:sk}(2) (Zero-float $\mathbb{Q}(\sqrt{5})$ Kronecker and symbolic LP proof of $T$-even and $12\mathrm{D}$ global semigroup density):}
+First, for any $C\in B_3$, step $k$ of $C$ and its inverse in $C^{-1}$ have prefixes $W_{k-1}$ and $W_k = B_{g_k}W_{k-1}$; since $[B_{g_k}, H_{|g_k|}] = 0$, $W_k^\dagger H_{|g_k|} W_k = W_{k-1}^\dagger H_{|g_k|} W_{k-1}$, proving Eq.~\eqref{eq:conj_identities}. Thus for every $C_a$ in our explicit $12$-element conjugator pool ($L_C \le 4$) and $j\in\{1,2\}$, $s\in\{\pm 1\}$, the word $t_{a,j,s} = C_a^{-1} B_j^{20s} C_a$ is a pure translation $(+I, \mathbf{w}_r) \in \mathcal{S} \cap N$ with $\mathbf{w}_r \in \mathbb{R}^{3m}$ ($24$ vectors in $6\mathrm{D}$ for $T$-even; $48$ vectors in $12\mathrm{D}$ for mixed $T$-even $\oplus$ $T$-odd).
+
+To prove rigorously that $\mathbb{Z}\langle\mathbf{w}_1,\dots,\mathbf{w}_K\rangle$ is dense in $\mathbb{R}^d$ ($d\in\{6,12\}$), recall the high-dimensional Kronecker density criterion: $\overline{\mathbb{Z}\langle\mathbf{w}_1,\dots,\mathbf{w}_K\rangle} = \mathbb{R}^d$ if and only if there is no nonzero $\mathbf{u}\in\mathbb{R}^d$ satisfying $\mathbf{u}\cdot\mathbf{w}_r \in \mathbb{Z}$ for all $r=1,\dots,K$. Select $d$ linearly independent rows forming $A_d \in \mathbb{R}^{d\times d}$ and stack the remaining $K-d$ rows into $W_{\mathrm{rest}} = M_{\mathrm{rest}} A_d$. Any such $\mathbf{u}$ satisfies $\mathbf{n} \coloneqq A_d \mathbf{u} \in \mathbb{Z}^d$, whence $W_{\mathrm{rest}}\mathbf{u} = M_{\mathrm{rest}}\mathbf{n} \in \mathbb{Z}^{K-d} \subset \mathbb{Q}^{K-d}$.
+
+Now work in exact rational arithmetic (zero floating-point rounding) inside the degree-$8$ number field $\mathbb{K} = \mathbb{Q}(\sqrt{5}, s, \sqrt{\tau})$, where $\tau = (\sqrt{5}-1)/2$, $s = \sin(3\pi/5) = \sqrt{(5+\sqrt{5})/8}$, and $[\mathbb{K}:\mathbb{Q}]=8$ because $N_{\mathbb{Q}(\sqrt{5})/\mathbb{Q}}(s^2)=5/16$, $N(\tau)=-1$, and $N(s^2\tau)=-5/16$ are none of them rational squares. Every entry of $R_1, R_2, \mathbf{h}_1, \mathbf{h}_2$, and hence every $\mathbf{w}_r$, lies exactly in $\mathbb{K}$. Exact Gaussian elimination over $\mathbb{K}$ (\texttt{exact\_kronecker.py}) reveals that all entries of $M_{\mathrm{rest}} = W_{\mathrm{rest}} A_d^{-1}$ have \emph{identically zero} coefficients on the six basis elements outside $\mathbb{Q}(\sqrt{5})$, so $M_{\mathrm{rest}} = M_{\mathrm{rat}} + \sqrt{5}\,M_{\sqrt{5}}$ with $M_{\mathrm{rat}}, M_{\sqrt{5}} \in \mathbb{Q}^{(K-d)\times d}$. Because $\sqrt{5} \notin \mathbb{Q}$, $M_{\mathrm{rest}}\mathbf{n} \in \mathbb{Q}^{K-d}$ forces $M_{\sqrt{5}}\mathbf{n} = \mathbf{0}$ over $\mathbb{Q}$. Exact rational rank computation over $\mathbb{Q}$ certifies $\mathrm{rank}_{\mathbb{Q}}(M_{\sqrt{5}}) = 6$ in $6\mathrm{D}$ ($24$ translations) and $\mathrm{rank}_{\mathbb{Q}}(M_{\sqrt{5}}) = 12$ in $12\mathrm{D}$ ($48$ translations), forcing $\mathbf{n} = \mathbf{0}$ and therefore $\mathbf{u} = \mathbf{0}$ uniquely. (By contrast, the $8$ positive-only conjugators yield $\mathrm{rank}_{\mathbb{Q}}(M_{\sqrt{5}}) = 4/6$, leaving a $2\mathrm{D}$ discrete sublattice.)
+
+To certify $\mathbf{0}\in\mathrm{int}(\mathrm{conv}\{\mathbf{w}_r\})$ without floating-point rounding and simultaneously obtain a gap-free constructive length bound, we take the double-precision HiGHS LP guide weights ($t_{6\mathrm{D}}=\ValLPTransMargin$, $t_{12\mathrm{D}}=\ValLPTwelveMargin$), round the $K-d$ non-pivot weights to positive rationals $\lambda_r\in\mathbb{Q}_{>0}$ (denominator $10^4$), and solve $\boldsymbol{\lambda}_{\mathrm{piv}} = -M_{\mathrm{rest}}^\top\boldsymbol{\lambda}_{\mathrm{rest}}$ \emph{exactly in $\mathbb{Q}(\sqrt{5})$} (\texttt{exact\_kronecker.py}): exact integer inequalities verify $\lambda_r > 0$ for \emph{all} $r=1,\dots,K$ (certified margins $0.028401$ in $6\mathrm{D}$ and $0.011799$ in $12\mathrm{D}$) and $\sum_{r=1}^K \lambda_r\mathbf{w}_r = \mathbf{0}$ identically in $\mathbb{K}$ ($0/d$ mismatches). We now construct non-negative integers $n_r = p_r + a_r \ge 0$ ($r=1,\dots,K$) approximating any $\mathbf{v}\in\mathbb{R}^d$ within $\eta > 0$ in two explicit steps:
+(a)~\emph{Exact $1\mathrm{D}$ $\mathbb{Q}(\sqrt{5})$ decoupling for $\mathbf{a}\in\mathbb{Z}^K$:} Because $\mathrm{rank}_{\mathbb{Q}}(M_{\sqrt{5}}) = d$, pick $d$ linearly independent rows of $M_{\sqrt{5}}$ forming $B \in \mathrm{GL}_d(\mathbb{Q})$, with matching rational block $M_{\mathrm{rat},B}$. Let $D_0 \in \mathbb{Z}_{>0}$ clear all denominators of $B^{-1}$ and $B^{-1}M_{\mathrm{rat},B}$ (certified in \texttt{exact\_kronecker.py}: $D_0 = \ValDecoupleDSix$ in $6\mathrm{D}$, $\ValDecoupleDTwelve$ in $12\mathrm{D}$), so $C_1 \coloneqq D_0 B^{-1} \in \mathbb{Z}^{d\times d}$ and $C_2 \coloneqq D_0 B^{-1}M_{\mathrm{rat},B} \in \mathbb{Z}^{d\times d}$. Restricting $\mathbf{a}_{\mathrm{rest}}$ to those $d$ rows via $\mathbf{a}_{\mathrm{rest},B}^\top = \mathbf{z}^\top C_1$ ($\mathbf{z}\in\mathbb{Z}^d$) and setting $\mathbf{a}_{\mathrm{piv}}^\top = \mathbf{m}^\top - \mathbf{z}^\top C_2$ ($\mathbf{m}\in\mathbb{Z}^d$) collapses $\sum_{r=1}^K a_r \mathbf{w}_r = (\mathbf{a}_{\mathrm{piv}}^\top + \mathbf{a}_{\mathrm{rest}}^\top M_{\mathrm{rest}})A_d$ identically to $(\mathbf{m}^\top + (D_0\sqrt{5})\,\mathbf{z}^\top)A_d$. Approximating $\mathbf{v}$ within $\eta/2$ thus decouples into $d$ independent $1\mathrm{D}$ inhomogeneous approximations $|m_i + z_i(D_0\sqrt{5}) - y_i| < \eta / (2\sqrt{d}\|A_d\|_2)$ for $\mathbf{y} = (A_d^\top)^{-1}\mathbf{v}$. Because $\alpha \coloneqq D_0\sqrt{5}$ is a quadratic irrational (badly approximable: $\|q\alpha\|_{\mathbb{R}/\mathbb{Z}} \ge c/q$ for all $q\ge 1$ by Liouville's inequality), the $1\mathrm{D}$ inhomogeneous transference theorem~\cite{BugeaudLaurent2005} guarantees explicit integers $|z_i| = O(1/\eta)$ and $|m_i| = O(\|\mathbf{v}\| + 1/\eta)$, hence $\max_r |a_r| = O(\|\mathbf{v}\| + 1/\eta)$.
+(b)~\emph{Exact Pell-convergent positive shift across all $K$ weights (no Carath\'eodory drop-out):} Writing all $K$ strictly positive symbolic weights with a common denominator $D_\lambda\in\mathbb{Z}_{>0}$ as $\lambda_r = (A_r + B_r\sqrt{5})/D_\lambda \ge t > 0$ ($A_r, B_r\in\mathbb{Z}$), let $(p_n, q_n)$ be the $n$-th Pell convergent of $\sqrt{5} = [2;\overline{4}]$ obeying $p_n^2 - 5q_n^2 = (-1)^n$, $q_{n+1} = 4q_n + q_{n-1}$, and $|q_n\sqrt{5} - p_n| < (2\sqrt{5}\,q_n)^{-1}$. Setting $p_r \coloneqq A_r q_n + B_r p_n \in \mathbb{Z}$ for \emph{every} $r=1,\dots,K$ simultaneously yields $p_r - D_\lambda q_n\lambda_r = B_r(p_n - q_n\sqrt{5})$, so
+\begin{equation*}
+  \Bigl\|\sum_{r=1}^K p_r\mathbf{w}_r\Bigr\|_2
+  = |p_n - q_n\sqrt{5}|\cdot\Bigl\|\sum_{r=1}^K B_r\mathbf{w}_r\Bigr\|_2
+  \le \frac{\sum_{r=1}^K |B_r|\|\mathbf{w}_r\|_2}{2\sqrt{5}\,q_n}.
+\end{equation*}
+Choosing the smallest Pell index $n$ with $q_n > \max\bigl((\max_r|a_r|+1)/(D_\lambda t),\; \sum_r |B_r|\|\mathbf{w}_r\|_2/(\sqrt{5}\,\eta)\bigr)$ (certified in \texttt{exact\_kronecker.py}) forces both $p_r + a_r \ge 0$ for \emph{all} $r=1,\dots,K$ (avoiding any Carath\'eodory zero-weight omission and any Dirichlet upper-bound gap) and $\|\sum_{r=1}^K (p_r + a_r)\mathbf{w}_r - \mathbf{v}\|_2 < \eta/2 + \eta/2 = \eta$. Because consecutive Pell denominators grow by $<5\times$, $q_n = O(\|\mathbf{v}\| + 1/\eta)$ and the total positive-semigroup word length scales explicitly as $O(\|\mathbf{v}\| + 1/\delta)$ (polynomial in $1/\delta$). Thus $N \subseteq \overline{\mathcal{S}}$, and since $\overline{\rho(B_3)} = \SU(2)$ is compact, $\overline{\mathcal{S}} = G$ unconditionally.
+
+\emph{Theorem~\ref{thm:sk}(3) (Poincar\'e drift counterexample and Newton--Schulz Pauli inversion) and Theorem~\ref{thm:kicks}:}
+For $a = (U_a, \mathbf{v})$ with $U_a = \mathrm{e}^{-\ii s\hat{\mathbf{n}}\cdot\boldsymbol{\sigma}/2}$, splitting $\mathbf{v} = \mathbf{v}_\parallel + \mathbf{v}_\perp$ along $\hat{\mathbf{n}}$ and iterating Eq.~\eqref{eq:cocycle} $k$ times yields Eq.~\eqref{eq:poincare_drift} directly, so $k \approx 2\pi/s$ returns $U_a^k \to U_a^{-1}$ while $k\mathbf{v}_\parallel \approx (2\pi/s)\mathbf{v}_\parallel \sim O(1)$ escapes linearly. Conversely, for $w = (\mathrm{e}^{-\ii s\mathbf{a}\cdot\boldsymbol{\sigma}}, s\mathbf{v})$ and exact $\SU(2)$ Pauli anchors $P_a = (\ii\sigma_a, \mathbf{0})$ ($a\in\{X,Y,Z\}$, obeying $\det(\ii\sigma_a)=+1$ and $(\ii\sigma_a)^2 = -I_2$), each factor $P_a w P_a = (-\mathrm{e}^{-\ii s(\sigma_a\mathbf{a}\cdot\boldsymbol{\sigma}\sigma_a)},\; s\,\sigma_a\mathbf{v}\sigma_a)$ contributes one global factor of $-I_2$ in $\SU(2)$. Using $\sum_{P\in\{X,Y,Z\}} P\mathbf{v}P = -\mathbf{v}$, the product of all three factors carries $(-I_2)^3 = -I_2$:
+\begin{equation*}
+  w_{\mathrm{inv}}^{(1)} = \bigl(-\mathrm{e}^{+\ii s\mathbf{a}\cdot\boldsymbol{\sigma}} + O(s^2),\; -s\mathbf{v} + O(s^2)\bigr),
+\end{equation*}
+whence $w\,w_{\mathrm{inv}}^{(1)} = (-I_2 + O(s^2), O(s^2))$. Explicitly, the leading $O(s^2)$ BCH cross-product sum of the three Pauli-conjugated axes $(a_x,-a_y,-a_z)$, $(-a_x,a_y,-a_z)$, $(-a_x,-a_y,a_z)$ equals $(0, 4a_x a_z, 0)$, so the residual $r_1 = w\,w_{\mathrm{inv}}^{(1)}$ has axis components $(a'_x, a'_y, a'_z) = (O(s^4), O(s^2), O(s^3))$. Applying $(\cdot)_{\mathrm{inv}}^{(1)}$ to $r_1$ flips $-I_2$ via $(-I_2)^3(-I_2)^3 = +I_2$ and leaves a second-step BCH error proportional to $a'_x a'_z = O(s^7)$ (verified empirically with slope $7.00$ to $1.6\times 10^{-14}$ in \texttt{test\_ising\_mod4\_and\_noncompact.py}). The global $-I_2$ cancels identically in $\PSU(2)$, in $\Ad_{-I_2} = \mathrm{id}$, and in the group commutator $[a,b]_{\mathrm{IF2}} = a b a_{\mathrm{inv}}^{(2)} b_{\mathrm{inv}}^{(2)}$ (where $(-I_2)^2 = +I_2$), driving $[a,b]_{\mathrm{IF2}}$ to $O(s^7)$ (Fig.~\ref{fig:kbs}(a)). For Theorem~\ref{thm:kicks}, $\Omega_1^{(c)}(C_j^{-1} B_j^{10m} C_j) = 10m\,\delta_{c,j}\, C_j^\dagger H_j C_j$ cancels channel $j$ selectively; an approximation error $\delta_C$ in $C_j$ tilts $C_j^\dagger H_j C_j$ by $\le 2\delta_C$, leaving residual $\approx 2\delta_C\sum_j\|\mathbf{v}_j\|$, while palindromic splitting $K_{1a} K_{2a} W_0 K_{2b} K_{1b}$ minimizes the cross-commutator norm $\|\frac{1}{2\ii}\sum_{p>q}[A_p, A_q]\|_2$ over the two free $U(1)$ stabilizer azimuths $(\phi_1, \phi_2)\in\mathbb{T}^2$.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:extarc} \&~\ref{thm:imperfect}, Propositions~\ref{prop:writhe} \&~\ref{prop:4n_t4}, and Corollary~\ref{cor:cl2}}
+
+\begin{proof}
+\emph{Theorem~\ref{thm:extarc} ($25\mathrm{D}$ Liouville decomposition and hard-gate classification):}
+Under conjugation by $T_{q_1}^k = \mathrm{e}^{-2\ii\pi k/5}(\Pi_L + \mathrm{e}^{\ii k\theta}\Pi_C)$ ($\theta = 2\pi/q$, $q=5$), an operator $A_{ab} = \Pi_a A \Pi_b$ ($a,b\in\{C,L\}$) acquires phase $\mathrm{e}^{\ii k\theta(n_a - n_b)}$ with $n_C = 1, n_L = 0$. Consequently, a Liouville matrix element mapping $\mathcal{B}_{a'b'} \to \mathcal{B}_{ab}$ acquires net phase $\mathrm{e}^{\ii k\theta[(n_a - n_b) - (n_{a'} - n_{b'})]}$:
+(i)~$CC\to LC$ and $LC\to CC$ carry charges $\Delta = \mp 1$;
+(ii)~$CL\to LC$ and $LC\to CL$ carry charges $\Delta = \mp 2$;
+(iii)~$CC\to CC$, $LL\to LL$, $CC\to LL$, $LL\to CC$, and $LC\to LC$ carry charge $\Delta = 0$.
+Averaging over $k=0,\dots,q-1$ gives $\frac{1}{q}\sum_{k=0}^{q-1}\mathrm{e}^{\ii k\Delta(2\pi/q)}$, which vanishes for $\Delta = \pm 1$ whenever $q\ge 2$, but vanishes for $\Delta = \pm 2$ \emph{if and only if $q\ge 3$}. Since every leakage-free two-qubit gate has the block-diagonal form $U_{\mathrm{NC}} = \mathrm{e}^{\ii\alpha}\Pi_L \oplus U_4$ ($U_4 \in \SU(4)$) while $T_{q_1}$ is scalar on both $\Pi_L$ and $\Pi_C$, $[T_{q_1}, U_{\mathrm{NC}}] = 0$ identically, proving Theorem~\ref{thm:extarc}(2).
+
+\emph{Propositions~\ref{prop:writhe} and~\ref{prop:4n_t4}:}
+In $\rho_{\mathrm{phys}}$ on $\mathcal{H}_5$ (Appendix~\ref{app:5d}), $\sigma_j = R_\tau \Pi_L \oplus (\mathrm{e}^{-\ii\pi/10} B_{j,\SU(2)}\otimes I_2)$ ($j=1,2$) with $R_\tau = \mathrm{e}^{+3\ii\pi/5}$. Multiplying $L$ generators of total writhe $W = \sum_k \mathrm{sgn}(g_k)$ immediately yields Eq.~\eqref{eq:writhe_factor}, giving relative phase $\phi_{\mathrm{rel}}(w) = s\,\mathrm{e}^{-7\ii\pi W/10}$ when $w_{\SU(2)} = s\,U_{\SU(2)}$. Fixing $s$ and stepping $\Delta W = 2k \pmod{10}$ yields $\phi_{\mathrm{rel}} \propto \mathrm{e}^{-7\ii\pi k/5} = \mathrm{e}^{+3\ii\pi k/5}$, whose $5$-term sum evaluates to $\sum_{k=0}^4 \mathrm{e}^{+3\ii\pi k/5} = (1 - \mathrm{e}^{3\ii\pi})/(1 - \mathrm{e}^{3\ii\pi/5}) = 2/(1 - \mathrm{e}^{3\ii\pi/5})$ with modulus $1/\sin(3\pi/10) = 2/\phi$, giving normalized residual $|\frac{1}{5}\sum_{k=0}^4 \mathrm{e}^{+3\ii\pi k/5}| = 2/(5\phi) = \ValModTenTrapPct$. Conversely, under the phase equivalence $(W, s) \sim (W + 10 \bmod 20, -s)$ (since $(-s)\mathrm{e}^{-7\ii\pi(W+10)/10} = (-s)\mathrm{e}^{-7\ii\pi}\mathrm{e}^{-7\ii\pi W/10} = s\mathrm{e}^{-7\ii\pi W/10}$), both $(W_0 + 4k \bmod 20, s_0)$ and $(W_0 + 14k \bmod 20, (-1)^k s_0)$ imprint the identical factor $\mathrm{e}^{-4\ii\pi k/5}$ at each index $k=0,\dots,4$ (whereas $(W_0 + 6k \bmod 20, (-1)^k s_0)$ imprints $\mathrm{e}^{+4\ii\pi k/5}$, traversing the same unordered set in reversed order $k\mapsto -k \bmod 5$). Writing $s = \mathrm{e}^{+\ii\pi\cdot 5(1-s)/10}$ gives $\phi_{\mathrm{rel}}(w) = \mathrm{e}^{+\ii\pi k_{\mathrm{eff}}/10}$ with integer index $k_{\mathrm{eff}} \equiv 5(1-s)-7W \pmod{20}$ valid for both even and odd $W\in\mathbb{Z}$, so any mod-$20$ coset $\{k_0 + 4r \bmod 20\}_{r=0}^4$ sums identically to $0$.
+
+For Proposition~\ref{prop:4n_t4}, the full $4$-strand central twist $\Delta_4^2 = (\sigma_1\sigma_2\sigma_3)^4$ acts on any fusion channel of total topological charge $c$ by $\theta_c / \theta_\tau^4$ ($\theta_{\mathbf{1}}=1$, $\theta_\tau = \mathrm{e}^{+4\ii\pi/5}$), giving $T_4|_{V_{\mathbf{1}}} = \mathrm{e}^{-16\ii\pi/5}I_2 = \mathrm{e}^{+4\ii\pi/5}I_2$ and $T_4|_{V_\tau} = \mathrm{e}^{-12\ii\pi/5}I_3 = \mathrm{e}^{-2\ii\pi/5}I_3$. Thus $T_4(\mathrm{COMP})/T_4(\mathrm{LEAK}) = \mathrm{e}^{+6\ii\pi/5} = \mathrm{e}^{-4\ii\pi/5} = \theta_\tau^*$. On $n$ quadruples with charge bitstring $\mathbf{c}\in\{\mathbf{1},\tau\}^n$ of leakage weight $w(\mathbf{c}) = |\{q: c_q=\tau\}|$, the synchronized twist $\prod_q T_{4,q}^k$ imprints $\mathrm{e}^{+4\ii\pi k(w(\mathbf{c}')-w(\mathbf{c}))/5}$, which equals $+1$ identically whenever $w(\mathbf{c}') \equiv w(\mathbf{c}) \pmod 5$ (including $w=5$ vs.\ $w=0$ for $n\ge 5$, and any equal-weight pair $w(\mathbf{c}')=w(\mathbf{c})$ for $n\ge 2$). By contrast, block-independent sampling $\prod_q T_{4,q}^{k_q}$ ($k_q \in \mathbb{Z}_5$ i.i.d.) averages $\prod_q \frac{1}{5}\sum_{k_q=0}^4 \mathrm{e}^{+4\ii\pi k_q(\delta_{c_q',\tau}-\delta_{c_q,\tau})/5} = \delta_{\mathbf{c},\mathbf{c}'}$, annihilating every cross-sector coherence identically at $O(1)$ circuit depth.
+
+\emph{Theorem~\ref{thm:imperfect} (Choi-eigenvalue proof of universal reconciliation, unitality boundary, noisy twists, and easy-layer synergy) and Corollary~\ref{cor:cl2}:}
+After $\mathcal{P}_2\times\mathbb{Z}_5$ twirling, any $5\mathrm{D}$ CPTP channel $\mathcal{E}$ (unital or non-unital) takes the exact block-diagonal form
+\begin{equation}
+  \mathcal{T}(\rho_C) = \sum_{P\in\mathcal{P}_2} q_P P\rho_C P + L_1\Tr(\rho_C)\Pi_L, \qquad
+  \mathcal{T}(\Pi_L) = (1 - L_2)\Pi_L + \frac{L_2}{4}\Pi_C,
+\end{equation}
+where $q_P \ge 0$, $\sum_{P\in\mathcal{P}_2} q_P = 1 - L_1$ (by trace preservation on $V_C$), and $0 \le L_1, L_2 \le 1$. Note that this form is closed under composition: $\mathcal{T}^M$ has the exact same structure with depth-$M$ parameters $(q_P^{(M)}, L_1^{(M)}, L_2^{(M)})$. Let $\ket{\Phi_P} = (P\otimes I_4)\ket{\Phi_4}$ ($P\in\mathcal{P}_2$) be the $16$ orthonormal computational Bell states on $V_C\otimes V_C$ and $\{\ket{\NC}\otimes\ket{j}\}_{j=1}^4$ be the $4$ orthonormal leakage-output states. Restricting $\mathcal{T}^M - \mathcal{I}$ to computational inputs $\mathcal{V}_C$ yields a \emph{diagonal} Choi difference matrix
+\begin{equation}
+  J\bigl((\mathcal{T}^M - \mathcal{I})\circ\mathcal{V}_C\bigr)
+  = 4(q_I^{(M)} - 1)\ket{\Phi_I}\bra{\Phi_I}
+    + \sum_{P\neq I} 4 q_P^{(M)} \ket{\Phi_P}\bra{\Phi_P}
+    + L_1^{(M)}\sum_{j=1}^{4}\ket{\NC, j}\bra{\NC, j},
+\end{equation}
+whose sole negative eigenvalue is $4(q_I^{(M)} - 1) \le 0$ and whose positive eigenvalues sum to $4\sum_{P\neq I} q_P^{(M)} + 4 L_1^{(M)} = 4(1 - q_I^{(M)})$. By the dual Watrous SDP (taking $Z_0 = J_+$, $Z_1 = J_-$, which satisfy $\Tr_{\mathrm{out}}(Z_0 + Z_1) = 2(1 - q_I^{(M)}) I_4$), the exact full diamond norm is $\errL = 2(1 - q_I^{(M)})$ (attained on the maximally entangled input $\ket{\Phi_I}$). Since $F_e(M) = \bra{\Phi_I}\mathcal{T}^M\otimes\mathcal{I}(\ket{\Phi_I}\bra{\Phi_I})\ket{\Phi_I} = q_I^{(M)}$ and Wood--Gambetta's average computational fidelity obeys $F_{\mathrm{avg}}(M) = 1 - r_{\mathrm{comp}}(M) = (4 F_e(M) + 1 - L_1^{(M)})/5$~\cite{Wood2018}, we obtain $\Ddiam(M) = \frac{1}{2}\errL(M) = 1 - F_e(M) = \frac{5}{4}r_{\mathrm{comp}}(M) - \frac{1}{4}L_1(M)$ identically for \emph{all} CPTP channels, unital or non-unital.
+
+For multi-cycle population dynamics, the computational survival probability $p_C(M)$ satisfies the two-state Markov recurrence $p_C(M+1) = (1-L_1)p_C(M) + L_2(1-p_C(M))$, giving $P_L(M) = 1 - p_C(M) = \frac{L_1}{L_1+L_2}[1-(1-L_1-L_2)^M]$. Unitality $\mathcal{E}(I_5) = I_5$ enforces $\Tr(\Pi_L \mathcal{T}(I_5)) = 1$, i.e., $4L_1 + (1-L_2) = 1 \iff L_2 = 4L_1$; non-unital channels break $L_2 = 4L_1$ without disturbing Eq.~\eqref{eq:exact_reconcile}. For Theorem~\ref{thm:imperfect}(2), the $5\mathrm{D}$ depolarizing channel $\mathcal{D}_p(\rho)=(1-p)\rho + \frac{p}{5}I_5$ has normalized Choi difference $J((\mathcal{D}_p-\mathcal{I})\circ\mathcal{V}_C)/4$ with one eigenvalue $-\frac{19}{20}p$ and $19$ eigenvalues $+\frac{1}{20}p$, yielding exact full diamond norm $\frac{19}{10}p$ on $V_C$ (and $\frac{48}{25}p$ on $\mathcal{H}_5$); telescoping via submultiplicativity of $\|\cdot\|_\diamond$ over $\bar{L}_{\mathrm{tw}}=14.4$ yields Eq.~\eqref{eq:th5_bound}. For Theorem~\ref{thm:imperfect}(3), block-diagonal easy-layer errors $\widetilde{G}_a = D_a G_a$ satisfy $\Pi_L D_a \Pi_C = 0$, so expanding $D_a = I - \ii\varepsilon_{\mathrm{easy}} H_a + O(\varepsilon_{\mathrm{easy}}^2)$ and $U_{\mathrm{hard}} = I - \ii\eta_{\mathrm{hard}} H_{\mathrm{hard}} + O(\eta_{\mathrm{hard}}^2)$ shows that the $O(\eta_{\mathrm{hard}})$ cross-sector term averages identically to zero under $\mathbb{Z}_5$, leaving leading coherence $O(\eta_{\mathrm{hard}}\varepsilon_{\mathrm{easy}})$. Finally, averaging $\sum_{P\neq I} q_P P(\cdot)P$ over $\mathrm{Cl}_2$ acts transitively on the $15$ non-identity Paulis, proving Corollary~\ref{cor:cl2}.
+\end{proof}
+
+% ============================================================================
+\section{Six-Anyon Five-Dimensional Fibonacci Braid Representation}
+\label{app:5d}
+% ============================================================================
+
+In the canonical fusion basis $\{\ket{\NC}\!=\!\ket{((\tau,\tau)_\tau,\tau)_{\mathbf{1}};\dots},\; \ket{00}, \ket{01}, \ket{10}, \ket{11}\}$ of six $\tau$ anyons with total vacuum charge, let $R_{\mathbf{1}} = \mathrm{e}^{-4\ii\pi/5}$, $R_\tau = \mathrm{e}^{+3\ii\pi/5}$, $\tau = (\sqrt{5}-1)/2$, $F = \begin{psmallmatrix}\tau & \sqrt{\tau} \\ \sqrt{\tau} & -\tau\end{psmallmatrix}$, $s_1 = \mathrm{diag}(R_{\mathbf{1}}, R_\tau)$, and $s_2 = F s_1 F$. The five elementary braid generators are
+\begin{align}
+  \sigma_1 &= R_\tau \oplus (s_1 \otimes I_2), &
+  \sigma_2 &= R_\tau \oplus (s_2 \otimes I_2), \nonumber \\
+  \sigma_4 &= R_\tau \oplus (I_2 \otimes s_1), &
+  \sigma_5 &= R_\tau \oplus (I_2 \otimes s_2),
+\end{align}
+and $\sigma_3 = U_F\,\sigma_3^{\mathrm{rot}}\,U_F$ with the involutive $F$-move $U_F = U_F^\dagger = 1_{\NC}\oplus(I_2\otimes F)$ ($1+4=5$ dimensions) and
+\begin{equation*}
+  \sigma_3^{\mathrm{rot}} = \begin{pmatrix}
+    (s_2)_{00} & 0 & 0 & 0 & (s_2)_{01} \\
+    0 & R_{\mathbf{1}} & 0 & 0 & 0 \\
+    0 & 0 & R_\tau & 0 & 0 \\
+    0 & 0 & 0 & R_\tau & 0 \\
+    (s_2)_{10} & 0 & 0 & 0 & (s_2)_{11}
+  \end{pmatrix}
+\end{equation*}
+in the ordered basis $(\ket{\NC},\ket{00},\ket{01},\ket{10},\ket{11})$, with unitarity error $1.09\times 10^{-15}$, Yang--Baxter error $1.03\times 10^{-15}$, and $\sigma_j^{10}=+I_5$ to $\le 5.70\times 10^{-15}$. Local error generators are $H_j = (2\sigma_j - (R_{\mathbf{1}}+R_\tau)I_5)/(R_{\mathbf{1}}-R_\tau)$.
+
+% ============================================================================
+\section{Watrous SDP, Exact KBS \texorpdfstring{$\mathbb{Z}[\omega_{10}]$}{Z[omega10]} Synthesis, and Precision Budget}
+\label{app:sdp}
+% ============================================================================
+
+For a Hermiticity-preserving map $\Phi = \mathcal{E}_1 - \mathcal{E}_2$ with Choi matrix $J(\Phi) = \sum_{ij} \Phi(\ket{i}\bra{j})\otimes\ket{i}\bra{j}$, Watrous's simplified dual SDP~\cite{Watrous2013} computes the \emph{full diamond norm} directly via
+\begin{equation}
+  \norm{\Phi}_\diamond = \min_{\lambda,\, Z_0,\, Z_1 \succeq 0} \lambda
+  \quad\text{s.t.}\quad
+  Z_0 - Z_1 = J(\Phi), \quad
+  \Tr_{\mathrm{out}}(Z_0 + Z_1) \preceq \lambda I_{d_{\mathrm{in}}},
+\end{equation}
+solved in \texttt{Clarabel} at tolerance $10^{-10}$ after Frobenius normalization (with $\Ddiam = \frac{1}{2}\|\Phi\|_\diamond$). For exact KBS $\mathbb{Z}[\omega_{10}]$ synthesis ($\omega = \mathrm{e}^{\ii\pi/5}$)~\cite{Kliuchnikov2014}, every exact $\mathrm{U}(2)$ Fibonacci braid has the form $M = \begin{psmallmatrix} u & v\sqrt{\tau} \\ -v^*\omega^k\sqrt{\tau} & u^*\omega^k \end{psmallmatrix}$ ($u,v\in\mathbb{Z}[\omega]$, $|u|^2 + \tau|v|^2 = 1$), synthesized via $65$-digit \texttt{mpmath} $4\times 4$ LLL reduction, Fincke--Pohst enumeration, one Euclidean GCD in $\mathbb{Z}[\omega]$, greedy reduction $M \mapsto F T^{-a} M$, and $U(1)$ stabilizer gauge reduction omitting one of three $R_z$ calls on $96\%$ of kick axes. Table~\ref{tab:kbs_budget} documents the Theorem~\ref{thm:kicks} precision budget and palindromic azimuthal nesting gain.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Fibonacci KBS precision budget and palindromic azimuthal nesting (Theorem~\ref{thm:kicks}, Hadamard gate, $T$-odd).} Compares one-sided vs.\ palindromic nested kicks at identical braid length.}
+  \label{tab:kbs_budget}
+  \footnotesize
+  \setlength{\tabcolsep}{6.0pt}
+  \begin{tabular}{@{}cccccc@{}}
+    \toprule
+    $\delta_C$ & $L_{\mathrm{tot}}$ & Slope (1-s / Pal.) & Gain $10^{-4}$ (1-s / Pal.) & Gain $10^{-2}$ (1-s / Pal.) & $\|\Omega_2\|_2$ (1-s / Pal.) \\
+    \midrule
+    $1\times 10^{-2}$ & $\sim 200$ & $1.68 / 1.56$ & $133{\times} / 137{\times}$ & $13.3{\times} / 38.2{\times}$ & $49.5 / 5.7$ \\
+    $1\times 10^{-3}$ & $\sim 290$ & $1.97 / 1.98$ & $1{,}096{\times} / 2{,}276{\times}$ & $13.8{\times} / 60.4{\times}$ & $49.5 / 5.7$ \\
+    $1\times 10^{-4}$ & $\sim 350$ & $2.00 / 2.02$ & $1{,}265{\times} / 9{,}024{\times}$ & $13.8{\times} / 63.7{\times}$ & $49.5 / 5.7$ \\
+    $1\times 10^{-6}$ & $\sim 434$ & $2.00 / \mathbf{2.03}$ & $1{,}280{\times} / \mathbf{11{,}101{\times}}$ & $13.8{\times} / \mathbf{64.3{\times}}$ & $49.5 / \mathbf{5.7}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Extended Physical Benchmarks: SCT Tri-Junction Valve, \texorpdfstring{$1/f^\alpha$}{1/f-alpha} Filtering, and Digital SC/Ion/\texorpdfstring{$D(S_3)$}{D(S3)} Tests}
+\label{app:extended}
+% ============================================================================
+
+Figure~\ref{fig:digital} and Table~\ref{tab:ds3} collect four extended hardware benchmarks complementing Act~IV:
+
+\begin{enumerate}
+  \item \emph{Sau--Clarke--Tewari (SCT) single-Majorana tri-junction valve (Fig.~\ref{fig:digital}(a)):} On a central-valve Kitaev tri-junction ($N=1+3L_{\mathrm{arm}}$, $L_{\mathrm{arm}}\in\{4,6,8,10\}$, $\mu_{\mathrm{arm}}=0.65$, $\Delta=0.85$), a naive pure-hopping valve ($h_{0,\mathrm{in}} = -t_c j_a$, $\Delta_{0,\mathrm{in}} = 0$) couples both central Majoranas $(\gamma_{0,A}, \gamma_{0,B})$ to the arms at $O(\mu_{\mathrm{arm}}/\Delta)$, trapping an unpaired central mode $\gamma_{0,B}$ inside the zero-energy manifold and creating an $L_{\mathrm{arm}}$-independent geometric leak plateau of $\ValTriJuncPureHopLeak$ (gray cross at $L=8$). Replacing pure hopping with the genuine SCT single-Majorana tunnel valve $H_{\mathrm{valve}} = \ii t_c \sum_{a=1}^3 j_a(t)\,\gamma_{0,A}\gamma_{a,\mathrm{in},B}$ ($h_{0,\mathrm{in}} = -t_c j_a$, $\Delta_{0,\mathrm{in}} = +t_c j_a$) decouples $\gamma_{0,B}$ by chiral symmetry, collapsing zero-mode manifold leakage by five orders of magnitude to $\ValTriJuncZeroLeakTen$ and exchange operator error to $\ValTriJuncExchErrTen$ at $L_{\mathrm{arm}}=10$ (bulk gap locked at $1.30$, localization length $\xi = 0.82$ sites). Simultaneously, $C^2$ Blackman ramps ($9.65\times 10^{-8}$) cut above-gap bulk leakage by $3.4\times 10^4\times$ relative to linear ramps ($3.28\times 10^{-3}$, inset), demonstrating pulse--braid synergy~\cite{Yu2025,Zeng2026}.
+  \item \emph{Discrete braid filter function for $1/f^\alpha$ noise (Fig.~\ref{fig:digital}(b)):} Evaluating $F(\omega) = \frac{1}{2}\sum_{c=1}^2 \|\sum_{k\in c}\mathrm{e}^{\ii\omega(k+\frac{1}{2})\tau_b} W_{k-1}^\dagger H_{g_k} W_{k-1}\|_F^2$ confirms that CECC converts flat $\omega^0$ bare sensitivity into high-pass $F_{\mathrm{CECC}}(\omega)\propto (\omega\tau_b)^{2.000}$ ($\omega_c\tau_b = 0.226$, yielding $4{,}318\times$ pink-noise $1/f$ suppression at $\omega_{\mathrm{uv}}\tau_b = 10^{-2}$ and $58.0\times$ at $0.1$~\cite{Burgelman2025}).
+  \item \emph{Calibrated digital SC and trapped-ion stress tests and cross-sector crosstalk sensitivity (Fig.~\ref{fig:digital}(c)--(d)):} Under $2024\text{--}2026$ string-net superconducting~\cite{Xu2024,Minev2025} ($p_{2Q}=5\times 10^{-3}$, $\epsilon=0.04$) and trapped-ion H2-class~\cite{Iqbal2024,Lo2026} ($p_{2Q}=10^{-3}$, $\epsilon=0.03$) noise floors, zero-overhead $10\mathrm{D}$ MITM cuts $1\mathrm{Q}$ error $2.04\times$ (SC) and $3.36\times$ (Ion). Over $20$ six-anyon cycles under the \emph{block-diagonal easy-layer model} (exact for native topological braiding, and representing digital emulations paired with stabilizer-syndrome leakage suppression; Sec.~\ref{sec:extarc}), replacing explicit $14.4$-braid twists ($2.91\times$ SC, $9.79\times$ Ion) with writhe-compiled Hybrid boosts net Watrous SDP gains to $8.90\times$ (SC) and $34.1\times$ (Ion), complementing SKARC and RC label-recovery techniques~\cite{Maupin2026,Vyas2026}. To test the digital-compilation boundary flagged in Sec.~\ref{sec:extarc}, adding unmitigated outside cross-sector physical crosstalk $\exp(-\ii\varepsilon_{\mathrm{cross}} H_{\mathrm{cross}})$ ($\|H_{\mathrm{cross}}\|_2=1$, coupling $\ket{\NC}\leftrightarrow V_C$ directly outside $G_a^\dagger$) degrades gains smoothly: under frame-dependent random crosstalk at $\varepsilon_{\mathrm{cross}}=5\times 10^{-3}$, SC retains $\ValSCXtFrameFiveGain$ and Ion retains $\ValIonXtFrameFiveGain$; under worst-case fixed coherent crosstalk accumulating across all $20$ cycles, gains drop to $\ValSCXtFixedTwoGain/\ValIonXtFixedTwoGain$ at $\varepsilon_{\mathrm{cross}}=2\times 10^{-3}$ and $\ValSCXtFixedFiveGain/\ValIonXtFixedFiveGain$ at $5\times 10^{-3}$ (\texttt{digital\_hardware.py}). Under the same calibrated noise floors, explicit $4n$-anyon quadruple twists $T_4^{\pm k}$ (Proposition~\ref{prop:4n_t4}) yield $\ValSCTFourMergedGain$ (SC) / $\ValIonTFourMergedGain$ (Ion) with multi-cycle twist merging ($14.4$ braids/qubit/cycle) and $\ValSCTFourUnmergedGain$ (SC) / $\ValIonTFourUnmergedGain$ (Ion) without merging ($28.8$ braids/qubit/cycle).
+  \item \emph{$D(S_3)$ quantum-double topological-spin map (Table~\ref{tab:ds3}):} Connecting directly to $2026$ Quantinuum H2 $D(S_3)$ universal braiding--fusion experiments~\cite{Lo2026,Byles2026} and exact non-Clifford constructions~\cite{Marecek2026}, all eight $D(S_3)$ anyons ($\sum d_a^2 = 36$, modular $S$-matrix unitarity err.\ $9.59\times 10^{-16}$) map directly onto Theorem~\ref{thm:extarc}: flux $E$ ($\theta_E=-1$) supplies partial $\mathbb{Z}_2$, the closed $\{A,B,G\}$ subcategory supplies complete $\mathbb{Z}_3$ ($1.29\times 10^{-2} \to 5.50\times 10^{-19}$), and combining $E$ with $G, H$ spans $\mathbb{Z}_6$.
+\end{enumerate}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig10_digital_hardware.pdf}
+  \caption{\textbf{Extended physical benchmarks: SCT tri-junction valve, $1/f^\alpha$ braid filtering, and digital SC/Ion hardware stress tests.} \textbf{(a)}~SCT single-Majorana valve tri-junction scaling ($L_{\mathrm{arm}}=4\text{--}10$, $\xi=0.82$ sites): zero-mode manifold leak plunges to $\ValTriJuncZeroLeakTen$ at $L=10$ (vs.\ $\ValTriJuncPureHopLeak$ pure-hopping central-mode plateau at $L=8$, gray cross); inset shows $3.4\times 10^4\times$ above-gap suppression for Blackman vs.\ linear ramps. \textbf{(b)}~Discrete braid filter $F(\omega)$ converting flat $\omega^0$ to high-pass $\omega^2$ ($\omega_c\tau_b=0.226$, $4{,}318\times$ $1/f$ gain at $\omega_{\mathrm{uv}}\tau=10^{-2}$). \textbf{(c)--(d)}~$20$-cycle six-anyon composable SDP error $\errL$ under block-diagonal easy frames: writhe-compiled Hybrid (cobalt) boosts net gains from $2.91\times\to 8.90\times$ (SC) and $9.79\times\to 34.1\times$ (Ion); sensitivity to outside $\ket{\NC}\leftrightarrow V_C$ crosstalk and explicit $4n$-anyon $T_4$ overhead is quantified in item~3.}
+  \label{fig:digital}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Exact eight-anyon $D(S_3)$ topological-spin table} (verified via $8\times 8$ modular $S$-matrix, unitarity err.\ $9.59\times 10^{-16}$, $\sum d_a^2 = 36 = |S_3|^2$).}
+  \label{tab:ds3}
+  \footnotesize
+  \setlength{\tabcolsep}{5.5pt}
+  \begin{tabular}{@{}ccccl@{}}
+    \toprule
+    \textbf{Anyon} & $(C_g, \pi)$ & $d_a$ & $\theta_a$ & \textbf{Twirl Role (Theorem~\ref{thm:extarc})} \\
+    \midrule
+    $A$ & $(C_1, 1_{\mathrm{triv}})$ & $1$ & $+1$ & Vacuum reference ($\theta_{\mathrm{ref}}=1$) \\
+    $B$ & $(C_1, \mathrm{sign})$ & $1$ & $+1$ & $\{A,B,G\}$ Abelian charge \\
+    $C$ & $(C_1, [2])$ & $2$ & $+1$ & Non-Abelian charge (trivial spin) \\
+    $D$ & $(C_2, +1)$ & $3$ & $+1$ & $C_2$ flux (trivial spin) \\
+    $E$ & $(C_2, -1)$ & $3$ & $-1$ & $\mathbb{Z}_2$ partial ($CC\leftrightarrow LC$ only; $\mathbb{Z}_6$ combined with $G,H$) \\
+    $F$ & $(C_3, 1)$ & $2$ & $+1$ & Uncharged $C_3$ flux (trivial spin) \\
+    $G$ & $(C_3, \omega)$ & $2$ & $\mathrm{e}^{+2\pi\ii/3}$ & \textbf{Complete} $\mathbb{Z}_3$ ($G\times G = A+B+G$) \\
+    $H$ & $(C_3, \omega^2)$ & $2$ & $\mathrm{e}^{-2\pi\ii/3}$ & \textbf{Complete} $\mathbb{Z}_3$ (full $D(S_3)$ spans $\mathbb{Z}_6$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\clearpage
+% ============================================================================
+\section{Verified Optimal CECC Braid-Word Dictionary}
+\label{app:dict}
+% ============================================================================
+
+Table~\ref{tab:dict} lists verified minimal-length CECC braid words in right-to-left execution order ($W = B_{g_L}\cdots B_{g_1}$). Every row is emitted automatically by \texttt{scripts/export\_latex\_macros.py} (with zero $\pm/\mp$ shorthand) from deterministic datasets (\texttt{seed=2026}) and audited by automated unit tests (\texttt{test\_generated\_latex\_tables\_2\_and\_10\_every\_word\_verified}) against machine-precision gate and Magnus residuals ($<10^{-14}$).
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Auto-generated, machine-verified optimal CECC braid-word dictionary (right-to-left execution order; negative integers denote $B_j^{-1}$).}}
+  \label{tab:dict}
+  \footnotesize
+  \setlength{\tabcolsep}{2.8pt}
+  \input{generated_table10}
+\end{table}
+
+\end{document}

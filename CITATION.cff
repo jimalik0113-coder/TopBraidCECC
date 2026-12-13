@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use TopBraidCECC or reproduce results from this manuscript, please cite it as below."
+title: "TopBraidCECC: Algebraic Obstructions, Magnus-Zero Synthesis, and Writhe-Compiled Twirling for Coherent Errors in Non-Abelian Braiding"
+version: 1.0.0
+date-released: 2026-12-14
+license: MIT
+doi: "10.5281/zenodo.25161900"
+repository-code: "https://github.com/jimalik0113-coder/TopBraidCECC"
+url: "https://doi.org/10.5281/zenodo.25161900"
+keywords:
+  - topological quantum computation
+  - non-Abelian anyons
+  - coherent error suppression
+  - Fibonacci anyons
+  - Ising Majorana braids
+  - randomized compiling
+  - diamond norm SDP
+authors:
+  - family-names: "Li"
+    given-names: "Weihao"
+    orcid: "https://orcid.org/0009-0000-3295-9169"
+    email: "jimalik0113@gmail.com"
+    affiliation: "Independent Researcher"

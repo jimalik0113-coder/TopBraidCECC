@@ -1,0 +1,23 @@
+# Python & environments
+.venv/
+.uv_cache/
+.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# LaTeX build intermediates (KEEP paper/main.bbl for arXiv submission!)
+**/*.aux
+**/*.log
+paper/*.out
+paper/*.blg
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/page_preview_*.png
+paper/figures/preview_*.png
+paper/figures/tikz_src/*.pdf
